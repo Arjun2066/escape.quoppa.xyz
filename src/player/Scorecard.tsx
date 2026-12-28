@@ -3,6 +3,8 @@ import { Check, Copy, Download, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { formatTime } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
+import { useEditorStore } from '../store/useEditorStore';
+import { askToLeave } from '../ui/Ask';
 import { Modal } from '../ui/Modal';
 
 function load(src: string) {
@@ -13,6 +15,7 @@ export function Scorecard() {
   const { won, level, elapsed, hintsUsed, play, reset, exitToHub, assets } = useGameStore();
   const [copied, setCopied] = useState(false);
   if (!level) return null;
+  const cover = level.cover ?? level.views.find((v) => v.id === level.startView)?.layers[0].src;
   const puzzles = level.puzzles.filter((p) => p.type !== 'note');
   const solved = puzzles.filter((p) => play.solved.includes(p.id)).length;
   const hints = Object.keys(hintsUsed).length, answers = Object.values(hintsUsed).filter((v) => v === 2).length;
@@ -28,7 +31,7 @@ export function Scorecard() {
     const c = document.createElement('canvas'), g = c.getContext('2d')!;
     c.width = 1200; c.height = 630;
     g.fillStyle = '#0b0d12'; g.fillRect(0, 0, 1200, 630);
-    const im = level.cover ? await load(assets.resolve(level.cover)) : null;
+    const im = cover ? await load(assets.resolve(cover)) : null;
     if (im) { const s = Math.max(1200 / im.width, 630 / im.height); g.drawImage(im, (1200 - im.width * s) / 2, (630 - im.height * s) / 2, im.width * s, im.height * s); }
     const shade = g.createLinearGradient(0, 0, 0, 630);
     shade.addColorStop(0, 'rgba(8,9,13,.45)'); shade.addColorStop(1, 'rgba(8,9,13,.95)');
@@ -47,7 +50,7 @@ export function Scorecard() {
       {won && (
         <Modal label="You escaped" closeOnBackdrop={false} className="w-[620px] max-w-full overflow-hidden">
           <div className="relative h-56 overflow-hidden" data-testid="victory">
-            {level.cover && <motion.img src={assets.resolve(level.cover)} alt="" initial={{ scale: 1.25 }} animate={{ scale: 1.02 }} transition={{ duration: 5, ease: 'easeOut' }} className="size-full object-cover" />}
+            {cover && <motion.img src={assets.resolve(cover)} alt="" initial={{ scale: 1.25 }} animate={{ scale: 1.02 }} transition={{ duration: 5, ease: 'easeOut' }} className="size-full object-cover" />}
             <div className="absolute inset-0 bg-linear-to-t from-[#0f1117] to-transparent" />
             <div className="absolute inset-x-8 bottom-4">
               <h2 className="font-display text-4xl font-bold text-ivory">{level.victory.title}</h2>
@@ -67,7 +70,7 @@ export function Scorecard() {
               <button className="btn-brass" onClick={download}><Download size={16} />Save card</button>
               <button className="btn-line" onClick={copy}>{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? 'Copied' : 'Copy result'}</button>
               <button className="btn-quiet ml-auto" onClick={reset}><RotateCcw size={16} />Play again</button>
-              <button className="btn-quiet" onClick={exitToHub}>All rooms</button>
+              <button className="btn-quiet" onClick={async () => { if (!useEditorStore.getState().dirty || await askToLeave()) exitToHub(); }}>All rooms</button>
             </div>
           </div>
         </Modal>

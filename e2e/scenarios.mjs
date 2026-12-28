@@ -1,0 +1,127 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { URL_, clickShape, hot, solveStudy } from './lib.mjs';
+
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'escapecraft-'));
+const home = async (page) => { await page.goto(URL_); await page.locator('button:has-text("Enter the study"):not(:disabled)').waitFor(); };
+
+/** Level Hub, every puzzle, scorecard. */
+export async function playthrough({ page, shot, expect }) {
+  await home(page); await shot('hub', 2200);
+  await page.getByText('Enter the study').click();
+  await page.getByText('Look around').click(); await shot('study', 1200);
+  await page.getByRole('button', { name: 'Hint', exact: true }).click();
+  await page.getByText('Show me the answer').click(); await shot('hint', 500);
+  const paused = await page.getByTestId('timer').textContent();
+  await page.waitForTimeout(1300);
+  expect((await page.getByTestId('timer').textContent()) === paused, 'the timer pauses while a hint is open');
+  await page.getByLabel('Close hint').click();
+  await solveStudy(page, shot);
+  expect((await page.getByTestId('victory').locator('xpath=..').textContent()).includes('3 of 3'), 'all three puzzles counted');
+  const [card] = await Promise.all([page.waitForEvent('download'), page.getByText('Save card').click()]);
+  expect(card.suggestedFilename() === 'clockmakers-study-scorecard.png', 'scorecard downloads');
+  await card.saveAs(new URL('./shots/scorecard.png', import.meta.url).pathname);
+  await page.getByText('Play again').click();
+  await page.getByText('Things you pick up are kept here').waitFor();
+}
+
+/** Draw a hotspot, export, reload, import, and click the new hotspot in play mode. */
+export async function editRoundTrip({ page, shot, expect }) {
+  await home(page);
+  await page.getByText("See how it's built").click();
+  const canvas = page.getByTestId('polygon-canvas');
+  await canvas.waitFor(); await shot('editor', 900);
+  const box = await canvas.boundingBox(), at = (x, y) => [box.x + (box.width * x) / 100, box.y + (box.height * y) / 100];
+  await page.getByRole('button', { name: 'Draw', exact: true }).click();
+  for (const [x, y] of [[56, 24], [62.5, 24], [62.5, 41]]) await page.mouse.click(...at(x, y), { delay: 20 });
+  await page.mouse.move(...at(58, 40)); await shot('drawing', 150);
+  await page.mouse.dblclick(...at(56, 41));
+  await page.getByLabel('Label').waitFor();
+  expect((await page.locator('[data-handle]').count()) === 4, 'four corners after a double-click finish');
+  await page.getByLabel('Label').fill('Wall lamp');
+  await page.getByLabel('Dialogue').fill('Still warm. He was here tonight.');
+  const h = await page.locator('[data-handle="2"]').boundingBox();
+  await page.mouse.move(h.x + 7, h.y + 7); await page.mouse.down(); await page.mouse.move(...at(63.5, 43), { steps: 6 }); await page.mouse.up();
+  await shot('hotspot', 200);
+  const moved = await page.$eval('[data-shape="hotspot"]', (el) => el.getAttribute('points'));
+  expect(/63\.\d+,4[23]/.test(moved), `handle drag moved the corner (${moved})`);
+  await page.getByLabel('Undo').click();
+  expect((await page.$eval('[data-shape="hotspot"]', (el) => el.getAttribute('points'))) !== moved, 'undo restores the shape');
+  await page.getByLabel('Redo').click();
+  for (const t of ['Items', 'Puzzles', 'Room']) { await page.getByRole('tab', { name: t }).click(); if (t === 'Puzzles') await page.getByText('The bookshelf').click(); await shot(`tab-${t.toLowerCase()}`, 250); }
+  await page.getByRole('tab', { name: 'Scene' }).click();
+  await page.getByRole('button', { name: 'Writing desk mid', exact: false }).first().click(); await shot('layer', 200);
+  expect((await page.getByTestId('issues').textContent()).includes('No problems'), 'room is valid');
+
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByText('Export .zip').click()]);
+  const dir = tmp(), zip = path.join(dir, dl.suggestedFilename());
+  await dl.saveAs(zip);
+  expect(fs.statSync(zip).size > 3_000_000, 'the zip contains the art and audio');
+  await page.reload();
+  await page.getByTestId('zip-input').setInputFiles(zip);
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await page.getByText('Look around').click();
+  await hot(page, 'hotspot');
+  expect((await page.getByTestId('dialogue').textContent()).includes('Still warm'), 'the new hotspot works after the round trip');
+  await hot(page, 'ledger'); await page.getByText('Put it down').click(); await shot('reimported', 600);
+  fs.rmSync(dir, { recursive: true });
+}
+
+/** Create a room from nothing: upload art, wire an item and a puzzle, play it to the end. */
+export async function newRoom({ page, shot, expect }) {
+  await home(page);
+  await page.getByText('Create New Room').click();
+  await page.getByTestId('polygon-canvas').waitFor();
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mNk+M9Qz0AEYBxVSF+FAAhKDveksOjmAAAAAElFTkSuQmCC', 'base64');
+  await page.locator('[data-upload="Add layer"]').setInputFiles({ name: 'Red box.png', mimeType: 'image/png', buffer: png });
+  await page.getByLabel('Name').waitFor();
+  expect((await page.getByLabel('Name').inputValue()) === 'Red box', 'uploaded layer is selected');
+  await page.getByRole('slider', { name: 'Parallax' }).fill('30');
+  await page.getByRole('tab', { name: 'Puzzles' }).click();
+  await page.getByRole('button', { name: 'Keypad' }).click();
+  await page.getByLabel('Code').fill('42');
+  await page.getByRole('button', { name: 'Action', exact: true }).click();
+  await page.getByLabel('Action', { exact: true }).selectOption('winGame');
+  await page.getByRole('tab', { name: 'Scene' }).click();
+  await page.locator('[data-shape="door"]').click();
+  await page.locator('[data-rule="rule-1"]').getByLabel('Action', { exact: true }).nth(1).selectOption('openPuzzle');
+  await shot('wired', 300);
+  await page.getByRole('tab', { name: 'Play' }).click();
+  await hot(page, 'door');
+  await page.keyboard.type('42'); await page.keyboard.press('Enter');
+  await page.getByTestId('victory').waitFor(); await shot('won', 1600);
+  await page.getByText('All rooms').click();
+  await page.getByText('Leave without exporting?').waitFor(); await shot('leave', 300);
+  await page.getByText('Cancel').click();
+  expect(await page.getByTestId('victory').isVisible(), 'cancelling keeps the room open');
+}
+
+/** The AI importer and its error messages, plus a bad file. */
+export async function importers({ page, shot, expect }) {
+  const room = {
+    schemaVersion: 1, id: 'signal-box', title: 'The Signal Box', description: 'The last train is still waiting.', startView: 'box', flags: { got: false },
+    items: [{ id: 'lamp-key', name: 'Lamp key', icon: 'assets/images/k.svg' }],
+    views: [{ id: 'box', name: 'Signal box', layers: [{ id: 'bg', name: 'bg', depth: 'background', src: 'https://made.up/x.png' }], hotspots: [
+      { id: 'key', label: 'Lamp key', polygon: [{ x: 20, y: 55 }, { x: 30, y: 55 }, { x: 30, y: 72 }, { x: 20, y: 72 }], visibleWhen: [{ type: 'flagEquals', flag: 'got', value: false }], rules: [{ id: 'r', then: [{ type: 'giveItem', itemId: 'lamp-key' }, { type: 'setFlag', flag: 'got', value: true }] }] },
+      { id: 'door', label: 'Iron door', polygon: [{ x: 72, y: 30 }, { x: 86, y: 30 }, { x: 86, y: 79 }, { x: 72, y: 79 }], rules: [{ id: 'r', then: [{ type: 'winGame' }] }] }] }],
+  };
+  await home(page);
+  await page.getByText('AI Level Architect').click();
+  await page.getByLabel('Room idea').fill('A signal box');
+  await page.getByText('Copy AI level prompt').click();
+  const prompt = await page.evaluate(() => navigator.clipboard.readText());
+  expect(prompt.includes('A signal box') && prompt.includes('JSON SCHEMA'), 'prompt and schema on the clipboard');
+  await page.getByLabel('Level JSON').fill(JSON.stringify({ ...room, startView: 'nowhere' }));
+  await page.getByText('Build this room').click();
+  expect((await page.getByRole('alert').textContent()).includes('No view called "nowhere"'), 'schema errors are explained'); await shot('error', 300);
+  await page.getByLabel('Level JSON').fill('Of course!\n```json\n' + JSON.stringify(room) + '\n```');
+  await page.getByText('Build this room').click();
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await hot(page, 'key'); await page.locator('[data-item="lamp-key"]').waitFor();
+  expect(await page.$$eval('[data-layer]', (l) => l.every((i) => i.naturalWidth > 0)), 'placeholder art renders'); await shot('ai-room', 900);
+  await page.getByLabel('Back to all rooms').click();
+  await page.getByTestId('zip-input').setInputFiles({ name: 'broken.zip', mimeType: 'application/zip', buffer: Buffer.from('nope') });
+  await page.getByText('not a readable .zip').waitFor();
+}
+export { clickShape };

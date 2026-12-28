@@ -6,7 +6,7 @@ export const SHOTS = new URL('./shots/', import.meta.url).pathname;
 fs.mkdirSync(SHOTS, { recursive: true });
 
 export async function open(name, { width = 1920, height = 1080 } = {}) {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
+  const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required', '--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
   const ctx = await browser.newContext({ viewport: { width, height }, acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
   const page = await ctx.newPage();
   const problems = [];
@@ -74,6 +74,7 @@ export async function solveStudy(page, shot = async () => {}) {
   await shot('bench', 900);
   await hot(page, 'steel-bit');
   await page.locator('[data-item="steel-bit"]').waitFor();
+  await settle(page, '[data-item="brass-bow"]'); await settle(page, '[data-item="steel-bit"]');
   const a = await page.locator('[data-item="brass-bow"]').boundingBox(), b = await page.locator('[data-item="steel-bit"]').boundingBox();
   await page.mouse.move(a.x + 30, a.y + 35); await page.mouse.down();
   await page.mouse.move(a.x + 50, a.y + 30, { steps: 5 }); await page.mouse.move(b.x + 30, b.y + 32, { steps: 10 }); await page.mouse.up();

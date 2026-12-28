@@ -1,0 +1,208 @@
+import { Combine, Crosshair, KeyRound, LockKeyhole, ScanSearch, ScrollText } from 'lucide-react';
+import type { Hint, Item, LevelDefinition, Puzzle } from '../types/level.schema';
+import { allFlags, uniqueId } from '../engine/edit';
+import { itemIconSvg } from '../engine/placeholders';
+import { ask, tell } from '../ui/Ask';
+import { useEditorStore } from '../store/useEditorStore';
+import { useGameStore } from '../store/useGameStore';
+import { GLYPH_NAMES } from '../ui/Glyph';
+import { AddButton, DeleteButton, Field, FlagInput, ImageField, Num, Section, Select, Slider, Text, UploadButton } from './controls';
+import { ActionList, ConditionList } from './Logic';
+import { ListRow } from './SceneTab';
+
+const useLevel = () => useGameStore((s) => s.level)!;
+
+/* Items and recipes */
+export function ItemsList() {
+  const level = useLevel(), { assets } = useGameStore(), { selection, select, edit } = useEditorStore();
+  const add = () => {
+    const id = uniqueId('item', level.items.map((i) => i.id)), icon = `assets/images/${id}-icon.svg`;
+    assets.add(icon, new Blob([itemIconSvg('Object')], { type: 'image/svg+xml' }));
+    edit((l) => { l.items.push({ id, name: 'New item', description: '', lore: '', icon }); });
+    select({ kind: 'item', id });
+  };
+  const addRecipe = () => {
+    if (level.items.length < 3) return tell('A recipe needs three items', 'Two to join and one to make. Add more items first.');
+    const id = uniqueId('recipe', level.combinations.map((c) => c.id)), [a, b, c] = level.items.map((i) => i.id);
+    edit((l) => { l.combinations.push({ id, ingredients: [a, b], result: c, text: '', actions: [] }); });
+    select({ kind: 'recipe', id });
+  };
+  const name = (id: string) => level.items.find((i) => i.id === id)?.name ?? id;
+  return (
+    <>
+      <Section title="Items" action={<AddButton label="Item" onClick={add} />}>
+        {level.items.length ? <ul>{level.items.map((i) => <ListRow key={i.id} on={selection?.kind === 'item' && selection.id === i.id} label={i.name} icon={<img src={assets.resolve(i.icon)} alt="" className="size-6 object-contain" />} onClick={() => select({ kind: 'item', id: i.id })} />)}</ul> : <p className="text-[13px] text-mist">Things the player can carry. Add one, then give it from a hotspot.</p>}
+      </Section>
+      <Section title="Recipes" action={<AddButton label="Recipe" onClick={addRecipe} />}>
+        {level.combinations.length ? <ul>{level.combinations.map((c) => <ListRow key={c.id} on={selection?.kind === 'recipe' && selection.id === c.id} label={`${name(c.ingredients[0])} + ${name(c.ingredients[1])}`} icon={<Combine />} onClick={() => select({ kind: 'recipe', id: c.id })} />)}</ul> : <p className="text-[13px] text-mist">Two items that join into a third.</p>}
+      </Section>
+    </>
+  );
+}
+export function ItemsInspector() {
+  const level = useLevel(), { selection, select, edit } = useEditorStore();
+  const item = selection?.kind === 'item' && level.items.find((i) => i.id === selection.id), recipe = selection?.kind === 'recipe' && level.combinations.find((c) => c.id === selection.id);
+  if (item) {
+    const set = (fn: (i: Item) => void, k?: string) => edit((l) => { const i = l.items.find((x) => x.id === item.id); if (i) fn(i); }, k && `${item.id}-${k}`);
+    return (
+      <>
+        <Section title="Item"><div className="space-y-3">
+          <Field label="Name"><Text value={item.name} maxLength={60} onChange={(v) => set((i) => { i.name = v; }, 'name')} /></Field>
+          <ImageField label="Picture" src={item.icon} onChange={(p) => set((i) => { i.icon = p; delete i.spin; })} />
+          {item.spin && <p className="text-xs text-mist">This item has a turntable. Replacing the picture removes it.</p>}
+          <Field label="Description"><Text area value={item.description} maxLength={300} onChange={(v) => set((i) => { i.description = v; }, 'desc')} /></Field>
+          <Field label="Up close" hint="Extra text for players who inspect it"><Text area rows={5} value={item.lore} maxLength={1500} onChange={(v) => set((i) => { i.lore = v; }, 'lore')} /></Field>
+        </div></Section>
+        <div className="p-4"><DeleteButton label="Delete item" onClick={async () => { if (!(await ask({ title: `Delete "${item.name}"?`, body: 'Rules and recipes that use it are removed too. You can undo this.', confirm: 'Delete item', danger: true }))) return; edit((l) => { l.items = l.items.filter((i) => i.id !== item.id); }); select(null); }} /></div>
+      </>
+    );
+  }
+  if (recipe) {
+    const o = level.items.map((i) => [i.id, i.name] as const);
+    const set = (fn: (c: LevelDefinition['combinations'][number]) => void, k?: string) => edit((l) => { const c = l.combinations.find((x) => x.id === recipe.id); if (c) fn(c); }, k && `${recipe.id}-${k}`);
+    return (
+      <>
+        <Section title="Recipe"><div className="space-y-3">
+          <Field label="Join"><Select value={recipe.ingredients[0]} options={o} onChange={(v) => set((c) => { c.ingredients[0] = v; })} /></Field>
+          <Field label="with"><Select value={recipe.ingredients[1]} options={o} onChange={(v) => set((c) => { c.ingredients[1] = v; })} /></Field>
+          <Field label="to make"><Select value={recipe.result} options={o} onChange={(v) => set((c) => { c.result = v; })} /></Field>
+          <Field label="Dialogue"><Text area value={recipe.text} maxLength={400} onChange={(v) => set((c) => { c.text = v; }, 'text')} /></Field>
+        </div></Section>
+        <Section title="Also"><ActionList value={recipe.actions} onChange={(a) => set((c) => { c.actions = a; }, 'actions')} /></Section>
+        <div className="p-4"><DeleteButton label="Delete recipe" onClick={() => { edit((l) => { l.combinations = l.combinations.filter((c) => c.id !== recipe.id); }); select(null); }} /></div>
+      </>
+    );
+  }
+  return <Empty text="Choose an item or recipe to edit it." />;
+}
+
+/* Puzzles */
+const KINDS = { keypad: ['Keypad', KeyRound], dial: ['Dial', LockKeyhole], note: ['Note', ScrollText], clutter: ['Hidden objects', ScanSearch] } as const;
+export function PuzzlesList() {
+  const level = useLevel(), { puzzleId, setPuzzle, edit } = useEditorStore();
+  const add = (type: Puzzle['type']) => {
+    const id = uniqueId(type, level.puzzles.map((p) => p.id)), base = { id, onSolve: [] };
+    const view = level.views.find((v) => v.id === useGameStore.getState().play.viewId) ?? level.views[0];
+    const p: Puzzle = type === 'keypad' ? { ...base, type, title: 'New keypad', mode: 'numeric', finish: 'brass', solution: '1234', prompt: '' }
+      : type === 'dial' ? { ...base, type, title: 'New dial', rings: [0, 1, 2].map(() => ['sun', 'moon', 'star', 'key', 'eye', 'gear']), solution: ['sun', 'moon', 'star'], prompt: '' }
+      : type === 'note' ? { ...base, type, title: 'New note', style: 'parchment', pages: [{ heading: 'A note', body: 'Write something worth finding.' }] }
+      : { ...base, type, title: 'New search', image: view.layers[0].src, prompt: '', targets: [{ id: 'target-1', label: 'First object', polygon: [{ x: 44, y: 42 }, { x: 56, y: 42 }, { x: 56, y: 60 }, { x: 44, y: 60 }] }] };
+    edit((l) => { l.puzzles.push(p); });
+    setPuzzle(id);
+  };
+  return (
+    <>
+      <Section title="Puzzles">
+        {level.puzzles.length ? <ul>{level.puzzles.map((p) => { const [k, Icon] = KINDS[p.type]; return <ListRow key={p.id} on={puzzleId === p.id} label={p.title} icon={<Icon />} note={k} onClick={() => setPuzzle(p.id)} />; })}</ul> : <p className="text-[13px] text-mist">Add a puzzle, then open it from a hotspot.</p>}
+      </Section>
+      <Section title="Add a puzzle"><div className="grid grid-cols-2 gap-2">{(Object.keys(KINDS) as Puzzle['type'][]).map((k) => { const [name, Icon] = KINDS[k]; return <button key={k} className="btn-line !h-16 flex-col !gap-1" onClick={() => add(k)}><Icon size={18} className="text-brass" />{name}</button>; })}</div></Section>
+    </>
+  );
+}
+export function PuzzlesInspector() {
+  const level = useLevel(), { puzzleId, setPuzzle, edit, selection, select, drawing, setDrawing } = useEditorStore();
+  const p = level.puzzles.find((x) => x.id === puzzleId);
+  if (!p) return <Empty text="Choose a puzzle to edit it." />;
+  const set = (fn: (d: Puzzle) => void, k?: string) => edit((l) => { const d = l.puzzles.find((x) => x.id === p.id); if (d) fn(d); }, k && `${p.id}-${k}`);
+  return (
+    <>
+      <Section title={KINDS[p.type][0]} action={<button className="btn h-7 px-2 text-xs text-brass-lit hover:bg-brass/15" onClick={() => useGameStore.setState({ activePuzzle: p.id })}>Try it</button>}>
+        <div className="space-y-3">
+          <Field label="Title"><Text value={p.title} maxLength={100} onChange={(v) => set((d) => { d.title = v; }, 'title')} /></Field>
+          {p.type !== 'note' && <Field label="Line under the puzzle"><Text value={p.prompt} maxLength={200} onChange={(v) => set((d) => { if (d.type !== 'note') d.prompt = v; }, 'prompt')} /></Field>}
+          {p.type === 'keypad' && <>
+            <Field label="Keys"><Select value={p.mode} options={[['numeric', 'Numbers'], ['alphanumeric', 'Letters and numbers']]} onChange={(m) => set((d) => { if (d.type === 'keypad') { d.mode = m; if (m === 'numeric') d.solution = d.solution.replace(/\D/g, '') || '1234'; } })} /></Field>
+            <Field label="Finish"><Select value={p.finish} options={[['brass', 'Brass'], ['steel', 'Steel']]} onChange={(f) => set((d) => { if (d.type === 'keypad') d.finish = f; })} /></Field>
+            <Field label="Code"><Text value={p.solution} maxLength={10} onChange={(v) => set((d) => { if (d.type === 'keypad') d.solution = v.replace(d.mode === 'numeric' ? /\D/g : /[^A-Za-z0-9]/g, '').toUpperCase(); }, 'code')} /></Field>
+          </>}
+          {p.type === 'dial' && <>
+            <Num label="Rings" min={3} max={5} value={p.rings.length} onChange={(n) => set((d) => { if (d.type !== 'dial') return; n = Math.round(n); while (d.rings.length < n) { d.rings.push([...d.rings[0]]); d.solution.push(d.rings[0][0]); } d.rings.length = n; d.solution.length = n; })} />
+            {p.rings.map((ring, i) => <div key={i} className="space-y-1.5 rounded-lg border border-line bg-raised/60 p-2.5">
+              <Field label={`Ring ${i + 1} symbols, separated by commas`}><RingInput key={ring.length} ring={ring} onCommit={(next) => set((d) => { if (d.type === 'dial') { d.rings[i] = next; if (!next.includes(d.solution[i])) d.solution[i] = next[0]; } })} /></Field>
+              <Field label="Opens on"><Select value={p.solution[i]} options={[...new Set(ring)].map((s) => [s, s] as const)} onChange={(s) => set((d) => { if (d.type === 'dial') d.solution[i] = s; })} /></Field>
+            </div>)}
+            <p className="text-xs text-mist">Engraved symbols: {GLYPH_NAMES.join(', ')}. Anything else is shown as text.</p>
+          </>}
+          {p.type === 'note' && <>
+            <Field label="Paper"><Select value={p.style} options={[['parchment', 'Parchment'], ['typewriter', 'Typewritten']]} onChange={(s) => set((d) => { if (d.type === 'note') d.style = s; })} /></Field>
+            {p.pages.map((g, i) => { const page = (fn: (x: typeof g) => void, k?: string) => set((d) => { if (d.type === 'note') fn(d.pages[i]); }, k && `${k}-${i}`); return (
+              <div key={i} className="space-y-2 rounded-lg border border-line bg-raised/60 p-2.5">
+                <Field label={`Page ${i + 1} heading`}><Text value={g.heading} maxLength={120} onChange={(v) => page((x) => { x.heading = v; }, 'h')} /></Field>
+                <Field label="Text"><Text area rows={6} value={g.body} maxLength={3000} onChange={(v) => page((x) => { x.body = v; }, 'b')} /></Field>
+                <div className="flex justify-between"><UploadButton compact kind="image" label={g.image ? 'Replace picture' : 'Add picture'} onUploaded={(s) => page((x) => { x.image = s; })} />{p.pages.length > 1 && <button className="text-xs text-mist hover:text-oxblood" onClick={() => set((d) => { if (d.type === 'note') d.pages.splice(i, 1); })}>Remove page</button>}</div>
+              </div>); })}
+            <button className="btn-line w-full" disabled={p.pages.length >= 20} onClick={() => set((d) => { if (d.type === 'note') d.pages.push({ heading: '', body: '' }); })}>Add page</button>
+          </>}
+          {p.type === 'clutter' && <>
+            <ImageField label="Scene" src={p.image} onChange={(s) => set((d) => { if (d.type === 'clutter') d.image = s; })} />
+            <div><span className="mb-1.5 block text-xs font-medium text-mist">Objects to find</span>
+              <ul className="space-y-1.5">{p.targets.map((t, i) => <li key={t.id} className="flex items-center gap-1"><button className={`icon-btn !size-8 ${selection?.kind === 'target' && selection.id === t.id ? '!text-brass-lit' : ''}`} aria-label={`Select ${t.label} on the stage`} onClick={() => select({ kind: 'target', id: t.id })}><Crosshair size={15} /></button><Text aria-label="Object name" value={t.label} maxLength={60} onChange={(v) => set((d) => { if (d.type === 'clutter') d.targets[i].label = v; }, `t-${t.id}`)} /></li>)}</ul>
+              <button className="btn-line mt-2 w-full" onClick={() => setDrawing(!drawing)}>{drawing ? 'Stop drawing' : 'Draw another object'}</button></div>
+          </>}
+        </div>
+      </Section>
+      <Section title={p.type === 'note' ? 'After reading it' : 'When it is solved'}><ActionList value={p.onSolve} onChange={(a) => set((d) => { d.onSolve = a; }, 'solve')} /></Section>
+      <div className="p-4"><DeleteButton label="Delete puzzle" onClick={async () => { if (!(await ask({ title: `Delete "${p.title}"?`, body: 'Actions that open it are removed too. You can undo this.', confirm: 'Delete puzzle', danger: true }))) return; edit((l) => { l.puzzles = l.puzzles.filter((x) => x.id !== p.id); }); setPuzzle(null); }} /></div>
+    </>
+  );
+}
+function RingInput({ ring, onCommit }: { ring: string[]; onCommit: (r: string[]) => void }) {
+  return <input className="field" defaultValue={ring.join(', ')} onBlur={(e) => { const next = e.target.value.split(',').map((s) => s.trim().slice(0, 24)).filter(Boolean).slice(0, 16); if (next.length > 1 && next.join() !== ring.join()) onCommit(next); else e.target.value = ring.join(', '); }} />;
+}
+
+/* Room settings */
+export function RoomList() {
+  const level = useLevel(), play = useGameStore((s) => s.play), edit = useEditorStore((s) => s.edit), flags = allFlags(level);
+  const toggle = (f: string) => useGameStore.setState((g) => ({ play: { ...g.play, flags: { ...g.play.flags, [f]: !g.play.flags[f] } } }));
+  return (
+    <>
+      <Section title="Preview flags">
+        <p className="mb-2 text-[13px] text-mist">Switch a flag to see how the stage reacts. This only changes your playtest.</p>
+        <ul className="space-y-0.5">{flags.map((f) => <li key={f}><label className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 font-mono text-xs hover:bg-white/6"><input type="checkbox" className="size-4 accent-brass" checked={!!play.flags[f]} onChange={() => toggle(f)} />{f}</label></li>)}</ul>
+        {!flags.length && <p className="text-[13px] text-mist">Flags appear here once a rule sets one.</p>}
+      </Section>
+      <Section title="Sound">
+        <div className="space-y-4">
+          <Track label="Music" track={level.audio.music} onChange={(t) => edit((l) => { if (t) l.audio.music = t; else delete l.audio.music; }, 'music')} />
+          {level.audio.ambience.map((a, i) => <Track key={i} label={`Ambience ${i + 1}`} track={a} onChange={(t) => edit((l) => { if (t) l.audio.ambience[i] = t; else l.audio.ambience.splice(i, 1); }, `amb-${i}`)} />)}
+          {level.audio.ambience.length < 4 && <UploadButton kind="audio" label="Add ambience" onUploaded={(src) => edit((l) => { l.audio.ambience.push({ src, volume: 0.3 }); })} />}
+        </div>
+      </Section>
+    </>
+  );
+}
+function Track({ label, track, onChange }: { label: string; track?: { src: string; volume: number }; onChange: (t: { src: string; volume: number } | null) => void }) {
+  if (!track) return <UploadButton kind="audio" label={`Add ${label.toLowerCase()}`} onUploaded={(src) => onChange({ src, volume: 0.4 })} />;
+  return <div className="space-y-1.5"><div className="flex items-center justify-between text-[13px]"><span className="truncate" title={track.src}>{track.src.split('/').pop()}</span><button className="shrink-0 pl-2 text-xs text-mist hover:text-oxblood" onClick={() => onChange(null)}>Remove</button></div><Slider label={`${label} volume`} min={0} max={1} step={0.02} value={track.volume} format={(n) => `${Math.round(n * 100)}%`} onChange={(volume) => onChange({ ...track, volume })} /></div>;
+}
+export function RoomInspector() {
+  const level = useLevel(), edit = useEditorStore((s) => s.edit), flags = allFlags(level);
+  const hint = (i: number, fn: (h: Hint) => void, k?: string) => edit((l) => fn(l.hints[i]), k && `hint-${i}-${k}`);
+  const text = (k: 'title' | 'author' | 'subtitle' | 'description' | 'intro') => (v: string) => edit((l) => { l[k] = v; }, k);
+  return (
+    <>
+      <Section title="Room"><div className="space-y-3">
+        <Field label="Title"><Text value={level.title} maxLength={100} onChange={text('title')} /></Field>
+        <Field label="Made by"><Text value={level.author} maxLength={80} onChange={text('author')} /></Field>
+        <Field label="Description"><Text area value={level.description} maxLength={1200} onChange={text('description')} /></Field>
+        <Field label="Opening text" hint="Shown before the timer starts"><Text area rows={4} value={level.intro} maxLength={1200} onChange={text('intro')} /></Field>
+        <div className="grid grid-cols-2 gap-2"><Field label="Difficulty"><Select value={level.difficulty} options={[['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']]} onChange={(d) => edit((l) => { l.difficulty = d; })} /></Field><Num label="Minutes" min={1} max={240} value={level.estimatedMinutes} onChange={(n) => edit((l) => { l.estimatedMinutes = Math.round(n); }, 'mins')} /></div>
+        {level.cover ? <ImageField label="Cover" src={level.cover} onChange={(p) => edit((l) => { l.cover = p; })} /> : <UploadButton kind="image" label="Add a cover" onUploaded={(p) => edit((l) => { l.cover = p; })} />}
+      </div></Section>
+      <Section title="Hints" action={<AddButton label="Hint" onClick={() => edit((l) => { l.hints.push({ id: uniqueId('hint', l.hints.map((h) => h.id)), requiredFlagNotSet: flags[0] ?? 'new_flag', when: [], nudgeText: 'Look again.', explicitSolutionText: 'Do this.' }); })} />}>
+        <p className="mb-2 text-[13px] text-mist">Players see the first hint whose flag is still off.</p>
+        <div className="space-y-3">{level.hints.map((h, i) => (
+          <div key={h.id} className="space-y-2 rounded-lg border border-line bg-raised/60 p-2.5">
+            <Field label="Until this flag is on"><FlagInput flags={flags} value={h.requiredFlagNotSet} onChange={(v) => hint(i, (x) => { x.requiredFlagNotSet = v; }, 'flag')} /></Field>
+            <Field label="Nudge"><Text area rows={2} value={h.nudgeText} maxLength={400} onChange={(v) => hint(i, (x) => { x.nudgeText = v; }, 'n')} /></Field>
+            <Field label="Answer"><Text area rows={2} value={h.explicitSolutionText} maxLength={600} onChange={(v) => hint(i, (x) => { x.explicitSolutionText = v; }, 'a')} /></Field>
+            <ConditionList empty="No other conditions" value={h.when} onChange={(c) => hint(i, (x) => { x.when = c; }, 'w')} />
+            <div className="flex justify-between text-xs text-mist"><button className="hover:text-ivory" disabled={i === 0} onClick={() => edit((l) => { [l.hints[i - 1], l.hints[i]] = [l.hints[i], l.hints[i - 1]]; })}>Move earlier</button><button className="hover:text-oxblood" onClick={() => edit((l) => { l.hints.splice(i, 1); })}>Remove hint</button></div>
+          </div>
+        ))}</div>
+      </Section>
+      <Section title="Ending"><div className="space-y-3"><Field label="Headline"><Text value={level.victory.title} maxLength={100} onChange={(v) => edit((l) => { l.victory.title = v; }, 'vt')} /></Field><Field label="Text"><Text area value={level.victory.text} maxLength={800} onChange={(v) => edit((l) => { l.victory.text = v; }, 'vx')} /></Field></div></Section>
+    </>
+  );
+}
+const Empty = ({ text }: { text: string }) => <p className="p-6 text-center text-[13px] text-mist">{text}</p>;

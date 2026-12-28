@@ -22,6 +22,7 @@
   --color-oxblood: #c2504a;
   --color-verdigris: #5fae95;
 }
+:root { color-scheme: dark; }
 html, body, #root { height: 100%; }
 body { margin: 0; background: var(--color-obsidian); color: var(--color-ivory); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow: hidden; }
 button { cursor: pointer; }

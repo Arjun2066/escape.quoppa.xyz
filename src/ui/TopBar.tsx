@@ -3,17 +3,20 @@ import { useState, type ReactNode } from 'react';
 import { formatTime } from '../engine/logic';
 import { audio } from '../audio/AudioManager';
 import { useGameStore } from '../store/useGameStore';
+import { askToLeave } from './Ask';
+import { useEditorStore } from '../store/useEditorStore';
 
 export function TopBar({ children }: { children?: ReactNode }) {
   const g = useGameStore();
   const [muted, setMuted] = useState(audio.isMuted);
   const editing = g.mode === 'edit';
   const view = g.level?.views.find((v) => v.id === g.play.viewId);
+  const leave = async () => { if (!useEditorStore.getState().dirty || await askToLeave()) g.exitToHub(); };
   const mute = () => { audio.unlock(); audio.setMuted(!muted); setMuted(!muted); };
   return (
     <header className={`z-40 grid grid-cols-[1fr_auto_1fr] items-center gap-4 ${editing ? 'h-14 border-b border-line bg-panel px-3' : 'pointer-events-none absolute inset-x-0 top-0 p-3 [&>*]:pointer-events-auto'}`}>
       <div className={`flex w-fit min-w-0 items-center gap-1 ${editing ? '' : 'glass rounded-lg py-1 pr-4 pl-1'}`}>
-        <button className="icon-btn" onClick={g.exitToHub} aria-label="Back to all rooms"><ArrowLeft size={18} /></button>
+        <button className="icon-btn" onClick={leave} aria-label="Back to all rooms"><ArrowLeft size={18} /></button>
         <div className="min-w-0 leading-tight">
           <p className="truncate font-display text-[15px] font-bold text-ivory">{g.level?.title}</p>
           {!editing && <p className="truncate text-xs text-mist">{view?.name}</p>}
