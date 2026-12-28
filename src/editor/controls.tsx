@@ -2,6 +2,7 @@ import { Plus, Trash2, Upload } from 'lucide-react';
 import { useId, useRef, type ReactNode } from 'react';
 import { mimeOf, extOf } from '../engine/assets';
 import { uniqueId } from '../engine/edit';
+import { mapAssets } from '../engine/refs';
 import { tell } from '../ui/Ask';
 import { useGameStore } from '../store/useGameStore';
 
@@ -39,8 +40,10 @@ export function UploadButton({ kind, label, onUploaded, compact }: { kind: 'imag
     if (!f) return;
     if (!mimeOf(f.name)?.startsWith(kind)) return tell('This file type is not supported', `Use ${ACCEPT[kind].replaceAll('.', '').replaceAll(',', ', ')}.`);
     if (f.size > LIMIT) return tell('This file is too large', `${f.name} is over 40 MB. Make it smaller and try again.`);
-    const { assets } = useGameStore.getState(), ext = extOf(f.name), dir = kind === 'image' ? 'assets/images/' : 'assets/audio/';
-    const name = uniqueId(f.name.replace(/\.[^.]+$/, ''), [...assets.files.keys()].map((k) => k.replace(/^.*\//, '').replace(/\.[^.]+$/, '')));
+    const { assets, level } = useGameStore.getState(), used: string[] = [];
+    if (level) mapAssets(level, (s) => { used.push(s); return s; });
+    const ext = extOf(f.name), dir = kind === 'image' ? 'assets/images/' : 'assets/audio/';
+    const name = uniqueId(f.name.replace(/\.[^.]+$/, ''), [...assets.files.keys(), ...used].map((k) => k.replace(/^.*\//, '').replace(/\.[^.]+$/, '')));
     const path = `${dir}${name}.${ext}`;
     assets.add(path, new Blob([f], { type: mimeOf(f.name) }));
     onUploaded(path, f);

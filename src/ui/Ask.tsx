@@ -9,7 +9,7 @@ const useAsk = create<{ q: Question | null }>(() => ({ q: null }));
 export const ask = (q: Omit<Question, 'resolve'>) => new Promise<boolean>((resolve) => { useAsk.getState().q?.resolve(false); useAsk.setState({ q: { ...q, resolve } }); });
 /** In-app replacement for window.alert. */
 export const tell = (title: string, body?: string) => void ask({ title, body });
-export const askToLeave = () => ask({ title: 'Leave without exporting?', body: 'Your changes to this room only exist in this tab. Export a .zip to keep them.', confirm: 'Leave room', danger: true });
+export const askToLeave = () => ask({ title: 'Leave without exporting?', body: 'This browser could not save your changes, perhaps because its storage is full. Export a .zip to keep them.', confirm: 'Leave room', danger: true });
 
 export function AskHost() {
   const q = useAsk((s) => s.q);

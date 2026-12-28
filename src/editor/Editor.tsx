@@ -7,10 +7,10 @@ import { uniqueId } from '../engine/edit';
 import { PuzzleHost } from '../player/puzzles/PuzzleHost';
 import { Stage, useStageBox } from '../player/Stage';
 import { useEditorStore, type Tab } from '../store/useEditorStore';
+import { readyToLeave, useLibrary } from '../store/useLibrary';
 import { useGameStore } from '../store/useGameStore';
 import { parseLevel, type Point } from '../types/level.schema';
 import { Diagnostics, type Problem } from '../ui/Diagnostics';
-import { askToLeave } from '../ui/Ask';
 import { Modal } from '../ui/Modal';
 import { TopBar } from '../ui/TopBar';
 import { ItemsInspector, ItemsList, PuzzlesInspector, PuzzlesList, RoomInspector, RoomList } from './OtherTabs';
@@ -48,16 +48,15 @@ export function Editor() {
     setBusy(true);
     try {
       const url = URL.createObjectURL(await exportZip(level, assets)), a = document.createElement('a');
-      a.href = url; a.download = `${uniqueId(level.title, [])}.zip`; a.click();
+      a.href = url; a.download = `${uniqueId(level.title, [])}-quoppa-escape-studio.zip`; a.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      e.clean();
     } catch (x) { setProblem({ title: 'This room is not ready to export', message: (x as Error).message, details: x instanceof ImportError ? x.details : [] }); }
     finally { setBusy(false); }
   };
   const openFile = async (f?: File) => {
-    if (!f || (e.dirty && !(await askToLeave()))) return;
+    if (!f || !(await readyToLeave())) return;
     setBusy(true);
-    try { const r = /\.json$/i.test(f.name) ? importJson(await f.text()) : await importZip(f); loadLevel(r.level, r.assets, 'edit'); }
+    try { const r = /\.json$/i.test(f.name) ? importJson(await f.text()) : await importZip(f); const id = await useLibrary.getState().add(r.level, r.assets); useLibrary.getState().select(id); loadLevel(r.level, r.assets, 'edit', id); }
     catch (x) { setProblem({ title: 'This room could not be opened', message: (x as Error).message, details: x instanceof ImportError ? x.details : [] }); }
     finally { setBusy(false); }
   };

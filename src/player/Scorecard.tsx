@@ -3,8 +3,7 @@ import { Check, Copy, Download, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { formatTime } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
-import { useEditorStore } from '../store/useEditorStore';
-import { askToLeave } from '../ui/Ask';
+import { readyToLeave } from '../store/useLibrary';
 import { Modal } from '../ui/Modal';
 
 function load(src: string) {
@@ -24,7 +23,7 @@ export function Scorecard() {
   const stats: [string, string][] = [['Time', formatTime(elapsed)], ['Hints', String(hints)], ['Puzzles', `${solved} of ${puzzles.length}`]];
 
   const copy = async () => {
-    await navigator.clipboard.writeText(`I escaped "${level.title}" in ${formatTime(elapsed)} with ${hints} ${hints === 1 ? 'hint' : 'hints'}. ${rank}.\nMade with EscapeCraft Studio`);
+    await navigator.clipboard.writeText(`I escaped "${level.title}" in ${formatTime(elapsed)} with ${hints} ${hints === 1 ? 'hint' : 'hints'}. ${rank}.\nMade with Quoppa Escape Studio`);
     setCopied(true); window.setTimeout(() => setCopied(false), 1800);
   };
   const download = async () => {
@@ -42,7 +41,7 @@ export function Scorecard() {
       g.fillStyle = '#fff'; g.font = '600 50px "JetBrains Mono", monospace'; g.fillText(v, 70 + i * 300, 500);
       g.fillStyle = '#a3a9b6'; g.font = '400 24px "Inter Variable", sans-serif'; g.fillText(k, 70 + i * 300, 538);
     });
-    g.textAlign = 'right'; g.fillText('EscapeCraft Studio', 1130, 590);
+    g.textAlign = 'right'; g.fillText('Quoppa Escape Studio', 1130, 590);
     c.toBlob((b) => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${level.id}-scorecard.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); });
   };
   return (
@@ -70,7 +69,7 @@ export function Scorecard() {
               <button className="btn-brass" onClick={download}><Download size={16} />Save card</button>
               <button className="btn-line" onClick={copy}>{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? 'Copied' : 'Copy result'}</button>
               <button className="btn-quiet ml-auto" onClick={reset}><RotateCcw size={16} />Play again</button>
-              <button className="btn-quiet" onClick={async () => { if (!useEditorStore.getState().dirty || await askToLeave()) exitToHub(); }}>All rooms</button>
+              <button className="btn-quiet" onClick={async () => { if (await readyToLeave()) exitToHub(); }}>All rooms</button>
             </div>
           </div>
         </Modal>

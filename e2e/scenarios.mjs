@@ -3,13 +3,14 @@ import os from 'node:os';
 import path from 'node:path';
 import { URL_, clickShape, hot, solveStudy } from './lib.mjs';
 
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'escapecraft-'));
-const home = async (page) => { await page.goto(URL_); await page.locator('button:has-text("Enter the study"):not(:disabled)').waitFor(); };
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'quoppa-'));
+const home = async (page) => { await page.goto(URL_); await page.locator('button:text-is("Play"):not(:disabled)').waitFor(); };
 
 /** Level Hub, every puzzle, scorecard. */
 export async function playthrough({ page, shot, expect }) {
   await home(page); await shot('hub', 2200);
-  await page.getByText('Enter the study').click();
+  expect((await page.title()) === 'Quoppa Escape Studio', 'the page has the right name');
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
   await page.getByText('Look around').click(); await shot('study', 1200);
   await page.getByRole('button', { name: 'Hint', exact: true }).click();
   await page.getByText('Show me the answer').click(); await shot('hint', 500);
@@ -57,9 +58,11 @@ export async function editRoundTrip({ page, shot, expect }) {
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByText('Export .zip').click()]);
   const dir = tmp(), zip = path.join(dir, dl.suggestedFilename());
   await dl.saveAs(zip);
+  expect(dl.suggestedFilename().endsWith('-quoppa-escape-studio.zip'), 'the export carries the studio name');
   expect(fs.statSync(zip).size > 3_000_000, 'the zip contains the art and audio');
   await page.reload();
   await page.getByTestId('zip-input').setInputFiles(zip);
+  await page.locator('[data-cart^="room-"][aria-pressed="true"]:not([aria-label$="your copy"])').waitFor();
   await page.getByRole('button', { name: 'Play', exact: true }).click();
   await page.getByText('Look around').click();
   await hot(page, 'hotspot');
@@ -92,9 +95,38 @@ export async function newRoom({ page, shot, expect }) {
   await page.keyboard.type('42'); await page.keyboard.press('Enter');
   await page.getByTestId('victory').waitFor(); await shot('won', 1600);
   await page.getByText('All rooms').click();
-  await page.getByText('Leave without exporting?').waitFor(); await shot('leave', 300);
-  await page.getByText('Cancel').click();
-  expect(await page.getByTestId('victory').isVisible(), 'cancelling keeps the room open');
+  await page.locator('[data-cart^="room-"][aria-pressed="true"]').waitFor(); await shot('shelved', 900);
+}
+
+/** Edits survive a reload without exporting, the built-in room stays as it was, and saved rooms can be deleted. */
+export async function autosave({ page, shot, expect }) {
+  await home(page);
+  await page.getByText("See how it's built").click();
+  await page.getByTestId('polygon-canvas').waitFor();
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mNk+M9Qz0AEYBxVSF+FAAhKDveksOjmAAAAAElFTkSuQmCC', 'base64');
+  await page.locator('[data-upload="Add layer"]').setInputFiles({ name: 'Study room.png', mimeType: 'image/png', buffer: png });
+  await page.getByRole('tab', { name: 'Room' }).click();
+  await page.getByLabel('Title').fill('My Own Study');
+  await page.getByTestId('save-state').getByText('Saved in this browser').waitFor(); await shot('saved', 100);
+  await page.reload();
+  const copy = page.getByRole('button', { name: 'My Own Study, your copy' });
+  await copy.click(); await shot('shelf', 1300);
+  await page.getByRole('button', { name: 'Edit', exact: true }).click();
+  await page.getByRole('button', { name: 'Study room mid' }).waitFor();
+  expect(await page.$$eval('[data-layer]', (l) => l.length === 4 && l.every((i) => i.naturalWidth > 0)), 'the uploaded layer and the original art both survive');
+  // Leaving straight after an edit must not lose it.
+  await page.getByRole('tab', { name: 'Room' }).click();
+  await page.getByLabel('Title').fill('Second Title');
+  await page.getByLabel('Back to all rooms').click();
+  await page.getByRole('heading', { name: 'Second Title' }).waitFor();
+  await page.getByRole('button', { name: "The Clockmaker's Study", exact: true }).click();
+  await page.getByRole('heading', { name: "The Clockmaker's Study" }).waitFor();
+  await page.getByRole('button', { name: 'Second Title, your copy' }).click();
+  await page.getByLabel('Delete room').first().click();
+  await page.getByRole('dialog').getByText('Delete room').click();
+  await page.getByRole('button', { name: 'Second Title, your copy' }).waitFor({ state: 'detached' });
+  await page.reload(); await page.getByText('Create New Room').waitFor(); await page.waitForTimeout(500);
+  expect((await page.locator('[data-cart]').count()) === 1, 'the deleted room stays deleted');
 }
 
 /** The AI importer and its error messages, plus a bad file. */
@@ -117,6 +149,7 @@ export async function importers({ page, shot, expect }) {
   expect((await page.getByRole('alert').textContent()).includes('No view called "nowhere"'), 'schema errors are explained'); await shot('error', 300);
   await page.getByLabel('Level JSON').fill('Of course!\n```json\n' + JSON.stringify(room) + '\n```');
   await page.getByText('Build this room').click();
+  await page.getByRole('heading', { name: 'The Signal Box' }).waitFor();
   await page.getByRole('button', { name: 'Play', exact: true }).click();
   await hot(page, 'key'); await page.locator('[data-item="lamp-key"]').waitFor();
   expect(await page.$$eval('[data-layer]', (l) => l.every((i) => i.naturalWidth > 0)), 'placeholder art renders'); await shot('ai-room', 900);

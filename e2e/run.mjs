@@ -3,7 +3,7 @@
 import { open, URL_ } from './lib.mjs';
 import * as all from './scenarios.mjs';
 
-const PLAN = [['playthrough', 1920, 1080], ['playthrough', 1280, 720], ['editRoundTrip', 1920, 1080], ['editRoundTrip', 1280, 720], ['newRoom', 1280, 720], ['importers', 1280, 720]];
+const PLAN = [['playthrough', 1920, 1080], ['playthrough', 1280, 720], ['editRoundTrip', 1920, 1080], ['editRoundTrip', 1280, 720], ['newRoom', 1280, 720], ['autosave', 1920, 1080], ['autosave', 1280, 720], ['importers', 1280, 720]];
 await fetch(URL_).catch(() => { console.error(`Nothing is running at ${URL_}. Start it with: npm run dev -- --port 5199`); process.exit(1); });
 const jobs = PLAN.filter(([n]) => n.includes(process.argv[2] ?? ''));
 const results = await Promise.all(jobs.map(async ([name, width, height]) => {

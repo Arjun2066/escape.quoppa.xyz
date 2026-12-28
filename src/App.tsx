@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { useGameStore } from './store/useGameStore';
-import { useEditorStore } from './store/useEditorStore';
+import { useLibrary } from './store/useLibrary';
 import { Hub } from './hub/Hub';
 import { AskHost } from './ui/Ask';
 import { Player } from './player/Player';
@@ -9,13 +9,13 @@ const Editor = lazy(() => import('./editor/Editor').then((m) => ({ default: m.Ed
 
 export default function App() {
   const mode = useGameStore((s) => s.mode);
-  const dirty = useEditorStore((s) => s.dirty);
+  const unsaved = useLibrary((s) => s.saving === 'saving' || s.saving === 'error');
   useEffect(() => {
-    if (!dirty || mode === 'hub') return;
+    if (!unsaved || mode === 'hub') return;
     const warn = (e: BeforeUnloadEvent) => e.preventDefault();
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
-  }, [dirty, mode]);
+  }, [unsaved, mode]);
   return (
     <>
       {mode === 'hub' ? <Hub /> : mode === 'play' ? <Player /> : <Suspense fallback={<div className="h-full bg-obsidian" />}><Editor /></Suspense>}

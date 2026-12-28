@@ -40,7 +40,7 @@ export async function importZip(file: Blob): Promise<Imported> {
   const entries = Object.values(zip.files).filter((f) => !f.dir && !f.name.startsWith('__MACOSX/'));
   if (entries.length > MAX_FILES) throw new ImportError(`This .zip has ${entries.length} files. Rooms can have up to ${MAX_FILES}.`);
   const manifest = entries.filter((f) => /(^|\/)level\.json$/.test(f.name)).sort((a, b) => a.name.length - b.name.length)[0];
-  if (!manifest) throw new ImportError('There is no level.json in this .zip, so it is not an EscapeCraft room.');
+  if (!manifest) throw new ImportError('There is no level.json in this .zip, so it is not a Quoppa Escape Studio room.');
   const root = manifest.name.slice(0, -'level.json'.length);
 
   let raw: unknown;
@@ -81,7 +81,7 @@ export async function exportZip(level: LevelDefinition, assets: AssetStore): Pro
     return path;
   });
   const zip = new JSZip();
-  zip.file('level.json', JSON.stringify(packed, null, 2));
+  zip.file('level.json', JSON.stringify({ generator: 'Quoppa Escape Studio', ...packed }, null, 2));
   const lost: Diagnostic[] = [];
   await Promise.all([...names].map(async ([src, path]) => {
     const local = assets.files.get(src);

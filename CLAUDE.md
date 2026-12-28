@@ -1,4 +1,4 @@
-# Project: EscapeCraft Studio — 2.5D Escape Room Engine & Visual Level Builder
+# Project: Quoppa Escape Studio — 2.5D Escape Room Engine & Visual Level Builder
 
 ## 0. Product Vision & Quality Bar (Product Hunt Launch Standard)
 Build a flagship, portfolio-grade web application that feels like a cross between *Rusty Lake*, *Mystery Case Files*, and a modern creative SaaS tool (like Figma/Linear).

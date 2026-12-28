@@ -14,7 +14,6 @@ interface EditorStore {
   hidden: Set<string>;
   past: LevelDefinition[];
   future: LevelDefinition[];
-  dirty: boolean;
   lastKey: string;
   lastAt: number;
   setTab: (t: Tab) => void;
@@ -27,12 +26,11 @@ interface EditorStore {
   editView: (fn: (view: View) => void, key?: string) => void;
   undo: () => void;
   redo: () => void;
-  clean: () => void;
   resetFor: () => void;
 }
 
 export const useEditorStore = create<EditorStore>((set, get) => ({
-  tab: 'scene', selection: null, puzzleId: null, drawing: false, hidden: new Set(), past: [], future: [], dirty: false, lastKey: '', lastAt: 0,
+  tab: 'scene', selection: null, puzzleId: null, drawing: false, hidden: new Set(), past: [], future: [], lastKey: '', lastAt: 0,
   setTab: (tab) => set({ tab, selection: null, puzzleId: null, drawing: false }),
   select: (selection) => set({ selection, drawing: false }),
   setPuzzle: (puzzleId) => set({ puzzleId, selection: puzzleId ? { kind: 'puzzle', id: puzzleId } : null, drawing: false }),
@@ -46,7 +44,7 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
     pruneReferences(draft);
     const { past, lastKey, lastAt } = get(), now = Date.now();
     const merge = key !== '' && key === lastKey && now - lastAt < 900;
-    set({ past: merge ? past : [...past.slice(-99), level], future: [], dirty: true, lastKey: key, lastAt: now });
+    set({ past: merge ? past : [...past.slice(-99), level], future: [], lastKey: key, lastAt: now });
     replaceLevel(draft);
   },
   editView: (fn, key) => {
@@ -57,17 +55,16 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
     const { past, future } = get(), { level, replaceLevel } = useGameStore.getState();
     const prev = past.at(-1);
     if (!prev || !level) return;
-    set({ past: past.slice(0, -1), future: [level, ...future], lastKey: '', dirty: true });
+    set({ past: past.slice(0, -1), future: [level, ...future], lastKey: '' });
     replaceLevel(prev);
   },
   redo: () => {
     const { past, future } = get(), { level, replaceLevel } = useGameStore.getState();
     if (!future.length || !level) return;
-    set({ past: [...past, level], future: future.slice(1), lastKey: '', dirty: true });
+    set({ past: [...past, level], future: future.slice(1), lastKey: '' });
     replaceLevel(future[0]);
   },
-  clean: () => set({ dirty: false }),
-  resetFor: () => set({ tab: 'scene', selection: null, puzzleId: null, drawing: false, hidden: new Set(), past: [], future: [], dirty: false, lastKey: '' }),
+  resetFor: () => set({ tab: 'scene', selection: null, puzzleId: null, drawing: false, hidden: new Set(), past: [], future: [], lastKey: '' }),
 }));
 
 // A different room means a different history.

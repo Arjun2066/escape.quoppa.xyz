@@ -11,6 +11,8 @@ interface GameStore {
   // Static definition
   level: LevelDefinition | null;
   assets: AssetStore;
+  /** Where this room is saved in the browser. Null until a built-in or blank room is first edited. */
+  roomId: string | null;
   // Active session
   play: PlayState;
   mode: 'hub' | 'play' | 'edit';
@@ -28,7 +30,7 @@ interface GameStore {
   lantern: boolean;
   zoom: { x: number; y: number; dir: 'in' | 'out' | 'pan-left' | 'pan-right' | 'turn' };
 
-  loadLevel: (level: LevelDefinition, assets: AssetStore, mode?: 'play' | 'edit') => void;
+  loadLevel: (level: LevelDefinition, assets: AssetStore, mode?: 'play' | 'edit', roomId?: string | null) => void;
   replaceLevel: (level: LevelDefinition) => void;
   setMode: (m: 'play' | 'edit') => void;
   exitToHub: () => void;
@@ -61,12 +63,12 @@ let toastId = 0;
 let winTimer = 0;
 
 export const useGameStore = create<GameStore>((set, get) => ({
-  level: null, assets: new AssetStore(), play: emptyPlay, mode: 'hub', showTimer: true, lantern: false, introOpen: false, ...session,
+  level: null, assets: new AssetStore(), roomId: null, play: emptyPlay, mode: 'hub', showTimer: true, lantern: false, introOpen: false, ...session,
 
-  loadLevel: (level, assets, mode = 'play') => {
+  loadLevel: (level, assets, mode = 'play', roomId = null) => {
     clearTimeout(winTimer);
     if (get().assets !== assets) get().assets.dispose();
-    set({ level, assets, play: initialPlay(level), mode, ...session, introOpen: mode === 'play' && !!level.intro });
+    set({ level, assets, roomId, play: initialPlay(level), mode, ...session, introOpen: mode === 'play' && !!level.intro });
   },
   replaceLevel: (level) => {
     const { play } = get();

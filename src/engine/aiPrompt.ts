@@ -3,7 +3,7 @@ import { levelSchema } from '../types/level.schema';
 
 export function buildAiPrompt(idea: string): string {
   const schema = JSON.stringify(z.toJSONSchema(levelSchema, { io: 'input', unrepresentable: 'any' }));
-  return `You are designing a playable point-and-click escape room for EscapeCraft Studio.
+  return `You are designing a playable point-and-click escape room for Quoppa Escape Studio.
 
 THE ROOM
 ${idea.trim() || 'Surprise me. Pick a specific place, a specific person who used it, and a reason the door is locked.'}

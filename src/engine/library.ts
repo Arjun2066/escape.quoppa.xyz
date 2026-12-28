@@ -1,8 +1,6 @@
 import { parseLevel, type LevelDefinition } from '../types/level.schema';
 import { AssetStore } from './assets';
 
-export const FLAGSHIP = '/levels/clockmakers-study';
-
 export async function loadBundledLevel(base: string): Promise<{ level: LevelDefinition; assets: AssetStore }> {
   const res = await fetch(`${base}/level.json`);
   if (!res.ok) throw new Error(`Could not load this room (${res.status}). Check your connection and try again.`);
