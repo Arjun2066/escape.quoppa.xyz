@@ -65,6 +65,8 @@ Only submit files that are one of these:
 
 "Free to use", "royalty free" and "no copyright" are not the same as CC0. Files under CC BY, CC BY-SA, CC BY-NC or a stock site licence can't be accepted. Neither can art, music, characters or logos from existing games, films or books that are still in copyright.
 
+The Hogwarts room is a one-off exception, explained in the [README](README.md#the-hogwarts-room-is-an-exception). New rooms must be original.
+
 If you used an AI tool for art or sound, say so in `CREDITS.txt` and name the tool. Its terms must allow you to release the result under CC0.
 
 `CREDITS.txt` lists where every image and sound came from:

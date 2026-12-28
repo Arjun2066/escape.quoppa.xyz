@@ -65,3 +65,7 @@ The browser suite plays the whole room at 1920×1080 and 1280×720, does an edit
 ## Licence and credits
 
 The code is under the [MIT licence](LICENSE). Art and sound contributed with rooms is CC0. All third-party art and audio is CC0. See [public/credits.txt](public/credits.txt).
+
+### The Hogwarts room is an exception
+
+*The Headmaster's Office at Hogwarts* is an unofficial, non-commercial fan room. It is not made, endorsed or approved by J.K. Rowling, Warner Bros. or anyone else who holds rights in Harry Potter. Harry Potter names, characters and related elements belong to their owners and are not covered by this repository's MIT or CC0 licences. If you are a rights holder with a concern, open an issue and we will deal with it promptly.
