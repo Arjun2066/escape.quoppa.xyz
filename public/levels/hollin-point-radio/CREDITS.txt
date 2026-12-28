@@ -1,0 +1,46 @@
+The Last Voice of Hollin Point, by Quoppa Escape Studio
+
+Made with an AI tool: Claude Code, by Anthropic. It wrote the story and puzzles, drew every
+image as SVG code, and synthesised every sound from sine waves and noise. No existing art,
+music or recordings were used. Everything is released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Images:
+  assets/images/cover.svg
+  assets/images/dark-hall.svg
+  assets/images/dark-studio.svg
+  assets/images/hall-door-open.svg
+  assets/images/hall-door.svg
+  assets/images/hall-fusebox-empty.svg
+  assets/images/hall-fusebox-on.svg
+  assets/images/hall-fusebox.svg
+  assets/images/hall-lamps.svg
+  assets/images/hall.svg
+  assets/images/items/fuse-holder.svg
+  assets/images/items/fuse-wire.svg
+  assets/images/items/mended-fuse.svg
+  assets/images/morse-1.svg
+  assets/images/morse-2.svg
+  assets/images/near-hall.svg
+  assets/images/near-studio.svg
+  assets/images/photograph.svg
+  assets/images/receiver-on.svg
+  assets/images/receiver-tuned.svg
+  assets/images/receiver.svg
+  assets/images/sea.svg
+  assets/images/stores.svg
+  assets/images/studio-desk-on.svg
+  assets/images/studio-desk-tuned.svg
+  assets/images/studio-desk.svg
+  assets/images/studio-lamps.svg
+  assets/images/studio.svg
+
+Sound:
+  assets/audio/click.mp3
+  assets/audio/door.mp3
+  assets/audio/morse-loop.mp3
+  assets/audio/morse.mp3
+  assets/audio/music.mp3
+  assets/audio/power.mp3
+  assets/audio/sea.mp3
+  assets/audio/tune.mp3

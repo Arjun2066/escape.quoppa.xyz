@@ -1,0 +1,1746 @@
+{
+  "schemaVersion": 1,
+  "id": "hollin-point-radio",
+  "title": "The Last Voice of Hollin Point",
+  "subtitle": "The station closed in 1987. Nobody told the transmitter.",
+  "description": "For decades a dead radio station has sent the same few beeps across the sea, all night, every night. You have been paid to go in and switch it off. Then the door swings shut, and you start to listen.",
+  "author": "Quoppa Escape Studio",
+  "difficulty": "medium",
+  "estimatedMinutes": 10,
+  "cover": "assets/images/cover.svg",
+  "startView": "studio",
+  "intro": "It should have been a ten-minute job. Walk up the headland, find the switch, turn off Hollin Point Radio.\n\nThen the wind took the steel door, and it closed behind you with a very final sort of sound.\n\nThe lights are dead. The calendar says 1987. And from the speaker, faint and patient, somebody is still sending the same message.\n\nBest played with the sound on, though you will not need it.",
+  "audio": {
+    "music": {
+      "src": "assets/audio/music.mp3",
+      "volume": 0.24
+    },
+    "ambience": [
+      {
+        "src": "assets/audio/sea.mp3",
+        "volume": 0.34
+      },
+      {
+        "src": "assets/audio/morse-loop.mp3",
+        "volume": 0.1
+      }
+    ]
+  },
+  "flags": {
+    "log_read": false,
+    "boat_seen": false,
+    "chart_read": false,
+    "holder_taken": false,
+    "wire_found": false,
+    "fuse_mended": false,
+    "power_on": false,
+    "tuned": false,
+    "door_open": false,
+    "left": false
+  },
+  "items": [
+    {
+      "id": "fuse-holder",
+      "name": "Empty Fuse Holder",
+      "description": "A china fuse with nothing left inside it.",
+      "lore": "The wire has burned clean away and left a black kiss on the china. The holder itself is fine. They built these to be mended, not thrown out.",
+      "icon": "assets/images/items/fuse-holder.svg"
+    },
+    {
+      "id": "fuse-wire",
+      "name": "Fuse Wire",
+      "description": "Thin tinned wire on a wooden spool.",
+      "lore": "The label says FIVE AMP. Somebody has added in biro: \"and not a hairpin, Ada.\"",
+      "icon": "assets/images/items/fuse-wire.svg"
+    },
+    {
+      "id": "mended-fuse",
+      "name": "Mended Fuse",
+      "description": "New wire, stretched tight between the brass ends.",
+      "lore": "Not neat, but it would pass. There is a small satisfaction in it, the sort this building was once full of.",
+      "icon": "assets/images/items/mended-fuse.svg"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "mend-fuse",
+      "ingredients": [
+        "fuse-holder",
+        "fuse-wire"
+      ],
+      "result": "mended-fuse",
+      "text": "You wind fresh wire between the two brass ends and nip it tight. One mended fuse.",
+      "actions": [
+        {
+          "type": "setFlag",
+          "flag": "fuse_mended",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/click.mp3",
+          "volume": 0.6
+        }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "station-log",
+      "type": "note",
+      "title": "The station log",
+      "style": "typewriter",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "log_read",
+          "value": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "9 November 1987. Last entry.",
+          "body": "Fog. Four hundred yards, then two hundred, then none.\n\nThe Marigold is still out. My brother's boat. His set can hear us but it can't answer, he was going to get it fixed.\n\nThe company closes us tonight whatever happens. They want the key posted to them."
+        },
+        {
+          "heading": "What I have done",
+          "body": "I've wired the transmitter to the windmill on the mast. It needs nobody now. It will go on sending while there is wind, and there is always wind.\n\nOne word, over and over. If he can hear anything, he'll hear that.\n\nThe door code is the same word. I wanted to be sure I'd never forget it."
+        },
+        {
+          "heading": "For whoever comes",
+          "body": "The rooms run off the old fuse box and it blows if you look at it. Mend it. There's wire on the stores shelf.\n\nThen tune the receiver to us and it will print what we send. We always used the Marigold's own number.\n\nThe chart is on the wall if your Morse is rusty.\n\nAda Wren, operator"
+        }
+      ]
+    },
+    {
+      "id": "boat",
+      "type": "note",
+      "title": "A photograph",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "boat_seen",
+          "value": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "",
+          "image": "assets/images/photograph.svg",
+          "body": "A small green fishing boat, very well looked after. HP 618, the Marigold.\n\nOn the back: \"Tam, day he bought her. Never seen anyone so pleased with a boat that leaks.\""
+        }
+      ]
+    },
+    {
+      "id": "morse-chart",
+      "type": "note",
+      "title": "Morse chart",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "chart_read",
+          "value": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "A to M",
+          "image": "assets/images/morse-1.svg",
+          "body": "A dot is short and a dash is long.\n\nLetters come in groups. Read one group, find it here, write it down, and go on to the next."
+        },
+        {
+          "heading": "N to Z",
+          "image": "assets/images/morse-2.svg",
+          "body": "In pencil, underneath:\n\n\"Ada, you are the only person I know who hums in this. T.\""
+        }
+      ]
+    },
+    {
+      "id": "stores",
+      "type": "clutter",
+      "title": "The stores shelf",
+      "image": "assets/images/stores.svg",
+      "prompt": "Twenty-six years of things that might come in useful.",
+      "targets": [
+        {
+          "id": "headphones",
+          "label": "Headphones",
+          "polygon": [
+            {
+              "x": 28.39,
+              "y": 32.87
+            },
+            {
+              "x": 38.28,
+              "y": 32.87
+            },
+            {
+              "x": 38.28,
+              "y": 48.61
+            },
+            {
+              "x": 28.39,
+              "y": 48.61
+            }
+          ]
+        },
+        {
+          "id": "reel",
+          "label": "Tape reel",
+          "polygon": [
+            {
+              "x": 40.36,
+              "y": 32.87
+            },
+            {
+              "x": 49.22,
+              "y": 32.87
+            },
+            {
+              "x": 49.22,
+              "y": 48.61
+            },
+            {
+              "x": 40.36,
+              "y": 48.61
+            }
+          ]
+        },
+        {
+          "id": "microphone",
+          "label": "Microphone",
+          "polygon": [
+            {
+              "x": 53.12,
+              "y": 27.5
+            },
+            {
+              "x": 59.38,
+              "y": 27.5
+            },
+            {
+              "x": 59.38,
+              "y": 48.8
+            },
+            {
+              "x": 53.12,
+              "y": 48.8
+            }
+          ]
+        },
+        {
+          "id": "clock",
+          "label": "Alarm clock",
+          "polygon": [
+            {
+              "x": 22.66,
+              "y": 75.0
+            },
+            {
+              "x": 31.51,
+              "y": 75.0
+            },
+            {
+              "x": 31.51,
+              "y": 93.52
+            },
+            {
+              "x": 22.66,
+              "y": 93.52
+            }
+          ]
+        },
+        {
+          "id": "tea",
+          "label": "Tea tin",
+          "polygon": [
+            {
+              "x": 62.76,
+              "y": 78.7
+            },
+            {
+              "x": 69.53,
+              "y": 78.7
+            },
+            {
+              "x": 69.53,
+              "y": 93.52
+            },
+            {
+              "x": 62.76,
+              "y": 93.52
+            }
+          ]
+        },
+        {
+          "id": "wire",
+          "label": "Fuse wire",
+          "polygon": [
+            {
+              "x": 70.05,
+              "y": 86.3
+            },
+            {
+              "x": 75.78,
+              "y": 86.3
+            },
+            {
+              "x": 75.78,
+              "y": 93.7
+            },
+            {
+              "x": 70.05,
+              "y": 93.7
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "fuse-wire"
+        },
+        {
+          "type": "setFlag",
+          "flag": "wire_found",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/click.mp3",
+          "volume": 0.5
+        },
+        {
+          "type": "showDialogue",
+          "text": "Behind the tea, a spool of fuse wire. Five amp. Exactly what it was kept for."
+        }
+      ]
+    },
+    {
+      "id": "tuning",
+      "type": "dial",
+      "title": "The tuning drums",
+      "prompt": "Three numbers. Where was she sending?",
+      "rings": [
+        [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "0",
+          "1"
+        ]
+      ],
+      "solution": [
+        "6",
+        "1",
+        "8"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "tuned",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/tune.mp3",
+          "volume": 0.8
+        },
+        {
+          "type": "showDialogue",
+          "text": "The hiss folds away and the signal steps forward, clear as a bell. The receiver chatters, and a strip of paper tape slides out."
+        }
+      ]
+    },
+    {
+      "id": "door-code",
+      "type": "keypad",
+      "title": "The door lock",
+      "mode": "alphanumeric",
+      "finish": "steel",
+      "solution": "HOME",
+      "prompt": "One word.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "door_open",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/door.mp3",
+          "volume": 0.9
+        },
+        {
+          "type": "showDialogue",
+          "text": "Bolts slide back, one after another. The door swings out on cold air, and a sunrise."
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "studio",
+      "name": "The studio",
+      "kind": "room",
+      "nav": {
+        "right": "hall"
+      },
+      "lighting": {
+        "vignette": 0.45,
+        "warmth": 0.08,
+        "dust": 0.55
+      },
+      "layers": [
+        {
+          "id": "sea",
+          "name": "Sea and mast",
+          "depth": "background",
+          "src": "assets/images/sea.svg",
+          "parallax": 3,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "wall",
+          "name": "Studio",
+          "depth": "background",
+          "src": "assets/images/studio.svg",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "desk",
+          "name": "Desk",
+          "depth": "midground",
+          "src": "assets/images/studio-desk.svg",
+          "parallax": 17,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tuned",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/studio-desk-tuned.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "power_on",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/studio-desk-on.svg"
+            }
+          ]
+        },
+        {
+          "id": "lamps",
+          "name": "Lamps",
+          "depth": "midground",
+          "src": "assets/images/studio-lamps.svg",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "power_on",
+                  "value": false
+                }
+              ],
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "dark",
+          "name": "Darkness",
+          "depth": "midground",
+          "src": "assets/images/dark-studio.svg",
+          "parallax": 0,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "power_on",
+                  "value": true
+                }
+              ],
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "name": "Close to you",
+          "depth": "foreground",
+          "src": "assets/images/near-studio.svg",
+          "parallax": 44,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "mast",
+          "label": "Radio mast",
+          "polygon": [
+            {
+              "x": 32.81,
+              "y": 15.56
+            },
+            {
+              "x": 39.17,
+              "y": 15.56
+            },
+            {
+              "x": 40.1,
+              "y": 39.81
+            },
+            {
+              "x": 35.21,
+              "y": 39.81
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The red lamp on the mast is not blinking evenly. Short, short, short, short. Then long ones. It is saying the same thing as the speaker."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "window",
+          "label": "The sea",
+          "polygon": [
+            {
+              "x": 41.67,
+              "y": 15.74
+            },
+            {
+              "x": 77.08,
+              "y": 15.74
+            },
+            {
+              "x": 77.08,
+              "y": 44.44
+            },
+            {
+              "x": 41.67,
+              "y": 44.44
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Fog, and water under it. Somewhere out there a buoy bell rings when it feels like it."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "photograph",
+          "label": "Photograph of a boat",
+          "polygon": [
+            {
+              "x": 5.1,
+              "y": 17.41
+            },
+            {
+              "x": 18.85,
+              "y": 17.41
+            },
+            {
+              "x": 18.85,
+              "y": 32.59
+            },
+            {
+              "x": 5.1,
+              "y": 32.59
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "boat"
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "lifebelt",
+          "label": "Lifebelt",
+          "polygon": [
+            {
+              "x": 11.98,
+              "y": 37.41
+            },
+            {
+              "x": 14.06,
+              "y": 38.89
+            },
+            {
+              "x": 14.17,
+              "y": 51.85
+            },
+            {
+              "x": 11.98,
+              "y": 54.81
+            },
+            {
+              "x": 8.33,
+              "y": 51.85
+            },
+            {
+              "x": 7.19,
+              "y": 46.11
+            },
+            {
+              "x": 8.54,
+              "y": 39.81
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Red and white, never used. It has been dusted more recently than anything else in here."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "clock",
+          "label": "Clock",
+          "polygon": [
+            {
+              "x": 85.42,
+              "y": 12.04
+            },
+            {
+              "x": 91.67,
+              "y": 12.04
+            },
+            {
+              "x": 91.67,
+              "y": 23.15
+            },
+            {
+              "x": 85.42,
+              "y": 23.15
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Five past three. It stopped when the lights did."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "on-air",
+          "label": "On air sign",
+          "polygon": [
+            {
+              "x": 82.92,
+              "y": 27.41
+            },
+            {
+              "x": 94.17,
+              "y": 27.41
+            },
+            {
+              "x": 94.17,
+              "y": 35.56
+            },
+            {
+              "x": 82.92,
+              "y": 35.56
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Lit. It should not be. It must share its supply with the transmitter, and the transmitter has never stopped."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "calendar",
+          "label": "Calendar",
+          "polygon": [
+            {
+              "x": 84.79,
+              "y": 39.81
+            },
+            {
+              "x": 91.67,
+              "y": 39.81
+            },
+            {
+              "x": 91.67,
+              "y": 55.19
+            },
+            {
+              "x": 84.79,
+              "y": 55.19
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "9 November 1987. Nobody has turned the page."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "tape-machine",
+          "label": "Tape machine",
+          "polygon": [
+            {
+              "x": 14.38,
+              "y": 40.74
+            },
+            {
+              "x": 34.69,
+              "y": 40.74
+            },
+            {
+              "x": 34.69,
+              "y": 65.19
+            },
+            {
+              "x": 14.38,
+              "y": 65.19
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "power_on",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The reels turn, playing thirty-year-old silence. If you listen closely there is somebody breathing, waiting to begin."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Two reels of tape, stopped mid-sentence. No power."
+                }
+              ]
+            }
+          ],
+          "layerId": "desk"
+        },
+        {
+          "id": "receiver",
+          "label": "Receiver",
+          "polygon": [
+            {
+              "x": 60.94,
+              "y": 45.0
+            },
+            {
+              "x": 81.77,
+              "y": 45.0
+            },
+            {
+              "x": 81.77,
+              "y": 65.93
+            },
+            {
+              "x": 60.94,
+              "y": 65.93
+            }
+          ],
+          "cursor": "navigate",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "receiver"
+                }
+              ]
+            }
+          ],
+          "layerId": "desk"
+        },
+        {
+          "id": "log",
+          "label": "Station log",
+          "polygon": [
+            {
+              "x": 40.83,
+              "y": 66.3
+            },
+            {
+              "x": 57.71,
+              "y": 66.3
+            },
+            {
+              "x": 57.71,
+              "y": 73.15
+            },
+            {
+              "x": 40.83,
+              "y": 73.15
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "station-log"
+                }
+              ]
+            }
+          ],
+          "layerId": "desk"
+        },
+        {
+          "id": "mug",
+          "label": "Mug",
+          "polygon": [
+            {
+              "x": 35.94,
+              "y": 64.63
+            },
+            {
+              "x": 40.73,
+              "y": 64.63
+            },
+            {
+              "x": 40.73,
+              "y": 71.85
+            },
+            {
+              "x": 35.94,
+              "y": 71.85
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "World's Loudest Sister, it says. It has been washed, and put back ready."
+                }
+              ]
+            }
+          ],
+          "layerId": "desk"
+        }
+      ]
+    },
+    {
+      "id": "hall",
+      "name": "The transmitter hall",
+      "kind": "room",
+      "nav": {
+        "left": "studio"
+      },
+      "lighting": {
+        "vignette": 0.45,
+        "warmth": 0.1,
+        "dust": 0.5
+      },
+      "layers": [
+        {
+          "id": "wall",
+          "name": "Transmitter hall",
+          "depth": "background",
+          "src": "assets/images/hall.svg",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "fusebox",
+          "name": "Fuse box",
+          "depth": "background",
+          "src": "assets/images/hall-fusebox.svg",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "power_on",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/hall-fusebox-on.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "holder_taken",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/hall-fusebox-empty.svg"
+            }
+          ]
+        },
+        {
+          "id": "door",
+          "name": "Steel door",
+          "depth": "background",
+          "src": "assets/images/hall-door.svg",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "door_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/hall-door-open.svg"
+            }
+          ]
+        },
+        {
+          "id": "lamps",
+          "name": "Lamps",
+          "depth": "midground",
+          "src": "assets/images/hall-lamps.svg",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "power_on",
+                  "value": false
+                }
+              ],
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "dark",
+          "name": "Darkness",
+          "depth": "midground",
+          "src": "assets/images/dark-hall.svg",
+          "parallax": 0,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "power_on",
+                  "value": true
+                }
+              ],
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "name": "Close to you",
+          "depth": "foreground",
+          "src": "assets/images/near-hall.svg",
+          "parallax": 44,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "transmitters",
+          "label": "Transmitters",
+          "polygon": [
+            {
+              "x": 5.21,
+              "y": 18.15
+            },
+            {
+              "x": 28.23,
+              "y": 18.15
+            },
+            {
+              "x": 28.23,
+              "y": 87.04
+            },
+            {
+              "x": 5.21,
+              "y": 87.04
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Warm to the touch, and humming. Two cabinets of glowing valves, fed by the wind, doing the only job they were ever given."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "stores",
+          "label": "Stores shelf",
+          "polygon": [
+            {
+              "x": 30.21,
+              "y": 30.56
+            },
+            {
+              "x": 46.35,
+              "y": 30.56
+            },
+            {
+              "x": 46.35,
+              "y": 86.67
+            },
+            {
+              "x": 30.21,
+              "y": 86.67
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wire_found",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Valves, logs, tapes, and a box marked \"Do not post\". You have the wire."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "stores"
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "fusebox",
+          "label": "Fuse box",
+          "polygon": [
+            {
+              "x": 49.17,
+              "y": 32.59
+            },
+            {
+              "x": 59.38,
+              "y": 32.59
+            },
+            {
+              "x": 59.38,
+              "y": 58.15
+            },
+            {
+              "x": 49.17,
+              "y": 58.15
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "power_on",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Three good fuses. The green light looks quite proud of itself."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "mended-fuse"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "mended-fuse"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "power_on",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/power.mp3",
+                  "volume": 0.9
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The fuse snaps home. A clunk, a hum, and the lamps come up one by one, for the first time since 1987."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "mended-fuse"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The gap in the middle is waiting. Take the mended fuse in hand first."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "holder_taken",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "giveItem",
+                  "itemId": "fuse-holder"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "holder_taken",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/click.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The middle fuse is burnt black. You pull it out. The china is sound, but the wire inside has gone."
+                }
+              ]
+            },
+            {
+              "id": "rule-5",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "An empty slot, marked ROOMS. It wants a fuse with some wire in it."
+                }
+              ]
+            }
+          ],
+          "layerId": "fusebox"
+        },
+        {
+          "id": "chart",
+          "label": "Morse chart",
+          "polygon": [
+            {
+              "x": 60.94,
+              "y": 26.67
+            },
+            {
+              "x": 72.4,
+              "y": 26.67
+            },
+            {
+              "x": 72.4,
+              "y": 55.93
+            },
+            {
+              "x": 60.94,
+              "y": 55.93
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "morse-chart"
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "door",
+          "label": "Steel door",
+          "polygon": [
+            {
+              "x": 76.56,
+              "y": 19.63
+            },
+            {
+              "x": 93.75,
+              "y": 19.63
+            },
+            {
+              "x": 93.75,
+              "y": 87.41
+            },
+            {
+              "x": 76.56,
+              "y": 87.41
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "door_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "left",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/morse.mp3",
+                  "volume": 0.5
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You stop with your hand on the switch for a moment. Then you leave it exactly as it is, and walk out."
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "door-code"
+                }
+              ]
+            }
+          ],
+          "layerId": "door"
+        }
+      ]
+    },
+    {
+      "id": "receiver",
+      "name": "The receiver",
+      "kind": "closeup",
+      "parentId": "studio",
+      "nav": {},
+      "lighting": {
+        "vignette": 0.45,
+        "warmth": 0.08,
+        "dust": 0.3
+      },
+      "layers": [
+        {
+          "id": "receiver",
+          "name": "Receiver",
+          "depth": "background",
+          "src": "assets/images/receiver.svg",
+          "parallax": 10,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tuned",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/receiver-tuned.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "power_on",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/receiver-on.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "drums",
+          "label": "Tuning drums",
+          "polygon": [
+            {
+              "x": 36.04,
+              "y": 33.33
+            },
+            {
+              "x": 63.96,
+              "y": 33.33
+            },
+            {
+              "x": 63.96,
+              "y": 53.52
+            },
+            {
+              "x": 36.04,
+              "y": 53.52
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tuned",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "618. Nobody has moved off it since."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "power_on",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "tuning"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/click.mp3",
+                  "volume": 0.4
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The drums turn, but nothing lights. The receiver has no power."
+                }
+              ]
+            }
+          ],
+          "layerId": "receiver"
+        },
+        {
+          "id": "speaker",
+          "label": "Speaker",
+          "polygon": [
+            {
+              "x": 9.38,
+              "y": 33.33
+            },
+            {
+              "x": 30.21,
+              "y": 33.33
+            },
+            {
+              "x": 30.21,
+              "y": 56.48
+            },
+            {
+              "x": 9.38,
+              "y": 56.48
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tuned",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/morse.mp3",
+                  "volume": 0.8
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Four short. Three long. Two long. One short. Then a pause, as if for an answer."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The signal is in there, under the hiss. Too faint to be sure of."
+                }
+              ]
+            }
+          ],
+          "layerId": "receiver"
+        },
+        {
+          "id": "tape",
+          "label": "Message tape",
+          "polygon": [
+            {
+              "x": 14.58,
+              "y": 60.74
+            },
+            {
+              "x": 85.42,
+              "y": 60.74
+            },
+            {
+              "x": 85.42,
+              "y": 74.44
+            },
+            {
+              "x": 14.58,
+              "y": 74.44
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "tuned",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/morse.mp3",
+                  "volume": 0.7
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Four groups, with a red line between each. Four short. Three long. Two long. One short. The chart in the next room will turn them into letters."
+                }
+              ]
+            }
+          ],
+          "layerId": "receiver"
+        },
+        {
+          "id": "scale",
+          "label": "Tuning scale",
+          "polygon": [
+            {
+              "x": 20.83,
+              "y": 12.04
+            },
+            {
+              "x": 79.17,
+              "y": 12.04
+            },
+            {
+              "x": 79.17,
+              "y": 29.63
+            },
+            {
+              "x": 20.83,
+              "y": 29.63
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Numbers from nought to ten, and a needle. The figures that matter are on the drums underneath."
+                }
+              ]
+            }
+          ],
+          "layerId": "receiver"
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-log",
+      "requiredFlagNotSet": "log_read",
+      "when": [],
+      "nudgeText": "The last person to work here left instructions.",
+      "explicitSolutionText": "In the studio, click the open log on the desk and read all three pages."
+    },
+    {
+      "id": "hint-holder",
+      "requiredFlagNotSet": "holder_taken",
+      "when": [],
+      "nudgeText": "No lights. Whatever feeds these rooms has given up.",
+      "explicitSolutionText": "Go right to the transmitter hall and click the fuse box in the middle of the wall. You take out the burnt fuse."
+    },
+    {
+      "id": "hint-wire",
+      "requiredFlagNotSet": "wire_found",
+      "when": [],
+      "nudgeText": "The fuse holder is fine. It only needs what goes inside it.",
+      "explicitSolutionText": "In the transmitter hall, click the stores shelf and find all six things on the list. The fuse wire is on the bottom shelf, just right of the tea tin."
+    },
+    {
+      "id": "hint-mend",
+      "requiredFlagNotSet": "fuse_mended",
+      "when": [],
+      "nudgeText": "You have a holder with no wire, and wire with no holder.",
+      "explicitSolutionText": "In your things at the bottom of the screen, drag the fuse wire onto the empty fuse holder. You can also click one, then the other."
+    },
+    {
+      "id": "hint-power",
+      "requiredFlagNotSet": "power_on",
+      "when": [],
+      "nudgeText": "A mended fuse is no use in your pocket.",
+      "explicitSolutionText": "Click the mended fuse to hold it, then click the fuse box in the transmitter hall."
+    },
+    {
+      "id": "hint-tune",
+      "requiredFlagNotSet": "tuned",
+      "when": [],
+      "nudgeText": "Ada always sent on the Marigold's own number. Boats wear theirs on the side.",
+      "explicitSolutionText": "The photograph in the studio shows the number HP 618. Click the receiver on the desk, click the three drums, set them to 6, 1, 8 and pull."
+    },
+    {
+      "id": "hint-door",
+      "requiredFlagNotSet": "door_open",
+      "when": [],
+      "nudgeText": "The receiver has printed the message. The chart in the hall turns it into letters.",
+      "explicitSolutionText": "The tape reads four short (H), three long (O), two long (M), one short (E). Click the steel door in the transmitter hall and enter HOME."
+    },
+    {
+      "id": "hint-leave",
+      "requiredFlagNotSet": "left",
+      "when": [],
+      "nudgeText": "The door is open.",
+      "explicitSolutionText": "Click the open door in the transmitter hall."
+    }
+  ],
+  "victory": {
+    "title": "Still on the air",
+    "text": "Outside, the fog has lifted off the water. A small green boat is coming in past the headland, with somebody grey-haired at the wheel, steering by the sound of it. At ten the company rings to ask whether you managed to switch it off. You tell them it is all taken care of."
+  }
+}
