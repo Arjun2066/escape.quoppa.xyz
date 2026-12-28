@@ -1,0 +1,37 @@
+The 11:52 to Evermere, by Quoppa Escape Studio
+
+Made with an AI tool: Claude Code, by Anthropic. It wrote the story and
+puzzles, drew every image as SVG code, and synthesised every sound from sine waves and
+noise. No existing art, music or recordings were used. Everything is released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Images:
+  assets/images/compartment-near.svg
+  assets/images/compartment-seats.svg
+  assets/images/compartment.svg
+  assets/images/corridor-board-lit.svg
+  assets/images/corridor-board.svg
+  assets/images/corridor-locker-open.svg
+  assets/images/corridor-locker.svg
+  assets/images/corridor-near.svg
+  assets/images/corridor.svg
+  assets/images/cover.svg
+  assets/images/evermere.svg
+  assets/images/items/green-glass.svg
+  assets/images/items/green-lantern.svg
+  assets/images/items/signal-lantern.svg
+  assets/images/land.svg
+  assets/images/locker-empty.svg
+  assets/images/locker-open.svg
+  assets/images/locker.svg
+  assets/images/route-map.svg
+  assets/images/suitcase.svg
+
+Sound:
+  assets/audio/flaps.mp3
+  assets/audio/glass.mp3
+  assets/audio/music.mp3
+  assets/audio/rattle.mp3
+  assets/audio/train.mp3
+  assets/audio/unlatch.mp3
+  assets/audio/whistle.mp3

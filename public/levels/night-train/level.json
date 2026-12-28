@@ -1,0 +1,1432 @@
+{
+  "schemaVersion": 1,
+  "id": "night-train",
+  "title": "The 11:52 to Evermere",
+  "subtitle": "It has left on time four hundred and six times. It has never arrived.",
+  "description": "You boarded the last train of the night and fell asleep. That was a while ago. The same three stations keep going by, the clock has not moved, and somebody on board would rather you never got off.",
+  "author": "Quoppa Escape Studio",
+  "difficulty": "easy",
+  "estimatedMinutes": 8,
+  "cover": "assets/images/cover.svg",
+  "startView": "compartment",
+  "intro": "You wake to the sound of the rails.\n\nThe clock on the wall says 11:52. It said 11:52 when you got on. Outside, the same farmhouse goes by with the same two windows lit.\n\nYour ticket says Evermere, the last stop. You are beginning to think nobody has ever seen it.",
+  "audio": {
+    "music": {
+      "src": "assets/audio/music.mp3",
+      "volume": 0.3
+    },
+    "ambience": [
+      {
+        "src": "assets/audio/train.mp3",
+        "volume": 0.4
+      }
+    ]
+  },
+  "flags": {
+    "log_read": false,
+    "map_read": false,
+    "glass_found": false,
+    "board_set": false,
+    "locker_open": false,
+    "lantern_taken": false,
+    "lamp_green": false,
+    "arrived": false
+  },
+  "items": [
+    {
+      "id": "green-glass",
+      "name": "Green Glass",
+      "description": "A round green lens in a brass rim.",
+      "lore": "Cut to fit the front of a railway lamp. Hold it up and the whole compartment looks like the bottom of the sea.",
+      "icon": "assets/images/items/green-glass.svg"
+    },
+    {
+      "id": "signal-lantern",
+      "name": "Signal Lantern",
+      "description": "The conductor's lamp. It only shows white.",
+      "lore": "Four clips around the front hold nothing. A white light tells the driver somebody is awake back here. It does not tell him to go on.",
+      "icon": "assets/images/items/signal-lantern.svg"
+    },
+    {
+      "id": "green-lantern",
+      "name": "Green Lantern",
+      "description": "A green light. On any railway it means: go on.",
+      "lore": "It throws a steady green circle on the wall. The train seems to lean towards it, like a dog that has heard its lead.",
+      "icon": "assets/images/items/green-lantern.svg"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "fit-glass",
+      "ingredients": [
+        "green-glass",
+        "signal-lantern"
+      ],
+      "result": "green-lantern",
+      "text": "The lens turns a quarter and locks. The white flame goes green.",
+      "actions": [
+        {
+          "type": "setFlag",
+          "flag": "lamp_green",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/glass.mp3",
+          "volume": 0.6
+        }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "logbook",
+      "type": "note",
+      "title": "The conductor's log",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "log_read",
+          "value": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "The 11:52, as usual",
+          "body": "Left on time. We have now left on time four hundred and six times.\n\nThe passengers see the same three stations go by: Kingsholt, Goosemarsh, Saltmoor, though I have not put them in order here. Then it is 11:52 again, and we leave on time.\n\nNobody has complained. They are mostly asleep."
+        },
+        {
+          "heading": "Why we do not arrive",
+          "body": "Evermere is my last stop as well. When we get there I hand in my keys, and after forty years I would not know what to do with a morning.\n\nSo I cleared the destination board. A train that is not told where it is going does not get there.\n\nI took the green glass out of my lamp, too, and hid it in the suitcase nobody has claimed."
+        },
+        {
+          "heading": "If you mean to finish it",
+          "body": "Show the board our three stations, first to last. The emblems are on the map in the corridor.\n\nKingsholt is the last one before Evermere. And in all these years I have never seen Goosemarsh come first.\n\nThe board will tell you when we arrive. My locker opens to that.\n\nThen a green light, at the end door. The driver will be so pleased.\n\nO. Marrow"
+        }
+      ]
+    },
+    {
+      "id": "route-map",
+      "type": "note",
+      "title": "Route map",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "map_read",
+          "value": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "",
+          "image": "assets/images/route-map.svg",
+          "body": "Every station on the line keeps its emblem over the door, so that passengers who wake suddenly know where they are.\n\nThe anchor is Saltmoor. The feather is Goosemarsh. The crown is Kingsholt.\n\nSomebody has gone over the loop in pencil, round and round, until the paper wore thin."
+        }
+      ]
+    },
+    {
+      "id": "suitcase",
+      "type": "clutter",
+      "title": "The unclaimed suitcase",
+      "image": "assets/images/suitcase.svg",
+      "prompt": "Somebody packed for a holiday they never reached.",
+      "targets": [
+        {
+          "id": "watch",
+          "label": "Pocket watch",
+          "polygon": [
+            {
+              "x": 25.26,
+              "y": 43.06
+            },
+            {
+              "x": 33.07,
+              "y": 43.06
+            },
+            {
+              "x": 33.07,
+              "y": 60.65
+            },
+            {
+              "x": 25.26,
+              "y": 60.65
+            }
+          ]
+        },
+        {
+          "id": "postcard",
+          "label": "Postcard",
+          "polygon": [
+            {
+              "x": 45.57,
+              "y": 14.35
+            },
+            {
+              "x": 59.64,
+              "y": 14.35
+            },
+            {
+              "x": 59.64,
+              "y": 31.94
+            },
+            {
+              "x": 45.57,
+              "y": 31.94
+            }
+          ]
+        },
+        {
+          "id": "card",
+          "label": "Queen of hearts",
+          "polygon": [
+            {
+              "x": 60.94,
+              "y": 59.26
+            },
+            {
+              "x": 67.19,
+              "y": 59.26
+            },
+            {
+              "x": 67.19,
+              "y": 74.07
+            },
+            {
+              "x": 60.94,
+              "y": 74.07
+            }
+          ]
+        },
+        {
+          "id": "spectacles",
+          "label": "Spectacles",
+          "polygon": [
+            {
+              "x": 15.89,
+              "y": 59.44
+            },
+            {
+              "x": 27.86,
+              "y": 59.44
+            },
+            {
+              "x": 27.86,
+              "y": 68.33
+            },
+            {
+              "x": 15.89,
+              "y": 68.33
+            }
+          ]
+        },
+        {
+          "id": "ticket",
+          "label": "Single ticket",
+          "polygon": [
+            {
+              "x": 47.14,
+              "y": 77.96
+            },
+            {
+              "x": 58.07,
+              "y": 77.96
+            },
+            {
+              "x": 58.07,
+              "y": 86.85
+            },
+            {
+              "x": 47.14,
+              "y": 86.85
+            }
+          ]
+        },
+        {
+          "id": "glass",
+          "label": "Green glass",
+          "polygon": [
+            {
+              "x": 70.57,
+              "y": 34.72
+            },
+            {
+              "x": 77.34,
+              "y": 34.72
+            },
+            {
+              "x": 77.34,
+              "y": 46.76
+            },
+            {
+              "x": 70.57,
+              "y": 46.76
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "green-glass"
+        },
+        {
+          "type": "setFlag",
+          "flag": "glass_found",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/glass.mp3",
+          "volume": 0.4
+        },
+        {
+          "type": "showDialogue",
+          "text": "Under the blanket, a lens of green glass. That was never part of anybody's holiday."
+        }
+      ]
+    },
+    {
+      "id": "destination",
+      "type": "dial",
+      "title": "The destination board",
+      "prompt": "First stop, second stop, third stop.",
+      "rings": [
+        [
+          "crown",
+          "star",
+          "feather",
+          "key",
+          "anchor",
+          "moon"
+        ],
+        [
+          "key",
+          "crown",
+          "moon",
+          "anchor",
+          "star",
+          "feather"
+        ],
+        [
+          "anchor",
+          "moon",
+          "star",
+          "feather",
+          "key",
+          "crown"
+        ]
+      ],
+      "solution": [
+        "anchor",
+        "feather",
+        "crown"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "board_set",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/flaps.mp3",
+          "volume": 0.8
+        },
+        {
+          "type": "showDialogue",
+          "text": "The flaps rattle round, hesitate, and settle. EVERMERE, 00:17. It is the first new thing you have read all night."
+        }
+      ]
+    },
+    {
+      "id": "locker-code",
+      "type": "keypad",
+      "title": "The conductor's locker",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "0017",
+      "prompt": "Four digits, like a time on a timetable.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "locker_open",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/unlatch.mp3",
+          "volume": 0.9
+        },
+        {
+          "type": "showDialogue",
+          "text": "The latch drops. Inside: a coat, a flag, a photograph, and a lamp still burning."
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "compartment",
+      "name": "Compartment four",
+      "kind": "room",
+      "nav": {
+        "right": "corridor"
+      },
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.25,
+        "dust": 0.45
+      },
+      "layers": [
+        {
+          "id": "land",
+          "name": "The country going by",
+          "depth": "background",
+          "src": "assets/images/land.svg",
+          "parallax": 3,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "arrived",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/evermere.svg"
+            }
+          ]
+        },
+        {
+          "id": "wall",
+          "name": "Compartment",
+          "depth": "background",
+          "src": "assets/images/compartment.svg",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "seats",
+          "name": "Seats and table",
+          "depth": "midground",
+          "src": "assets/images/compartment-seats.svg",
+          "parallax": 18,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "near",
+          "name": "Curtains",
+          "depth": "foreground",
+          "src": "assets/images/compartment-near.svg",
+          "parallax": 44,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "window",
+          "label": "Window",
+          "polygon": [
+            {
+              "x": 34.79,
+              "y": 18.89
+            },
+            {
+              "x": 65.21,
+              "y": 18.89
+            },
+            {
+              "x": 65.21,
+              "y": 51.85
+            },
+            {
+              "x": 34.79,
+              "y": 51.85
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A farmhouse, two lit windows, a line of poles. You count to twenty. A farmhouse, two lit windows."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "clock",
+          "label": "Clock",
+          "polygon": [
+            {
+              "x": 74.58,
+              "y": 22.04
+            },
+            {
+              "x": 80.62,
+              "y": 22.04
+            },
+            {
+              "x": 80.62,
+              "y": 32.78
+            },
+            {
+              "x": 74.58,
+              "y": 32.78
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "11:52. The second hand is trying. It gets as far as twelve and thinks better of it."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "boat",
+          "label": "Picture of a boat",
+          "polygon": [
+            {
+              "x": 19.38,
+              "y": 19.44
+            },
+            {
+              "x": 25.83,
+              "y": 19.44
+            },
+            {
+              "x": 25.83,
+              "y": 34.26
+            },
+            {
+              "x": 19.38,
+              "y": 34.26
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A sailing boat, going nowhere, quite happily."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "seat",
+          "label": "Empty seat",
+          "polygon": [
+            {
+              "x": 9.9,
+              "y": 92.59
+            },
+            {
+              "x": 6.25,
+              "y": 77.78
+            },
+            {
+              "x": 15.62,
+              "y": 64.44
+            },
+            {
+              "x": 24.48,
+              "y": 66.48
+            },
+            {
+              "x": 24.69,
+              "y": 74.07
+            },
+            {
+              "x": 12.5,
+              "y": 97.22
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Still warm. You were asleep here a minute ago, or a year."
+                }
+              ]
+            }
+          ],
+          "layerId": "seats"
+        },
+        {
+          "id": "logbook",
+          "label": "Conductor's log",
+          "polygon": [
+            {
+              "x": 41.98,
+              "y": 66.48
+            },
+            {
+              "x": 56.04,
+              "y": 66.48
+            },
+            {
+              "x": 56.04,
+              "y": 73.15
+            },
+            {
+              "x": 41.98,
+              "y": 73.15
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "logbook"
+                }
+              ]
+            }
+          ],
+          "layerId": "seats"
+        },
+        {
+          "id": "tea",
+          "label": "Cup of tea",
+          "polygon": [
+            {
+              "x": 35.94,
+              "y": 67.41
+            },
+            {
+              "x": 40.21,
+              "y": 67.41
+            },
+            {
+              "x": 40.21,
+              "y": 72.59
+            },
+            {
+              "x": 35.94,
+              "y": 72.59
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Hot. It has been hot for four hundred and six nights."
+                }
+              ]
+            }
+          ],
+          "layerId": "seats"
+        },
+        {
+          "id": "suitcase",
+          "label": "Unclaimed suitcase",
+          "polygon": [
+            {
+              "x": 73.12,
+              "y": 66.11
+            },
+            {
+              "x": 86.46,
+              "y": 63.52
+            },
+            {
+              "x": 89.38,
+              "y": 74.07
+            },
+            {
+              "x": 89.38,
+              "y": 78.89
+            },
+            {
+              "x": 74.69,
+              "y": 83.7
+            },
+            {
+              "x": 73.23,
+              "y": 70.93
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "glass_found",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A shirt, a blanket, sea tables. You have what was hidden here."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "suitcase"
+                }
+              ]
+            }
+          ],
+          "layerId": "seats"
+        }
+      ]
+    },
+    {
+      "id": "corridor",
+      "name": "The corridor",
+      "kind": "room",
+      "nav": {
+        "left": "compartment"
+      },
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.22,
+        "dust": 0.45
+      },
+      "layers": [
+        {
+          "id": "land",
+          "name": "The country going by",
+          "depth": "background",
+          "src": "assets/images/land.svg",
+          "parallax": 3,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "arrived",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/evermere.svg"
+            }
+          ]
+        },
+        {
+          "id": "wall",
+          "name": "Corridor",
+          "depth": "background",
+          "src": "assets/images/corridor.svg",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "board",
+          "name": "Destination board",
+          "depth": "midground",
+          "src": "assets/images/corridor-board.svg",
+          "parallax": 11,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "board_set",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/corridor-board-lit.svg"
+            }
+          ]
+        },
+        {
+          "id": "locker",
+          "name": "Conductor's locker",
+          "depth": "midground",
+          "src": "assets/images/corridor-locker.svg",
+          "parallax": 11,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "locker_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/corridor-locker-open.svg"
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "name": "Hand straps",
+          "depth": "foreground",
+          "src": "assets/images/corridor-near.svg",
+          "parallax": 40,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "window",
+          "label": "Window",
+          "polygon": [
+            {
+              "x": 6.25,
+              "y": 22.78
+            },
+            {
+              "x": 31.77,
+              "y": 22.78
+            },
+            {
+              "x": 31.77,
+              "y": 56.11
+            },
+            {
+              "x": 6.25,
+              "y": 56.11
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Your own face in the glass, and the dark going past behind it."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "coat",
+          "label": "Conductor's coat",
+          "polygon": [
+            {
+              "x": 33.96,
+              "y": 19.81
+            },
+            {
+              "x": 38.96,
+              "y": 19.81
+            },
+            {
+              "x": 40.21,
+              "y": 54.63
+            },
+            {
+              "x": 32.71,
+              "y": 54.63
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Pressed, brushed, and ready for morning. In the pocket is a retirement card, signed by everyone, unopened."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "board",
+          "label": "Destination board",
+          "polygon": [
+            {
+              "x": 37.29,
+              "y": 7.96
+            },
+            {
+              "x": 62.71,
+              "y": 7.96
+            },
+            {
+              "x": 62.71,
+              "y": 19.26
+            },
+            {
+              "x": 37.29,
+              "y": 19.26
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "board_set",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Anchor, feather, crown. Then: EVERMERE, 00:17."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "destination"
+                }
+              ]
+            }
+          ],
+          "layerId": "board"
+        },
+        {
+          "id": "map",
+          "label": "Route map",
+          "polygon": [
+            {
+              "x": 60.42,
+              "y": 29.26
+            },
+            {
+              "x": 77.29,
+              "y": 29.26
+            },
+            {
+              "x": 77.29,
+              "y": 46.67
+            },
+            {
+              "x": 60.42,
+              "y": 46.67
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "route-map"
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        },
+        {
+          "id": "locker",
+          "label": "Conductor's locker",
+          "polygon": [
+            {
+              "x": 80.73,
+              "y": 23.15
+            },
+            {
+              "x": 95.31,
+              "y": 23.15
+            },
+            {
+              "x": 95.31,
+              "y": 87.96
+            },
+            {
+              "x": 80.73,
+              "y": 87.96
+            }
+          ],
+          "cursor": "navigate",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "locker"
+                }
+              ]
+            }
+          ],
+          "layerId": "locker"
+        },
+        {
+          "id": "end-door",
+          "label": "End door",
+          "polygon": [
+            {
+              "x": 41.46,
+              "y": 22.22
+            },
+            {
+              "x": 58.54,
+              "y": 22.22
+            },
+            {
+              "x": 58.54,
+              "y": 87.96
+            },
+            {
+              "x": 41.46,
+              "y": 87.96
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "arrived",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The platform is right there."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "green-lantern"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "green-lantern"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "arrived",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/whistle.mp3",
+                  "volume": 0.8
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You hold the lamp to the glass. Far ahead, the driver sees green. The whistle sounds, long and glad, and for the first time the train begins to slow."
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "signal-lantern"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You hold up the lamp. Far ahead, the driver looks back, sees only white, and shakes his head."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "green-lantern"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "From this window the driver could see a green light, if you held one up."
+                }
+              ]
+            },
+            {
+              "id": "rule-5",
+              "when": [],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/rattle.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Locked while the train is moving, and the train is always moving. Through the glass you can see all the way to the engine, and the driver, waiting for a signal."
+                }
+              ]
+            }
+          ],
+          "layerId": "wall"
+        }
+      ]
+    },
+    {
+      "id": "locker",
+      "name": "The conductor's locker",
+      "kind": "closeup",
+      "parentId": "corridor",
+      "nav": {},
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.2,
+        "dust": 0.3
+      },
+      "layers": [
+        {
+          "id": "locker",
+          "name": "Locker",
+          "depth": "background",
+          "src": "assets/images/locker.svg",
+          "parallax": 10,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lantern_taken",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/locker-empty.svg"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "locker_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/locker-open.svg"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "locker-door",
+          "label": "Locker door",
+          "polygon": [
+            {
+              "x": 22.92,
+              "y": 5.56
+            },
+            {
+              "x": 77.08,
+              "y": 5.56
+            },
+            {
+              "x": 77.08,
+              "y": 96.3
+            },
+            {
+              "x": 22.92,
+              "y": 96.3
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "locker_open",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "locker-code"
+                }
+              ]
+            }
+          ],
+          "layerId": "locker"
+        },
+        {
+          "id": "lantern",
+          "label": "Signal lantern",
+          "polygon": [
+            {
+              "x": 41.67,
+              "y": 43.52
+            },
+            {
+              "x": 55.21,
+              "y": 43.52
+            },
+            {
+              "x": 55.21,
+              "y": 78.7
+            },
+            {
+              "x": 41.67,
+              "y": 78.7
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "locker_open",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "lantern_taken",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "giveItem",
+                  "itemId": "signal-lantern"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "lantern_taken",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/unlatch.mp3",
+                  "volume": 0.4
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Still lit. The clips at the front are empty, as if something round belonged there."
+                }
+              ]
+            }
+          ],
+          "layerId": "locker"
+        },
+        {
+          "id": "photograph",
+          "label": "Photograph",
+          "polygon": [
+            {
+              "x": 41.41,
+              "y": 17.13
+            },
+            {
+              "x": 55.1,
+              "y": 17.13
+            },
+            {
+              "x": 55.1,
+              "y": 35.37
+            },
+            {
+              "x": 41.41,
+              "y": 35.37
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A young conductor beside a new engine. On the back: \"First run, Evermere. Best morning of my life.\""
+                }
+              ]
+            }
+          ],
+          "layerId": "locker"
+        },
+        {
+          "id": "flag",
+          "label": "Signal flag",
+          "polygon": [
+            {
+              "x": 61.98,
+              "y": 23.15
+            },
+            {
+              "x": 69.27,
+              "y": 23.15
+            },
+            {
+              "x": 69.27,
+              "y": 75.93
+            },
+            {
+              "x": 61.98,
+              "y": 75.93
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Red, for stop. It looks as though it has seen a great deal of use."
+                }
+              ]
+            }
+          ],
+          "layerId": "locker"
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-log",
+      "requiredFlagNotSet": "log_read",
+      "when": [],
+      "nudgeText": "Somebody has been keeping a record of all this. It is lying open.",
+      "explicitSolutionText": "In the compartment, click the open book on the table and read all three pages."
+    },
+    {
+      "id": "hint-case",
+      "requiredFlagNotSet": "glass_found",
+      "when": [],
+      "nudgeText": "The log says something was hidden among things nobody has claimed.",
+      "explicitSolutionText": "In the compartment, click the suitcase on the right-hand seat and find all six things on the list. The green glass is just below the blue blanket."
+    },
+    {
+      "id": "hint-board",
+      "requiredFlagNotSet": "board_set",
+      "when": [],
+      "nudgeText": "Three stations, two clues about their order, and a map that shows their emblems.",
+      "explicitSolutionText": "Go right to the corridor and click the destination board over the door. Kingsholt is last and Goosemarsh is not first, so the order is Saltmoor, Goosemarsh, Kingsholt. Set the rings to anchor, feather, crown and pull."
+    },
+    {
+      "id": "hint-locker",
+      "requiredFlagNotSet": "locker_open",
+      "when": [],
+      "nudgeText": "The conductor said the locker opens to the time you arrive. The board knows it now.",
+      "explicitSolutionText": "In the corridor, click the locker, then its door. Enter 0017 and press Enter."
+    },
+    {
+      "id": "hint-lantern",
+      "requiredFlagNotSet": "lantern_taken",
+      "when": [],
+      "nudgeText": "The locker is open, and something in it is still lit.",
+      "explicitSolutionText": "Click the locker in the corridor and take the signal lantern from the shelf."
+    },
+    {
+      "id": "hint-green",
+      "requiredFlagNotSet": "lamp_green",
+      "when": [],
+      "nudgeText": "The lamp has an empty round frame. You are carrying something round.",
+      "explicitSolutionText": "In your things at the bottom of the screen, drag the green glass onto the signal lantern. You can also click one, then the other."
+    },
+    {
+      "id": "hint-go",
+      "requiredFlagNotSet": "arrived",
+      "when": [],
+      "nudgeText": "Who needs to see a green light, and where could they see it from?",
+      "explicitSolutionText": "Click the green lantern to hold it, then click the end door in the corridor."
+    }
+  ],
+  "victory": {
+    "title": "Evermere, 00:17",
+    "text": "The doors open on salt air and lamplight. There are people on the platform, and one of them is holding up a cake. Behind you the conductor steps down, looks at the sky getting light over the sea, and says that perhaps a morning will do."
+  }
+}
