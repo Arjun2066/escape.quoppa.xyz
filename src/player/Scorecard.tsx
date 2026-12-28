@@ -1,0 +1,77 @@
+import { AnimatePresence, motion } from 'framer-motion';
+import { Check, Copy, Download, RotateCcw } from 'lucide-react';
+import { useState } from 'react';
+import { formatTime } from '../engine/logic';
+import { useGameStore } from '../store/useGameStore';
+import { Modal } from '../ui/Modal';
+
+function load(src: string) {
+  return new Promise<HTMLImageElement | null>((r) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+}
+
+export function Scorecard() {
+  const { won, level, elapsed, hintsUsed, play, reset, exitToHub, assets } = useGameStore();
+  const [copied, setCopied] = useState(false);
+  if (!level) return null;
+  const puzzles = level.puzzles.filter((p) => p.type !== 'note');
+  const solved = puzzles.filter((p) => play.solved.includes(p.id)).length;
+  const hints = Object.keys(hintsUsed).length, answers = Object.values(hintsUsed).filter((v) => v === 2).length;
+  const par = level.estimatedMinutes * 60_000;
+  const rank = hints === 0 && elapsed <= par ? 'Master escapist' : answers === 0 && elapsed <= par * 1.5 ? 'Keen observer' : 'Free at last';
+  const stats: [string, string][] = [['Time', formatTime(elapsed)], ['Hints', String(hints)], ['Puzzles', `${solved} of ${puzzles.length}`]];
+
+  const copy = async () => {
+    await navigator.clipboard.writeText(`I escaped "${level.title}" in ${formatTime(elapsed)} with ${hints} ${hints === 1 ? 'hint' : 'hints'}. ${rank}.\nMade with EscapeCraft Studio`);
+    setCopied(true); window.setTimeout(() => setCopied(false), 1800);
+  };
+  const download = async () => {
+    const c = document.createElement('canvas'), g = c.getContext('2d')!;
+    c.width = 1200; c.height = 630;
+    g.fillStyle = '#0b0d12'; g.fillRect(0, 0, 1200, 630);
+    const im = level.cover ? await load(assets.resolve(level.cover)) : null;
+    if (im) { const s = Math.max(1200 / im.width, 630 / im.height); g.drawImage(im, (1200 - im.width * s) / 2, (630 - im.height * s) / 2, im.width * s, im.height * s); }
+    const shade = g.createLinearGradient(0, 0, 0, 630);
+    shade.addColorStop(0, 'rgba(8,9,13,.45)'); shade.addColorStop(1, 'rgba(8,9,13,.95)');
+    g.fillStyle = shade; g.fillRect(0, 0, 1200, 630);
+    g.fillStyle = '#efe6d3'; g.font = '700 62px Cinzel, Georgia, serif'; g.fillText(level.title, 70, 330, 1060);
+    g.fillStyle = '#f3c871'; g.font = '500 32px Cinzel, Georgia, serif'; g.fillText(rank, 70, 382);
+    stats.forEach(([k, v], i) => {
+      g.fillStyle = '#fff'; g.font = '600 50px "JetBrains Mono", monospace'; g.fillText(v, 70 + i * 300, 500);
+      g.fillStyle = '#a3a9b6'; g.font = '400 24px "Inter Variable", sans-serif'; g.fillText(k, 70 + i * 300, 538);
+    });
+    g.textAlign = 'right'; g.fillText('EscapeCraft Studio', 1130, 590);
+    c.toBlob((b) => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${level.id}-scorecard.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); });
+  };
+  return (
+    <AnimatePresence>
+      {won && (
+        <Modal label="You escaped" closeOnBackdrop={false} className="w-[620px] max-w-full overflow-hidden">
+          <div className="relative h-56 overflow-hidden" data-testid="victory">
+            {level.cover && <motion.img src={assets.resolve(level.cover)} alt="" initial={{ scale: 1.25 }} animate={{ scale: 1.02 }} transition={{ duration: 5, ease: 'easeOut' }} className="size-full object-cover" />}
+            <div className="absolute inset-0 bg-linear-to-t from-[#0f1117] to-transparent" />
+            <div className="absolute inset-x-8 bottom-4">
+              <h2 className="font-display text-4xl font-bold text-ivory">{level.victory.title}</h2>
+              <p className="mt-1 font-display text-lg text-brass-lit">{rank}</p>
+            </div>
+          </div>
+          <div className="px-8 pt-4 pb-8">
+            {level.victory.text && <p className="text-[15px] text-ivory/85">{level.victory.text}</p>}
+            <dl className="mt-6 grid grid-cols-3 divide-x divide-line rounded-lg border border-line bg-obsidian/60">
+              {stats.map(([k, v], i) => (
+                <motion.div key={k} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + i * 0.2 }} className="flex flex-col-reverse px-5 py-4">
+                  <dt className="text-[13px] text-mist">{k}</dt><dd className="font-mono text-2xl font-semibold text-ivory">{v}</dd>
+                </motion.div>
+              ))}
+            </dl>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <button className="btn-brass" onClick={download}><Download size={16} />Save card</button>
+              <button className="btn-line" onClick={copy}>{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? 'Copied' : 'Copy result'}</button>
+              <button className="btn-quiet ml-auto" onClick={reset}><RotateCcw size={16} />Play again</button>
+              <button className="btn-quiet" onClick={exitToHub}>All rooms</button>
+            </div>
+          </div>
+        </Modal>
+      )}
+    </AnimatePresence>
+  );
+}

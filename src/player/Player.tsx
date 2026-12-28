@@ -1,0 +1,130 @@
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Undo2 } from 'lucide-react';
+import { forwardRef, useEffect, useRef } from 'react';
+import { audio } from '../audio/AudioManager';
+import { useGameStore } from '../store/useGameStore';
+import { Modal } from '../ui/Modal';
+import { TopBar } from '../ui/TopBar';
+import { HintPanel } from './HintPanel';
+import { InspectModal } from './InspectModal';
+import { InventoryDock } from './InventoryDock';
+import { PuzzleHost } from './puzzles/PuzzleHost';
+import { Scorecard } from './Scorecard';
+import { Stage } from './Stage';
+
+export function Player() {
+  const g = useGameStore();
+  const { level, assets, play } = g;
+  const view = level?.views.find((v) => v.id === play.viewId) ?? level?.views[0];
+
+  // Decode every room image up front so turning around never flashes black.
+  const kept = useRef<HTMLImageElement[]>([]);
+  useEffect(() => {
+    if (!level) return;
+    const srcs = new Set(level.views.flatMap((v) => v.layers.flatMap((l) => [l.src, ...l.states.map((s) => s.src ?? '')])));
+    level.puzzles.forEach((p) => p.type === 'clutter' && srcs.add(p.image));
+    level.items.forEach((i) => { srcs.add(i.icon); if (i.spin) srcs.add(i.spin.src); });
+    srcs.delete('');
+    kept.current = [...srcs].map((s) => { const i = new Image(); i.src = assets.resolve(s); return i; });
+  }, [level, assets]);
+
+  useEffect(() => {
+    if (!level) return;
+    const tracks = [...(level.audio.music ? [level.audio.music] : []), ...level.audio.ambience];
+    void audio.startLoops(tracks.map((t) => ({ src: assets.resolve(t.src), volume: t.volume })));
+    return () => audio.stopLoops();
+  }, [level, assets]);
+
+  useEffect(() => {
+    let last = performance.now();
+    const t = window.setInterval(() => { const now = performance.now(); if (!document.hidden) useGameStore.getState().tick(Math.min(1000, now - last)); last = now; }, 200);
+    return () => clearInterval(t);
+  }, []);
+
+  const back = view?.nav.back ?? (view?.kind === 'closeup' ? view.parentId : undefined);
+  const nameOf = (id?: string) => level?.views.find((v) => v.id === id)?.name;
+
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      const s = useGameStore.getState();
+      if (s.activePuzzle || s.inspecting || s.won || s.introOpen || (e.target as HTMLElement).closest?.('input,textarea,select')) return;
+      if (e.key === 'ArrowLeft' && view?.nav.left) s.navigate(view.nav.left, 'pan-left');
+      if (e.key === 'ArrowRight' && view?.nav.right) s.navigate(view.nav.right, 'pan-right');
+      if (e.key === 'Escape') { if (s.dialogue.length) s.dismissDialogue(); else if (back) s.navigate(back, 'out'); }
+      if (e.key.toLowerCase() === 'h') s.toggleHint();
+      const n = Number(e.key);
+      if (n >= 1 && s.play.inventory[n - 1]) s.equip(s.play.inventory[n - 1]);
+    };
+    window.addEventListener('keydown', on);
+    return () => window.removeEventListener('keydown', on);
+  }, [view, back]);
+
+  if (!level || !view) return null;
+  const held = level.items.find((i) => i.id === play.equipped);
+  const line = g.dialogue[0];
+  return (
+    <div className="relative h-full overflow-hidden">
+      <Stage view={view} play={play} assets={assets} zoom={g.zoom} lantern={g.lantern} equippedIcon={held && assets.resolve(held.icon)} onHotspot={g.clickHotspot} />
+      <TopBar />
+      {view.nav.left && <Arrow side="left" label={nameOf(view.nav.left)!} onClick={() => g.navigate(view.nav.left!, 'pan-left')} />}
+      {view.nav.right && <Arrow side="right" label={nameOf(view.nav.right)!} onClick={() => g.navigate(view.nav.right!, 'pan-right')} />}
+      <AnimatePresence>
+        {back && (
+          <motion.button key={back} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} onClick={() => g.navigate(back, 'out')} data-testid="step-back"
+            className="glass btn absolute bottom-4 left-4 z-30 h-11 px-4 hover:text-brass-lit"><Undo2 size={16} />Step back<span className="text-mist">to {nameOf(back)}</span></motion.button>
+        )}
+      </AnimatePresence>
+      <div className="pointer-events-none absolute inset-x-0 bottom-[100px] z-30 flex flex-col items-center gap-3 px-6" aria-live="polite">
+        <AnimatePresence mode="popLayout">
+          {g.toasts.map((t) => <ItemToast key={t.id} id={t.id} itemId={t.itemId} />)}
+          {line && (
+            <motion.button key={line.text} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} onClick={g.dismissDialogue} data-testid="dialogue"
+              className="glass pointer-events-auto max-w-2xl rounded-lg px-6 py-3.5 text-center font-note text-[19px] leading-snug text-ivory">
+              {line.speaker && <b className="mr-2 text-brass-lit">{line.speaker}:</b>}{line.text}
+            </motion.button>
+          )}
+        </AnimatePresence>
+      </div>
+      <InventoryDock />
+      <HintPanel />
+      <PuzzleHost />
+      <InspectModal />
+      <Scorecard />
+      <AnimatePresence>
+        {g.introOpen && (
+          <Modal label={level.title} closeOnBackdrop={false} className="w-[560px] max-w-full px-10 py-9 text-center">
+            <h1 className="font-display text-3xl font-bold text-ivory">{level.title}</h1>
+            <p className="mt-5 font-note text-xl leading-relaxed whitespace-pre-line text-ivory/85">{level.intro}</p>
+            <button className="btn-brass mt-8 h-11 px-7 text-[15px]" onClick={() => { audio.unlock(); g.beginPlay(); }}>Look around</button>
+          </Modal>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function Arrow({ side, label, onClick }: { side: 'left' | 'right'; label: string; onClick: () => void }) {
+  const Icon = side === 'left' ? ChevronLeft : ChevronRight;
+  return (
+    <button onClick={onClick} aria-label={`Go to ${label}`} data-testid={`nav-${side}`}
+      className={`group absolute top-1/2 z-30 flex h-24 -translate-y-1/2 items-center gap-2 ${side === 'left' ? 'left-3' : 'right-3 flex-row-reverse'}`}>
+      <span className="glass grid h-16 w-11 place-items-center rounded-lg text-ivory transition-colors group-hover:text-brass-lit"><Icon size={24} /></span>
+      <span className="glass pointer-events-none rounded-md px-2.5 py-1 text-[13px] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">{label}</span>
+    </button>
+  );
+}
+
+// popLayout measures its children, so the toast has to forward its ref.
+const ItemToast = forwardRef<HTMLButtonElement, { id: number; itemId: string }>(function ItemToast({ id, itemId }, ref) {
+  const { level, assets, dismissToast, inspect } = useGameStore();
+  const item = level?.items.find((i) => i.id === itemId);
+  useEffect(() => { const t = window.setTimeout(() => dismissToast(id), 3200); return () => clearTimeout(t); }, [id, dismissToast]);
+  if (!item) return null;
+  return (
+    <motion.button ref={ref} layout initial={{ opacity: 0, scale: 0.7, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.5, y: 80 }} transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+      onClick={() => { dismissToast(id); inspect(itemId); }} className="glass pointer-events-auto flex items-center gap-3 rounded-xl py-2 pr-5 pl-2 text-left">
+      <img src={assets.resolve(item.icon)} alt="" className="size-12" />
+      <span><b className="block font-display text-[15px] text-brass-lit">{item.name}</b><span className="text-[13px] text-mist">Added to your things. Click to inspect.</span></span>
+    </motion.button>
+  );
+});

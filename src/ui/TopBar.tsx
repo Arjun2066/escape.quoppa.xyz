@@ -1,0 +1,49 @@
+import { ArrowLeft, Flashlight, Lightbulb, Maximize, Pencil, Play, RotateCcw, Timer, Volume2, VolumeX } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { formatTime } from '../engine/logic';
+import { audio } from '../audio/AudioManager';
+import { useGameStore } from '../store/useGameStore';
+
+export function TopBar({ children }: { children?: ReactNode }) {
+  const g = useGameStore();
+  const [muted, setMuted] = useState(audio.isMuted);
+  const editing = g.mode === 'edit';
+  const view = g.level?.views.find((v) => v.id === g.play.viewId);
+  const mute = () => { audio.unlock(); audio.setMuted(!muted); setMuted(!muted); };
+  return (
+    <header className={`z-40 grid grid-cols-[1fr_auto_1fr] items-center gap-4 ${editing ? 'h-14 border-b border-line bg-panel px-3' : 'pointer-events-none absolute inset-x-0 top-0 p-3 [&>*]:pointer-events-auto'}`}>
+      <div className={`flex w-fit min-w-0 items-center gap-1 ${editing ? '' : 'glass rounded-lg py-1 pr-4 pl-1'}`}>
+        <button className="icon-btn" onClick={g.exitToHub} aria-label="Back to all rooms"><ArrowLeft size={18} /></button>
+        <div className="min-w-0 leading-tight">
+          <p className="truncate font-display text-[15px] font-bold text-ivory">{g.level?.title}</p>
+          {!editing && <p className="truncate text-xs text-mist">{view?.name}</p>}
+        </div>
+      </div>
+      <div className="flex justify-center">
+        <div className={`flex rounded-lg p-1 ${editing ? 'border border-line bg-obsidian' : 'glass'}`} role="tablist" aria-label="Mode">
+          {([['play', 'Play', Play], ['edit', 'Edit', Pencil]] as const).map(([m, label, Icon]) => (
+            <button key={m} role="tab" aria-selected={g.mode === m} onClick={() => g.setMode(m)} className={`btn h-8 px-3 ${g.mode === m ? 'bg-brass/20 text-brass-lit' : 'text-mist hover:text-ivory'}`}><Icon size={14} />{label}</button>
+          ))}
+        </div>
+      </div>
+      <div className={`ml-auto flex w-fit items-center ${editing ? 'gap-1' : 'glass rounded-lg p-1'}`}>
+        {children}
+        {!editing && (
+          <>
+            {g.showTimer && <time className="px-3 font-mono text-[15px] font-semibold text-ivory tabular-nums" data-testid="timer">{formatTime(g.elapsed)}</time>}
+            <button className="icon-btn" onClick={g.toggleTimer} aria-label={g.showTimer ? 'Hide timer' : 'Show timer'} title={g.showTimer ? 'Hide timer' : 'Show timer'}><Timer size={18} /></button>
+            <button className={`icon-btn ${g.lantern ? '!text-brass-lit' : ''}`} aria-pressed={g.lantern} onClick={g.toggleLantern} aria-label="Lantern" title="Explore by lantern light"><Flashlight size={18} /></button>
+          </>
+        )}
+        <button className="icon-btn" onClick={mute} aria-label={muted ? 'Turn sound on' : 'Turn sound off'} title={muted ? 'Turn sound on' : 'Turn sound off'}>{muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
+        <button className="icon-btn" onClick={g.reset} aria-label="Reset playtest state" title="Reset playtest state"><RotateCcw size={17} /></button>
+        {!editing && (
+          <>
+            <button className="icon-btn" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())} aria-label="Full screen" title="Full screen"><Maximize size={17} /></button>
+            <button className={`btn ml-1 h-9 ${g.hintOpen ? 'bg-brass/25 text-brass-lit' : 'bg-white/6 hover:bg-white/12'}`} aria-expanded={g.hintOpen} onClick={g.toggleHint}><Lightbulb size={16} />Hint</button>
+          </>
+        )}
+      </div>
+    </header>
+  );
+}

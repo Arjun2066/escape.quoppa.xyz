@@ -1,3 +1,10 @@
+import { useEffect } from 'react';
+import { useGameStore } from './store/useGameStore';
+import { Player } from './player/Player';
+import { FLAGSHIP, loadBundledLevel } from './engine/library';
+
 export default function App() {
-  return <main className="grid h-full place-items-center font-display text-2xl">EscapeCraft Studio</main>;
+  const mode = useGameStore((s) => s.mode);
+  useEffect(() => { void loadBundledLevel(FLAGSHIP).then(({ level, assets }) => useGameStore.getState().loadLevel(level, assets)); }, []);
+  return mode === 'hub' ? null : <Player />;
 }
