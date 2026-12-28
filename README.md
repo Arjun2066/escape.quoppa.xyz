@@ -34,9 +34,10 @@ All coordinates are percentages of a 16:9 stage, so rooms look the same at any s
 
 1. Make the room in the editor and choose **Export .zip**.
 2. Unzip it into `public/levels/your-room-name/`, so that `level.json` sits directly in that folder.
-3. Run `npm test`. It checks the room is valid, has all its files, and can be finished without getting stuck.
+3. Add a `CREDITS.txt` that says where the art and sound came from.
+4. Run `npm test`. It checks the room is valid, has all its files, and can be finished without getting stuck.
 
-The shelf finds the folder by itself. No code changes are needed.
+The shelf finds the folder by itself. No code changes are needed. To submit your room to this project, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Checks
 
@@ -49,6 +50,6 @@ npm run test:e2e            # needs Google Chrome
 
 The browser suite plays the whole room at 1920×1080 and 1280×720, does an edit, export, reload, import round trip, builds a new room from nothing, checks autosave, and fails on any console message or missing file.
 
-## Credits
+## Licence and credits
 
-All third-party art and audio is CC0. See [public/credits.txt](public/credits.txt).
+The code is under the [MIT licence](LICENSE). Art and sound contributed with rooms is CC0. All third-party art and audio is CC0. See [public/credits.txt](public/credits.txt).

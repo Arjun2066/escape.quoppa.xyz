@@ -1,0 +1,5 @@
+The Clockmaker's Study, by Quoppa Escape Studio
+
+The scenes were composed and path traced for this project from original and CC0 models.
+Every third-party model, texture and sound is CC0.
+The full list of sources is in public/credits.txt, served at /credits.txt.

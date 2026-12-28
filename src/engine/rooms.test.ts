@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { applyActions, checkAll, findCombination, initialPlay, matchRule, type PlayState } from './logic';
+import { extOf, mimeOf } from './assets';
 import { mapAssets } from './refs';
 import { parseLevel, type Action } from '../types/level.schema';
 
@@ -10,6 +11,13 @@ const slugs = fs.readdirSync(ROOT).filter((d) => fs.existsSync(`${ROOT}/${d}/lev
 
 describe.each(slugs)('%s', (slug) => {
   const parsed = parseLevel(JSON.parse(fs.readFileSync(`${ROOT}/${slug}/level.json`, 'utf8')));
+  const dir = `${ROOT}/${slug}`, files = fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter((f) => !f.isDirectory() && f.name !== '.DS_Store').map((f) => `${f.parentPath}/${f.name}`);
+  it('has a tidy folder name', () => expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/));
+  it('says where its art and sound came from', () => expect(fs.existsSync(`${dir}/CREDITS.txt`) && fs.readFileSync(`${dir}/CREDITS.txt`, 'utf8').trim().length > 0, 'CREDITS.txt').toBe(true));
+  it('is under 30 MB', () => expect(files.reduce((n, f) => n + fs.statSync(f).size, 0)).toBeLessThan(30 * 1024 * 1024));
+  it('holds only room files', () => expect(files.filter((f) => ![`${dir}/level.json`, `${dir}/CREDITS.txt`].includes(f) && !mimeOf(f))).toEqual([]));
+  // Opened directly, an SVG is a page on our own site, so it must not be able to run anything.
+  it('has no scripts in its SVG files', () => expect(files.filter((f) => extOf(f) === 'svg' && /<script|<foreignObject|\son\w+\s*=|javascript:|<!ENTITY/i.test(fs.readFileSync(f, 'utf8')))).toEqual([]));
   it('is a valid room', () => expect(parsed.ok ? [] : parsed.errors).toEqual([]));
   if (!parsed.ok) return;
   const level = parsed.level;
