@@ -36,7 +36,7 @@ export function TopBar({ children }: { children?: ReactNode }) {
           <>
             {g.showTimer && <time className="px-3 font-mono text-[15px] font-semibold text-ivory tabular-nums" data-testid="timer">{formatTime(g.elapsed)}</time>}
             <button className="icon-btn" onClick={g.toggleTimer} aria-label={g.showTimer ? 'Hide timer' : 'Show timer'} title={g.showTimer ? 'Hide timer' : 'Show timer'}><Timer size={18} /></button>
-            <button className={`icon-btn ${g.lantern ? '!text-brass-lit' : ''}`} aria-pressed={g.lantern} onClick={g.toggleLantern} aria-label="Lantern" title="Explore by lantern light"><Flashlight size={18} /></button>
+            <button className={`icon-btn ${g.lantern ? '!text-brass-lit' : ''}`} aria-pressed={g.lantern} onClick={g.toggleLantern} aria-label="Torch" title="Explore by torchlight"><Flashlight size={18} /></button>
           </>
         )}
         <button className="icon-btn" onClick={mute} aria-label={muted ? 'Turn sound on' : 'Turn sound off'} title={muted ? 'Turn sound on' : 'Turn sound off'}>{muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
