@@ -14,7 +14,8 @@ export async function open(name, { width = 1920, height = 1080 } = {}) {
   page.on('pageerror', (e) => problems.push(`exception: ${e.message}`));
   page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
   page.setDefaultTimeout(8000);
-  const shot = (n) => page.screenshot({ path: `${SHOTS}${name}-${n}.png` });
+  // Only screenshots wait for animations to finish; the playthrough itself does not.
+  const shot = async (n, settleMs = 0) => { await page.waitForTimeout(settleMs); await page.screenshot({ path: `${SHOTS}${name}-${n}.png` }); };
   const expect = (cond, msg) => { if (!cond) throw new Error(`Expected: ${msg}`); };
   return { browser, page, problems, shot, expect };
 }
@@ -58,44 +59,43 @@ export async function solveStudy(page, shot = async () => {}) {
   await hot(page, 'door');
   await page.getByTestId('dialogue').waitFor();
   await hot(page, 'ledger');
-  await page.waitForTimeout(500); await shot('ledger');
-  await page.getByLabel('Next page').click(); await page.waitForTimeout(800); await shot('ledger-2');
+  await shot('ledger', 500);
+  await page.getByLabel('Next page').click(); await shot('ledger-2', 800);
   await page.getByText('Put it down').click();
   await hot(page, 'bookshelf');
   await page.waitForTimeout(500);
   for (const t of ['watch', 'compass', 'knight', 'spectacles']) await clickShape(page, `[data-target="${t}"]`);
-  await page.waitForTimeout(600); await shot('clutter');
+  await shot('clutter', 600);
   for (const t of ['magnifier', 'goblet', 'bow']) await clickShape(page, `[data-target="${t}"]`);
   await page.locator('[data-item="brass-bow"]').waitFor({ timeout: 5000 });
-  await page.waitForTimeout(700); await shot('got-bow');
+  await shot('got-bow', 700);
   await page.getByTestId('nav-right').click();
   await hot(page, 'bench');
-  await page.waitForTimeout(900); await shot('bench');
+  await shot('bench', 900);
   await hot(page, 'steel-bit');
   await page.locator('[data-item="steel-bit"]').waitFor();
-  await page.waitForTimeout(3400);
   const a = await page.locator('[data-item="brass-bow"]').boundingBox(), b = await page.locator('[data-item="steel-bit"]').boundingBox();
   await page.mouse.move(a.x + 30, a.y + 35); await page.mouse.down();
   await page.mouse.move(a.x + 50, a.y + 30, { steps: 5 }); await page.mouse.move(b.x + 30, b.y + 32, { steps: 10 }); await page.mouse.up();
   await page.locator('[data-item="winding-key"]').waitFor();
   await page.getByTestId('step-back').click();
-  await page.waitForTimeout(900); await shot('workshop');
+  await shot('workshop', 900);
   await hot(page, 'clock');
   await page.getByLabel('Hold Winding key').click();
   await hot(page, 'case-door');
-  await page.waitForTimeout(1700); await shot('clock-open');
+  await shot('clock-open', 1700);
   await hot(page, 'cryptex');
   await page.waitForTimeout(500);
   for (const [i, want] of ['sun', 'hourglass', 'eye'].entries()) {
     for (let n = 0; n < 6 && (await page.locator(`[data-ring="${i}"]`).getAttribute('data-symbol')) !== want; n++) { await page.locator(`[data-ring-up="${i}"]`).click(); await page.waitForTimeout(120); }
   }
-  await page.waitForTimeout(700); await shot('cryptex');
+  await shot('cryptex', 700);
   await page.getByText('Pull the cylinder').click();
   await page.locator('[data-item="cipher-slip"]').waitFor();
   await page.waitForTimeout(500);
   await page.locator('[data-item="cipher-slip"]').hover();
   await page.getByLabel('Inspect Slip of paper').click();
-  await page.waitForTimeout(700); await shot('inspect');
+  await shot('inspect', 700);
   await page.keyboard.press('Escape');
   await page.waitForTimeout(400);
   await page.getByTestId('step-back').click(); await page.waitForTimeout(900);
@@ -106,15 +106,15 @@ export async function solveStudy(page, shot = async () => {}) {
   await page.locator('[data-key="9"]').click(); await page.locator('[data-key="enter"]').click(); // wrong on purpose
   await page.waitForTimeout(1000);
   for (const k of ['1', '8', '5', '3']) await page.locator(`[data-key="${k}"]`).click();
-  await page.waitForTimeout(200); await shot('keypad');
+  await shot('keypad', 200);
   await page.locator('[data-key="enter"]').click();
-  await page.waitForTimeout(2200); await shot('safe-open');
+  await shot('safe-open', 2200);
   await hot(page, 'front-door-key');
   await page.locator('[data-item="master-key"]').waitFor();
   await page.getByTestId('step-back').click();
   await page.getByLabel('Hold Front door key').click();
   await hot(page, 'door');
-  await page.waitForTimeout(1300); await shot('door-open');
+  await shot('door-open', 1300);
   await page.getByTestId('victory').waitFor();
-  await page.waitForTimeout(1500); await shot('victory');
+  await shot('victory', 1500);
 }

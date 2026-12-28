@@ -1,0 +1,26 @@
+import type { LevelDefinition } from '../types/level.schema';
+
+export type AssetKind = 'image' | 'audio';
+type Visit = (src: string, kind: AssetKind) => string;
+
+/** Copy a level while visiting every asset reference in it. The visitor returns the replacement path. */
+export function mapAssets(level: LevelDefinition, visit: Visit): LevelDefinition {
+  const l = structuredClone(level);
+  const img = (s: string) => visit(s, 'image'), snd = (s: string) => visit(s, 'audio');
+  const acts = (list: LevelDefinition['puzzles'][number]['onSolve']) => list.forEach((a) => { if (a.type === 'playSound') a.src = snd(a.src); });
+  if (l.cover) l.cover = img(l.cover);
+  if (l.audio.music) l.audio.music.src = snd(l.audio.music.src);
+  l.audio.ambience.forEach((a) => (a.src = snd(a.src)));
+  l.items.forEach((i) => { i.icon = img(i.icon); if (i.spin) i.spin.src = img(i.spin.src); });
+  l.combinations.forEach((c) => acts(c.actions));
+  l.puzzles.forEach((p) => {
+    acts(p.onSolve);
+    if (p.type === 'clutter') p.image = img(p.image);
+    if (p.type === 'note') p.pages.forEach((g) => { if (g.image) g.image = img(g.image); });
+  });
+  l.views.forEach((v) => {
+    v.layers.forEach((y) => { y.src = img(y.src); y.states.forEach((s) => { if (s.src) s.src = img(s.src); }); });
+    v.hotspots.forEach((h) => h.rules.forEach((r) => acts(r.then)));
+  });
+  return l;
+}

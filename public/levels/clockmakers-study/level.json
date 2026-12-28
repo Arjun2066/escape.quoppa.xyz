@@ -1,0 +1,2241 @@
+{
+  "schemaVersion": 1,
+  "id": "clockmakers-study",
+  "title": "The Clockmaker's Study",
+  "subtitle": "Every clock in the house has stopped but one.",
+  "description": "Josiah Harrow locked himself in with his unfinished work and never came out. Now the door has shut behind you too. Mend his key, wind the long case clock, and find out what he was keeping.",
+  "author": "EscapeCraft Studio",
+  "difficulty": "medium",
+  "estimatedMinutes": 10,
+  "cover": "assets/images/cover.jpg",
+  "startView": "study",
+  "intro": "The latch falls behind you.\n\nJosiah Harrow's lamps are still burning, though he has been gone eleven years. Somewhere in here is the key to the door. He was never a man to leave things lying about.",
+  "audio": {
+    "music": {
+      "src": "assets/audio/music-gymnopedie.mp3",
+      "volume": 0.34
+    },
+    "ambience": [
+      {
+        "src": "assets/audio/rain.mp3",
+        "volume": 0.2
+      },
+      {
+        "src": "assets/audio/ticking.mp3",
+        "volume": 0.09
+      }
+    ]
+  },
+  "flags": {
+    "ledger_read": false,
+    "bow_found": false,
+    "bit_found": false,
+    "key_forged": false,
+    "clock_wound": false,
+    "cryptex_open": false,
+    "safe_open": false,
+    "key_taken": false,
+    "door_open": false
+  },
+  "items": [
+    {
+      "id": "brass-bow",
+      "name": "Brass bow",
+      "description": "The handle half of a clock key, with nothing to turn.",
+      "lore": "Three rings, worn bright by one thumb. The stem ends in an empty square socket. A bow without a bit is only an ornament.",
+      "icon": "assets/images/items/brass-bow.webp",
+      "spin": {
+        "src": "assets/images/items/brass-bow-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "steel-bit",
+      "name": "Steel bit",
+      "description": "The working half of a clock key. It needs a handle.",
+      "lore": "Cut by hand and hardened in oil. The top is filed square, to seat in something softer than itself.",
+      "icon": "assets/images/items/steel-bit.webp",
+      "spin": {
+        "src": "assets/images/items/steel-bit-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "winding-key",
+      "name": "Winding key",
+      "description": "Bow and bit, joined. It fits a long case clock.",
+      "lore": "It weighs more than it should. Harrow kept the halves apart so that nobody could wind the clock by accident.",
+      "icon": "assets/images/items/winding-key.webp",
+      "spin": {
+        "src": "assets/images/items/winding-key-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "cipher-slip",
+      "name": "Slip of paper",
+      "description": "A number in careful ink: 1853.",
+      "lore": "\"For the wall safe. The year she was born.\" The fold is almost worn through. He must have opened it often.",
+      "icon": "assets/images/items/cipher-slip.webp",
+      "spin": {
+        "src": "assets/images/items/cipher-slip-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "master-key",
+      "name": "Front door key",
+      "description": "Iron and brass, with a garnet set in the bow.",
+      "lore": "The garnet is warm. On the collar, in letters you need to tilt to the lamp: LET THEM OUT.",
+      "icon": "assets/images/items/master-key.webp",
+      "spin": {
+        "src": "assets/images/items/master-key-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    }
+  ],
+  "combinations": [
+    {
+      "id": "forge-key",
+      "ingredients": [
+        "brass-bow",
+        "steel-bit"
+      ],
+      "result": "winding-key",
+      "text": "The square seats home with a click. A winding key, whole again.",
+      "actions": [
+        {
+          "type": "setFlag",
+          "flag": "key_forged",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "ledger",
+      "type": "note",
+      "title": "The Clockmaker's Ledger",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "ledger_read",
+          "value": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "Maintenance, the long case clock",
+          "body": "Monday.  Oiled the train. She runs four seconds slow and I have decided to let her.\n\nWednesday.  Took the winding key apart again. The brass bow is on the bookshelf, among the clutter, where nobody looks at anything. The steel bit is in the parts tray on my bench.\n\nJoined, they wind the clock. Apart, they are safe."
+        },
+        {
+          "heading": "On closing the shop",
+          "body": "Three things, always in the same order, or I do not sleep.\n\nFirst I draw the curtain on the sun.\n\nThen I lay the hourglass on its side, so that it rests too.\n\nLast I shut the watchman's eye.\n\nThe cylinder in the clock opens the same way, left to right."
+        },
+        {
+          "heading": "For whoever reads this",
+          "body": "The number is in the cylinder. The cylinder is in the clock. The safe is behind the landscape, which was a poor painting and deserved to be moved.\n\nI have made it as fair as I could. A lock that cannot be opened is only a wall.\n\nJ. Harrow",
+          "glyph": "key"
+        }
+      ]
+    },
+    {
+      "id": "bookshelf",
+      "type": "clutter",
+      "title": "The bookshelf",
+      "image": "assets/images/shelf.webp",
+      "prompt": "Clear the shelf. The last piece is one you can use.",
+      "targets": [
+        {
+          "id": "watch",
+          "label": "Pocket watch",
+          "polygon": [
+            {
+              "x": 63.33,
+              "y": 79.73
+            },
+            {
+              "x": 65.03,
+              "y": 73.44
+            },
+            {
+              "x": 66.01,
+              "y": 72.36
+            },
+            {
+              "x": 68.6,
+              "y": 73.45
+            },
+            {
+              "x": 70.55,
+              "y": 79.75
+            },
+            {
+              "x": 70.94,
+              "y": 85.57
+            },
+            {
+              "x": 70.1,
+              "y": 88.35
+            },
+            {
+              "x": 67.54,
+              "y": 90.32
+            },
+            {
+              "x": 64.68,
+              "y": 89.19
+            },
+            {
+              "x": 63.04,
+              "y": 84.94
+            }
+          ]
+        },
+        {
+          "id": "compass",
+          "label": "Compass",
+          "polygon": [
+            {
+              "x": 14.2,
+              "y": 88.91
+            },
+            {
+              "x": 14.5,
+              "y": 80.77
+            },
+            {
+              "x": 15.7,
+              "y": 77.0
+            },
+            {
+              "x": 18.15,
+              "y": 74.68
+            },
+            {
+              "x": 20.14,
+              "y": 76.53
+            },
+            {
+              "x": 21.33,
+              "y": 80.04
+            },
+            {
+              "x": 21.59,
+              "y": 89.82
+            },
+            {
+              "x": 18.66,
+              "y": 92.45
+            },
+            {
+              "x": 16.27,
+              "y": 92.6
+            },
+            {
+              "x": 14.56,
+              "y": 90.91
+            }
+          ]
+        },
+        {
+          "id": "knight",
+          "label": "White knight",
+          "polygon": [
+            {
+              "x": 1.85,
+              "y": 81.3
+            },
+            {
+              "x": 2.32,
+              "y": 77.67
+            },
+            {
+              "x": 3.44,
+              "y": 75.11
+            },
+            {
+              "x": 6.12,
+              "y": 72.79
+            },
+            {
+              "x": 6.87,
+              "y": 73.67
+            },
+            {
+              "x": 9.23,
+              "y": 79.59
+            },
+            {
+              "x": 8.82,
+              "y": 90.49
+            },
+            {
+              "x": 7.32,
+              "y": 92.1
+            },
+            {
+              "x": 4.8,
+              "y": 92.67
+            },
+            {
+              "x": 2.36,
+              "y": 92.02
+            }
+          ]
+        },
+        {
+          "id": "spectacles",
+          "label": "Spectacles",
+          "polygon": [
+            {
+              "x": 78.48,
+              "y": 84.05
+            },
+            {
+              "x": 88.37,
+              "y": 85.2
+            },
+            {
+              "x": 88.53,
+              "y": 86.86
+            },
+            {
+              "x": 88.21,
+              "y": 90.21
+            },
+            {
+              "x": 87.56,
+              "y": 92.21
+            },
+            {
+              "x": 86.51,
+              "y": 92.74
+            },
+            {
+              "x": 81.58,
+              "y": 92.15
+            },
+            {
+              "x": 80.8,
+              "y": 91.65
+            },
+            {
+              "x": 80.42,
+              "y": 90.94
+            },
+            {
+              "x": 78.79,
+              "y": 86.11
+            }
+          ]
+        },
+        {
+          "id": "magnifier",
+          "label": "Magnifying glass",
+          "polygon": [
+            {
+              "x": 73.05,
+              "y": 27.0
+            },
+            {
+              "x": 73.96,
+              "y": 25.09
+            },
+            {
+              "x": 74.65,
+              "y": 24.31
+            },
+            {
+              "x": 77.06,
+              "y": 23.94
+            },
+            {
+              "x": 78.55,
+              "y": 25.19
+            },
+            {
+              "x": 79.47,
+              "y": 28.01
+            },
+            {
+              "x": 81.06,
+              "y": 43.11
+            },
+            {
+              "x": 80.17,
+              "y": 43.89
+            },
+            {
+              "x": 73.62,
+              "y": 33.45
+            },
+            {
+              "x": 72.8,
+              "y": 29.78
+            }
+          ]
+        },
+        {
+          "id": "goblet",
+          "label": "Brass goblet",
+          "polygon": [
+            {
+              "x": 30.27,
+              "y": 70.58
+            },
+            {
+              "x": 31.24,
+              "y": 69.64
+            },
+            {
+              "x": 33.49,
+              "y": 69.13
+            },
+            {
+              "x": 36.57,
+              "y": 69.29
+            },
+            {
+              "x": 37.62,
+              "y": 70.08
+            },
+            {
+              "x": 37.67,
+              "y": 91.08
+            },
+            {
+              "x": 36.86,
+              "y": 92.49
+            },
+            {
+              "x": 34.61,
+              "y": 93.33
+            },
+            {
+              "x": 31.5,
+              "y": 93.04
+            },
+            {
+              "x": 30.57,
+              "y": 91.83
+            }
+          ]
+        },
+        {
+          "id": "bow",
+          "label": "Brass bow",
+          "polygon": [
+            {
+              "x": 47.47,
+              "y": 42.34
+            },
+            {
+              "x": 47.95,
+              "y": 39.03
+            },
+            {
+              "x": 50.06,
+              "y": 34.06
+            },
+            {
+              "x": 52.96,
+              "y": 32.66
+            },
+            {
+              "x": 57.86,
+              "y": 34.38
+            },
+            {
+              "x": 58.4,
+              "y": 36.63
+            },
+            {
+              "x": 56.1,
+              "y": 44.79
+            },
+            {
+              "x": 54.04,
+              "y": 46.65
+            },
+            {
+              "x": 49.36,
+              "y": 46.02
+            },
+            {
+              "x": 48.54,
+              "y": 45.5
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "brass-bow"
+        },
+        {
+          "type": "setFlag",
+          "flag": "bow_found",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "Beside the marble head, a trefoil of brass. It is half of something."
+        }
+      ]
+    },
+    {
+      "id": "cryptex",
+      "type": "dial",
+      "title": "The cryptex cylinder",
+      "prompt": "Three rings, six engravings on each.",
+      "rings": [
+        [
+          "moon",
+          "sun",
+          "star",
+          "key",
+          "hourglass",
+          "eye"
+        ],
+        [
+          "key",
+          "eye",
+          "moon",
+          "hourglass",
+          "sun",
+          "star"
+        ],
+        [
+          "star",
+          "hourglass",
+          "key",
+          "moon",
+          "eye",
+          "sun"
+        ]
+      ],
+      "solution": [
+        "sun",
+        "hourglass",
+        "eye"
+      ],
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "cipher-slip"
+        },
+        {
+          "type": "setFlag",
+          "flag": "cryptex_open",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "The halves slide apart. Inside, a slip of paper: 1 8 5 3."
+        }
+      ]
+    },
+    {
+      "id": "wall-safe",
+      "type": "keypad",
+      "title": "Harrow & Son",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "1853",
+      "prompt": "Four digits, then Enter.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "safe_open",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/unlock.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/creak.mp3",
+          "volume": 0.4
+        },
+        {
+          "type": "showDialogue",
+          "text": "The bolts draw back. On red cloth, a key."
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "study",
+      "name": "The study",
+      "kind": "room",
+      "nav": {
+        "right": "workshop"
+      },
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.35,
+        "dust": 0.6
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Room",
+          "depth": "background",
+          "src": "assets/images/study-room.webp",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "door_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/study-room-open.webp"
+            }
+          ]
+        },
+        {
+          "id": "desk",
+          "name": "Writing desk",
+          "depth": "midground",
+          "src": "assets/images/study-desk.webp",
+          "parallax": 17,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "near",
+          "name": "Armchair and candles",
+          "depth": "foreground",
+          "src": "assets/images/study-near.webp",
+          "parallax": 44,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "bookshelf",
+          "label": "Bookshelf",
+          "polygon": [
+            {
+              "x": 0.21,
+              "y": 88.94
+            },
+            {
+              "x": 0.3,
+              "y": 23.62
+            },
+            {
+              "x": 0.33,
+              "y": 23.57
+            },
+            {
+              "x": 24.05,
+              "y": 23.57
+            },
+            {
+              "x": 26.91,
+              "y": 26.31
+            },
+            {
+              "x": 27.44,
+              "y": 84.42
+            },
+            {
+              "x": 27.43,
+              "y": 84.47
+            },
+            {
+              "x": 24.65,
+              "y": 88.95
+            },
+            {
+              "x": 24.5,
+              "y": 89
+            },
+            {
+              "x": 0.29,
+              "y": 89
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "puzzleSolved",
+                  "puzzleId": "bookshelf"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Encyclopedias, mostly. You already have the only useful thing here."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "bookshelf"
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "bust",
+          "label": "Marble bust",
+          "polygon": [
+            {
+              "x": 12.2,
+              "y": 10.4
+            },
+            {
+              "x": 16.9,
+              "y": 10.4
+            },
+            {
+              "x": 16.9,
+              "y": 23.4
+            },
+            {
+              "x": 12.2,
+              "y": 23.4
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A Roman of some importance. Harrow has scratched \"never once late\" into the base."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "painting",
+          "label": "Landscape painting",
+          "polygon": [
+            {
+              "x": 34.72,
+              "y": 26.17
+            },
+            {
+              "x": 34.87,
+              "y": 25.94
+            },
+            {
+              "x": 50.73,
+              "y": 25.94
+            },
+            {
+              "x": 50.89,
+              "y": 26.17
+            },
+            {
+              "x": 50.89,
+              "y": 47.84
+            },
+            {
+              "x": 50.87,
+              "y": 48.04
+            },
+            {
+              "x": 50.73,
+              "y": 48.07
+            },
+            {
+              "x": 35,
+              "y": 48.07
+            },
+            {
+              "x": 34.77,
+              "y": 48.04
+            },
+            {
+              "x": 34.74,
+              "y": 47.84
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "ledger_read",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "safe"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It swings out on a hinge."
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "safe"
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "ship",
+          "label": "Model ship",
+          "polygon": [
+            {
+              "x": 56.3,
+              "y": 49.5
+            },
+            {
+              "x": 63.2,
+              "y": 49.5
+            },
+            {
+              "x": 63.2,
+              "y": 60.8
+            },
+            {
+              "x": 56.3,
+              "y": 60.8
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The Punctual, out of Bristol. Every rope is tied, and not one of them moves."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "door",
+          "label": "Front door",
+          "polygon": [
+            {
+              "x": 66.47,
+              "y": 28.26
+            },
+            {
+              "x": 70.99,
+              "y": 20.89
+            },
+            {
+              "x": 75.25,
+              "y": 17.73
+            },
+            {
+              "x": 81.23,
+              "y": 16.78
+            },
+            {
+              "x": 84.93,
+              "y": 17.73
+            },
+            {
+              "x": 89.16,
+              "y": 20.89
+            },
+            {
+              "x": 93.44,
+              "y": 28
+            },
+            {
+              "x": 93.13,
+              "y": 85.31
+            },
+            {
+              "x": 66.7,
+              "y": 85.31
+            },
+            {
+              "x": 66.49,
+              "y": 84.84
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "master-key"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "master-key"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "door_open",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/unlock.mp3",
+                  "volume": 0.8
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/door-open.mp3",
+                  "volume": 0.8
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The lock turns over once, slowly, like something waking."
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "master-key"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The garnet key should fit. Take it in hand first."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/locked.mp3",
+                  "volume": 0.7
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Locked, and the lock is older than the house. It wants its own key."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "ledger",
+          "label": "Open ledger",
+          "polygon": [
+            {
+              "x": 27.49,
+              "y": 75.61
+            },
+            {
+              "x": 29.11,
+              "y": 65.51
+            },
+            {
+              "x": 33.76,
+              "y": 64.61
+            },
+            {
+              "x": 37.43,
+              "y": 64.56
+            },
+            {
+              "x": 42.08,
+              "y": 65.23
+            },
+            {
+              "x": 42.16,
+              "y": 65.5
+            },
+            {
+              "x": 41.84,
+              "y": 75.49
+            },
+            {
+              "x": 40.16,
+              "y": 75.8
+            },
+            {
+              "x": 29.14,
+              "y": 76.03
+            },
+            {
+              "x": 27.58,
+              "y": 75.94
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "ledger"
+                }
+              ]
+            }
+          ],
+          "layerId": "desk"
+        }
+      ]
+    },
+    {
+      "id": "workshop",
+      "name": "The clock and workbench",
+      "kind": "room",
+      "nav": {
+        "left": "study"
+      },
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.28,
+        "dust": 0.7
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Room",
+          "depth": "background",
+          "src": "assets/images/workshop-room.webp",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "clock",
+          "name": "Grandfather clock",
+          "depth": "midground",
+          "src": "assets/images/workshop-clock.webp",
+          "parallax": 14,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "clock_wound",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/workshop-clock-open.webp"
+            }
+          ]
+        },
+        {
+          "id": "bench",
+          "name": "Workbench",
+          "depth": "midground",
+          "src": "assets/images/workshop-bench.webp",
+          "parallax": 18,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "near",
+          "name": "Candles and armchair",
+          "depth": "foreground",
+          "src": "assets/images/workshop-near.webp",
+          "parallax": 44,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "clock",
+          "label": "Grandfather clock",
+          "polygon": [
+            {
+              "x": 14.46,
+              "y": 20.88
+            },
+            {
+              "x": 17.9,
+              "y": 16.93
+            },
+            {
+              "x": 19.81,
+              "y": 16.04
+            },
+            {
+              "x": 23.47,
+              "y": 17.18
+            },
+            {
+              "x": 27.85,
+              "y": 23.6
+            },
+            {
+              "x": 27.84,
+              "y": 85.72
+            },
+            {
+              "x": 26.89,
+              "y": 88.51
+            },
+            {
+              "x": 25.17,
+              "y": 89.29
+            },
+            {
+              "x": 16.19,
+              "y": 89.82
+            },
+            {
+              "x": 15.1,
+              "y": 89.18
+            }
+          ],
+          "cursor": "navigate",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "clock-case"
+                }
+              ]
+            }
+          ],
+          "layerId": "clock"
+        },
+        {
+          "id": "wall-clock",
+          "label": "Wall telephone clock",
+          "polygon": [
+            {
+              "x": 38.9,
+              "y": 30.8
+            },
+            {
+              "x": 44.9,
+              "y": 30.8
+            },
+            {
+              "x": 44.9,
+              "y": 47.4
+            },
+            {
+              "x": 38.9,
+              "y": 47.4
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You lift the receiver. Somebody, a long way off, is counting seconds."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "window",
+          "label": "Window",
+          "polygon": [
+            {
+              "x": 52.4,
+              "y": 13.6
+            },
+            {
+              "x": 75.2,
+              "y": 13.6
+            },
+            {
+              "x": 75.2,
+              "y": 49.6
+            },
+            {
+              "x": 52.4,
+              "y": 49.6
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Rooftops, and a moon behind the rain. Painted shut, naturally."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "cabinet",
+          "label": "Carved cabinet",
+          "polygon": [
+            {
+              "x": 81.5,
+              "y": 28.5
+            },
+            {
+              "x": 100,
+              "y": 27.5
+            },
+            {
+              "x": 100,
+              "y": 86
+            },
+            {
+              "x": 82.5,
+              "y": 83
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Drawers of springs, sorted by temper. His, not theirs."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "bench",
+          "label": "Workbench",
+          "polygon": [
+            {
+              "x": 47.4,
+              "y": 65.5
+            },
+            {
+              "x": 50.5,
+              "y": 63
+            },
+            {
+              "x": 58,
+              "y": 63
+            },
+            {
+              "x": 58,
+              "y": 50.5
+            },
+            {
+              "x": 62.5,
+              "y": 50.5
+            },
+            {
+              "x": 68,
+              "y": 55
+            },
+            {
+              "x": 76,
+              "y": 43.5
+            },
+            {
+              "x": 80,
+              "y": 48
+            },
+            {
+              "x": 80.5,
+              "y": 64.5
+            },
+            {
+              "x": 85,
+              "y": 67.5
+            },
+            {
+              "x": 83.5,
+              "y": 72
+            },
+            {
+              "x": 83.5,
+              "y": 93
+            },
+            {
+              "x": 48,
+              "y": 93
+            }
+          ],
+          "cursor": "navigate",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "workbench"
+                }
+              ]
+            }
+          ],
+          "layerId": "bench"
+        }
+      ]
+    },
+    {
+      "id": "workbench",
+      "name": "The workbench",
+      "kind": "closeup",
+      "parentId": "workshop",
+      "nav": {},
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.25,
+        "dust": 0.35
+      },
+      "layers": [
+        {
+          "id": "bench",
+          "name": "Workbench",
+          "depth": "background",
+          "src": "assets/images/bench.webp",
+          "parallax": 10,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "bit_found",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/bench-empty.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "steel-bit",
+          "label": "Steel bit",
+          "polygon": [
+            {
+              "x": 52.88,
+              "y": 51.95
+            },
+            {
+              "x": 54.52,
+              "y": 51.43
+            },
+            {
+              "x": 61.37,
+              "y": 51.78
+            },
+            {
+              "x": 62.94,
+              "y": 52.24
+            },
+            {
+              "x": 62.98,
+              "y": 53.04
+            },
+            {
+              "x": 62.68,
+              "y": 56.96
+            },
+            {
+              "x": 62.49,
+              "y": 57.92
+            },
+            {
+              "x": 55.29,
+              "y": 56.69
+            },
+            {
+              "x": 54.18,
+              "y": 56.34
+            },
+            {
+              "x": 52.73,
+              "y": 53.49
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "bit_found",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "giveItem",
+                  "itemId": "steel-bit"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "bit_found",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Hidden among the gears: the steel end of a key."
+                }
+              ]
+            }
+          ],
+          "layerId": "bench"
+        },
+        {
+          "id": "tray",
+          "label": "Parts tray",
+          "polygon": [
+            {
+              "x": 50,
+              "y": 50
+            },
+            {
+              "x": 66,
+              "y": 50
+            },
+            {
+              "x": 66.5,
+              "y": 61.5
+            },
+            {
+              "x": 49.5,
+              "y": 62
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "bit_found",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Gears, a ring or two. Nothing else that matters."
+                }
+              ]
+            }
+          ],
+          "layerId": "bench"
+        },
+        {
+          "id": "microscope",
+          "label": "Microscope",
+          "polygon": [
+            {
+              "x": 85.8,
+              "y": 12
+            },
+            {
+              "x": 92.4,
+              "y": 12
+            },
+            {
+              "x": 92.4,
+              "y": 43.5
+            },
+            {
+              "x": 85.8,
+              "y": 43.5
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "On the slide, a single hair, wound eleven times around a pin."
+                }
+              ]
+            }
+          ],
+          "layerId": "bench"
+        },
+        {
+          "id": "mantel-clock",
+          "label": "Stopped clock",
+          "polygon": [
+            {
+              "x": 62,
+              "y": 40
+            },
+            {
+              "x": 63.5,
+              "y": 27
+            },
+            {
+              "x": 66.5,
+              "y": 23.5
+            },
+            {
+              "x": 70,
+              "y": 24
+            },
+            {
+              "x": 72,
+              "y": 29
+            },
+            {
+              "x": 75.5,
+              "y": 40
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Three o'clock. It has been three o'clock for some time."
+                }
+              ]
+            }
+          ],
+          "layerId": "bench"
+        },
+        {
+          "id": "pocket-watch",
+          "label": "Pocket watch",
+          "polygon": [
+            {
+              "x": 71.2,
+              "y": 49.3
+            },
+            {
+              "x": 76.4,
+              "y": 49.3
+            },
+            {
+              "x": 76.4,
+              "y": 55.3
+            },
+            {
+              "x": 71.2,
+              "y": 55.3
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Warm, and still ticking. Someone wound it today."
+                }
+              ]
+            }
+          ],
+          "layerId": "bench"
+        }
+      ]
+    },
+    {
+      "id": "clock-case",
+      "name": "Inside the long case",
+      "kind": "closeup",
+      "parentId": "workshop",
+      "nav": {},
+      "lighting": {
+        "vignette": 0.55,
+        "warmth": 0.25,
+        "dust": 0.35
+      },
+      "layers": [
+        {
+          "id": "case",
+          "name": "Clock case",
+          "depth": "background",
+          "src": "assets/images/clock-case.webp",
+          "parallax": 10,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "clock_wound",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/clock-case-open.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "case-door",
+          "label": "Clock door",
+          "polygon": [
+            {
+              "x": 36,
+              "y": 0
+            },
+            {
+              "x": 63.8,
+              "y": 0
+            },
+            {
+              "x": 63.8,
+              "y": 84
+            },
+            {
+              "x": 36,
+              "y": 84
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "clock_wound",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "winding-key"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "winding-key"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "clock_wound",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/wind.mp3",
+                  "volume": 0.9
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/creak.mp3",
+                  "volume": 0.45
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/chime.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Eleven turns. The clock draws a breath, strikes, and its door swings open."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "winding-key"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "There is a square arbor under the escutcheon. The winding key would fit, if you had it in hand."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "brass-bow"
+                },
+                {
+                  "type": "hasItem",
+                  "itemId": "steel-bit"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It needs a whole key. You are carrying two halves of one."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/locked.mp3",
+                  "volume": 0.5
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Shut fast. A small brass keyhole takes something square, the sort that winds a clock."
+                }
+              ]
+            }
+          ],
+          "layerId": "case"
+        },
+        {
+          "id": "cryptex",
+          "label": "Cryptex cylinder",
+          "polygon": [
+            {
+              "x": 41.65,
+              "y": 64.45
+            },
+            {
+              "x": 41.79,
+              "y": 63.88
+            },
+            {
+              "x": 43.39,
+              "y": 60.23
+            },
+            {
+              "x": 55.99,
+              "y": 60.11
+            },
+            {
+              "x": 57.6,
+              "y": 63.72
+            },
+            {
+              "x": 57.75,
+              "y": 64.45
+            },
+            {
+              "x": 57.61,
+              "y": 66.14
+            },
+            {
+              "x": 56.06,
+              "y": 69.8
+            },
+            {
+              "x": 43.4,
+              "y": 69.96
+            },
+            {
+              "x": 41.79,
+              "y": 66.34
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "clock_wound",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cryptex_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Empty now. The paper is with your things."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "cryptex"
+                }
+              ]
+            }
+          ],
+          "layerId": "case"
+        },
+        {
+          "id": "pendulum",
+          "label": "Pendulum",
+          "polygon": [
+            {
+              "x": 47.2,
+              "y": 0
+            },
+            {
+              "x": 48.7,
+              "y": 0
+            },
+            {
+              "x": 49.3,
+              "y": 27.5
+            },
+            {
+              "x": 51.2,
+              "y": 31
+            },
+            {
+              "x": 50.5,
+              "y": 38
+            },
+            {
+              "x": 47.5,
+              "y": 41
+            },
+            {
+              "x": 44.5,
+              "y": 38
+            },
+            {
+              "x": 44,
+              "y": 31
+            },
+            {
+              "x": 47.8,
+              "y": 27.5
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "clock_wound",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It swings again, four seconds slow."
+                }
+              ]
+            }
+          ],
+          "layerId": "case"
+        }
+      ]
+    },
+    {
+      "id": "safe",
+      "name": "Behind the painting",
+      "kind": "closeup",
+      "parentId": "study",
+      "nav": {},
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.3,
+        "dust": 0.3
+      },
+      "layers": [
+        {
+          "id": "safe",
+          "name": "Wall safe",
+          "depth": "background",
+          "src": "assets/images/safe.webp",
+          "parallax": 10,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "key_taken",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/safe-empty.webp"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "safe_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/safe-open.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "safe-door",
+          "label": "Wall safe",
+          "polygon": [
+            {
+              "x": 33.84,
+              "y": 20.22
+            },
+            {
+              "x": 34.26,
+              "y": 18.8
+            },
+            {
+              "x": 34.79,
+              "y": 18.52
+            },
+            {
+              "x": 74.15,
+              "y": 18.52
+            },
+            {
+              "x": 74.68,
+              "y": 18.8
+            },
+            {
+              "x": 75.1,
+              "y": 20.22
+            },
+            {
+              "x": 74.9,
+              "y": 76.04
+            },
+            {
+              "x": 73.95,
+              "y": 77.72
+            },
+            {
+              "x": 34.92,
+              "y": 77.72
+            },
+            {
+              "x": 33.97,
+              "y": 76.04
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "safe_open",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "wall-safe"
+                }
+              ]
+            }
+          ],
+          "layerId": "safe"
+        },
+        {
+          "id": "front-door-key",
+          "label": "Front door key",
+          "polygon": [
+            {
+              "x": 48.36,
+              "y": 32.62
+            },
+            {
+              "x": 50.19,
+              "y": 28.98
+            },
+            {
+              "x": 52.57,
+              "y": 28.52
+            },
+            {
+              "x": 52.94,
+              "y": 28.71
+            },
+            {
+              "x": 56.53,
+              "y": 31.64
+            },
+            {
+              "x": 62.57,
+              "y": 55.68
+            },
+            {
+              "x": 61.2,
+              "y": 59.11
+            },
+            {
+              "x": 59.83,
+              "y": 60.39
+            },
+            {
+              "x": 48.63,
+              "y": 37.97
+            },
+            {
+              "x": 48.26,
+              "y": 33.26
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "safe_open",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "key_taken",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "giveItem",
+                  "itemId": "master-key"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "key_taken",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Heavy, and warm. It can only be for the front door."
+                }
+              ]
+            }
+          ],
+          "layerId": "safe"
+        },
+        {
+          "id": "landscape",
+          "label": "Landscape painting",
+          "polygon": [
+            {
+              "x": 83,
+              "y": 18
+            },
+            {
+              "x": 100,
+              "y": 12
+            },
+            {
+              "x": 100,
+              "y": 86
+            },
+            {
+              "x": 83,
+              "y": 79
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "On the back, in pencil: \"Sorry, Edith. It really is not very good.\""
+                }
+              ]
+            }
+          ],
+          "layerId": "safe"
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-ledger",
+      "requiredFlagNotSet": "ledger_read",
+      "when": [],
+      "nudgeText": "Harrow wrote everything down. Is there a book lying open?",
+      "explicitSolutionText": "Click the open ledger on the writing desk in the study and read all three pages."
+    },
+    {
+      "id": "hint-bow",
+      "requiredFlagNotSet": "bow_found",
+      "when": [],
+      "nudgeText": "Half a key was hidden where nobody looks at anything.",
+      "explicitSolutionText": "Open the bookshelf in the study and find all seven objects on the list. The brass bow sits between the rearing horse and the marble bust."
+    },
+    {
+      "id": "hint-bit",
+      "requiredFlagNotSet": "bit_found",
+      "when": [],
+      "nudgeText": "The other half never left his workbench.",
+      "explicitSolutionText": "Go right to the workshop, click the workbench, and take the steel bit from the brass parts tray."
+    },
+    {
+      "id": "hint-forge",
+      "requiredFlagNotSet": "key_forged",
+      "when": [],
+      "nudgeText": "A bow without a bit is only an ornament.",
+      "explicitSolutionText": "In your things at the bottom of the screen, drag the brass bow onto the steel bit. You can also click one, then the other."
+    },
+    {
+      "id": "hint-wind",
+      "requiredFlagNotSet": "clock_wound",
+      "when": [],
+      "nudgeText": "The tallest thing in the workshop has not been wound for years.",
+      "explicitSolutionText": "Click the winding key to hold it, click the grandfather clock, then click the clock door."
+    },
+    {
+      "id": "hint-cryptex",
+      "requiredFlagNotSet": "cryptex_open",
+      "when": [],
+      "nudgeText": "How did Harrow close up the shop? Always the same three things, in order.",
+      "explicitSolutionText": "Open the cylinder inside the clock and set the rings to sun, hourglass, eye. Then pull it."
+    },
+    {
+      "id": "hint-safe",
+      "requiredFlagNotSet": "safe_open",
+      "when": [],
+      "nudgeText": "That landscape was a poor painting, and it deserved to be moved.",
+      "explicitSolutionText": "Click the painting in the study, open the safe, enter 1853 and press Enter."
+    },
+    {
+      "id": "hint-key",
+      "requiredFlagNotSet": "key_taken",
+      "when": [],
+      "nudgeText": "The safe is open. Do not leave without what is in it.",
+      "explicitSolutionText": "Click the painting in the study again and take the key from the safe."
+    },
+    {
+      "id": "hint-door",
+      "requiredFlagNotSet": "door_open",
+      "when": [],
+      "nudgeText": "One lock left.",
+      "explicitSolutionText": "Click the front door key to hold it, then click the front door in the study."
+    }
+  ],
+  "victory": {
+    "title": "You escaped",
+    "text": "Behind you, every clock in the study begins to tick, four seconds slow. The rain has stopped. Somebody has left a lamp lit at the end of the lane."
+  }
+}

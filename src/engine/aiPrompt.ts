@@ -1,0 +1,42 @@
+import { z } from 'zod';
+import { levelSchema } from '../types/level.schema';
+
+export function buildAiPrompt(idea: string): string {
+  const schema = JSON.stringify(z.toJSONSchema(levelSchema, { io: 'input', unrepresentable: 'any' }));
+  return `You are designing a playable point-and-click escape room for EscapeCraft Studio.
+
+THE ROOM
+${idea.trim() || 'Surprise me. Pick a specific place, a specific person who used it, and a reason the door is locked.'}
+
+REPLY WITH ONE JSON OBJECT AND NOTHING ELSE. It must match the JSON Schema at the end.
+
+HOW THE ENGINE WORKS
+- The stage is 16:9. Every coordinate is a percentage from 0 to 100, with x from the left and y from the top.
+- "views" are camera positions. Use 2 or 3 with kind "room", linked through nav.left and nav.right, plus "closeup" views that set parentId.
+- Each view needs at least one layer with depth "background". Write a relative path such as "assets/images/library.svg" for every src. The studio draws placeholder art for each one, so do not embed images and do not use web addresses.
+- "hotspots" are polygons with a visible label. Name them after the object ("Iron safe", "Torn letter"), because the drawing is chosen from the label.
+- Keep hotspots between x 6 and 94 and between y 12 and 82, at least 7 wide and 9 tall, and do not let them overlap. The inventory covers the bottom of the screen.
+- A hotspot runs its first rule whose "when" conditions all pass. Put the most specific rule first and end with one that has an empty "when", so every click gets a response.
+- To use an item on something, test {"type":"itemEquipped","itemId":"..."}. Add a second rule with hasItem that tells the player to take it in hand.
+- When an item is picked up, give the item, set a flag, and hide the hotspot with visibleWhen: [{"type":"flagEquals","flag":"...","value":false}].
+- Declare every flag in "flags" with its starting value.
+
+PUZZLES
+- keypad: solution has up to 10 characters. mode is "numeric" or "alphanumeric".
+- dial: 3 to 5 rings. Built-in engravings: sun, moon, star, hourglass, eye, key, gear, crown, anchor, feather. Any other text is shown as letters.
+- note: 1 to 5 pages of in-world writing. Its onSolve runs when the player puts it down.
+- clutter: 5 to 8 targets, each a polygon inside the puzzle image.
+
+DESIGN RULES
+- Build one chain of 6 to 10 steps that can always be finished. Every code or symbol order must be discoverable inside the room.
+- Include at least one combination of two items and at least three of the four puzzle types.
+- One hotspot must end the game with {"type":"winGame"}.
+- Write one hint per step, in order. requiredFlagNotSet names the flag that step sets. The nudge points at an idea. The explicit text gives the exact action.
+- Leave out audio unless you were given files.
+- Write short, concrete lines with a dry sense of humour. Avoid purple prose.
+
+Before replying, play it through in your head from the first click to winGame. Check that every id you mention exists.
+
+JSON SCHEMA
+${schema}`;
+}

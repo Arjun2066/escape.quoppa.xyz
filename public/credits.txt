@@ -1,0 +1,44 @@
+ART AND SOUND CREDITS
+EscapeCraft Studio, "The Clockmaker's Study"
+
+Every third-party asset below is CC0 (public domain dedication).
+https://creativecommons.org/publicdomain/zero/1.0/
+
+SCENES
+All rooms, close-ups and item turntables were composed and path traced for this project
+(source in tools/room-renderer). The keys, cryptex, safe, ledger, wallpaper, rug, window
+and room shells are original models. The remaining props and materials come from:
+
+Poly Haven (https://polyhaven.com), CC0
+  Models: ArmChair_01, ClassicConsole_01, GothicCabinet_01, GothicCommode_01,
+  antique_ceramic_vase_01, bench_vice_01, book_encyclopedia_set_01, brass_candleholders,
+  brass_goblets, brass_pot_01, brass_vase_01, chess_set, drill_press_01, dutch_ship_medium,
+  fancy_picture_frame_01, fancy_picture_frame_02, hand_plane_no4, horse_statue_01,
+  industrial_wall_lamp, large_castle_door, magnifying_glass_01, mantel_clock_01,
+  marble_bust_01, pliers, pocket_watch, round_spectacles, screwdrivers_02, seadogs_compass,
+  small_oil_can_01, vintage_binocular, vintage_grandfather_clock_01, vintage_microscope,
+  vintage_oil_lamp, vintage_pocket_watch, vintage_suitcase, vintage_telephone_wall_clock,
+  vintage_wooden_drawer_01, wooden_bookshelf_worn, wooden_hammer_01, wooden_stool_01
+  Textures: dark_paneled_wood, dark_wooden_planks, herringbone_parquet, wooden_panels
+
+MUSIC
+  Erik Satie, Gymnopédie No. 1, performed by Teknopazzo. CC0
+  https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1..ogg
+
+SOUND
+  Clock chime (tube bells, handbells, vibes) by gsb1039. CC0
+  https://commons.wikimedia.org/wiki/File:415061_gsb1039_clock-chime-tubebells-handbells-vibes.wav
+  From OpenGameArt.org, all CC0:
+  https://opengameart.org/content/amb-rain-loop-1            rain
+  https://opengameart.org/content/ticking-clock              ticking
+  https://opengameart.org/content/clock-wind-sounds          winding the clock
+  https://opengameart.org/content/creaky-door-hinge-spooky   hinges
+  https://opengameart.org/content/door-lock-sounds           lock and handle
+  https://opengameart.org/content/opening-lock-and-door      front door
+  https://opengameart.org/content/10-book-page-flips         page turns
+  https://opengameart.org/content/tick-and-tock              clicks and ring detents
+  https://opengameart.org/content/100-cc0-metal-and-wood-sfx keypad, keys, tools
+  https://opengameart.org/content/80-cc0-rpg-sfx             wood and small items
+
+FONTS (SIL Open Font License)
+  Cinzel, Inter, EB Garamond, JetBrains Mono

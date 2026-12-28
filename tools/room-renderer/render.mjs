@@ -1,0 +1,10 @@
+// node go.mjs <w> <spp> name[:only] ...
+import http from 'http';import fs from 'fs';import path from 'path';import {chromium} from 'playwright-core';import {build} from 'esbuild';
+const[,,W,SPP,...jobs]=process.argv,w=+W,R=process.cwd(),A=path.join(R,'../assets3d');
+await build({entryPoints:['src/main.js'],bundle:true,format:'esm',outfile:`out/b${process.pid}.js`,logLevel:'error',target:'esnext'});
+const srv=http.createServer((q,s)=>{const u=decodeURIComponent(q.url.split('?')[0]);if(u==='/')return s.setHeader('content-type','text/html'),s.end(`<body style="margin:0"><script type=module src=/b.js></script>`);const f=u==='/b.js'?`out/b${process.pid}.js`:u.startsWith('/a/')?path.join(A,path.normalize(u.slice(2))):u==='/w/a.tza'?'weights/a.tza':null;if(!f||!fs.existsSync(f)){s.statusCode=404;return s.end();}if(f.endsWith('.js'))s.setHeader('content-type','text/javascript');fs.createReadStream(f).pipe(s);}).listen(0);
+const b=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-webgpu','--enable-features=WebGPU','--use-angle=metal','--ignore-gpu-blocklist']});
+const p=await b.newPage({viewport:{width:1280,height:720}});p.on('console',m=>{const t=m.text();if(m.type()!=='warning')console.log('·',t.slice(0,300))});p.on('pageerror',e=>console.log('ERR',e.message.slice(0,400)));
+await p.goto(`http://localhost:${srv.address().port}/`);await p.waitForFunction(()=>window.ready,null,{timeout:20000});
+for(const j of jobs){const[n,only]=j.split(':');const sq=/^(item|spin)/.test(n);try{const r=await p.evaluate(([n,o])=>window.run(n,o),[n,{w:sq?320:w,h:sq?320:Math.round(w*9/16),spp:+SPP,only}]);fs.mkdirSync(`out/${n}`,{recursive:true});for(const[k,v]of Object.entries(r.files))fs.writeFileSync(`out/${n}/${k}`,Buffer.from(v,'base64'));if(Object.keys(r.hots).length)fs.writeFileSync(`out/${n}/hots.json`,JSON.stringify(r.hots));console.log(n,Object.keys(r.files).join(' '),(r.ms/1000).toFixed(1)+'s');}catch(e){console.log('FAIL',n,String(e).slice(0,600))}}
+await b.close();srv.close();fs.rmSync(`out/b${process.pid}.js`);
