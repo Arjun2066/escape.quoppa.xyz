@@ -4,7 +4,15 @@ There are two ways to help: add a room, or improve the studio itself.
 
 ## Add a room
 
-You don't need to write any code.
+You don't need to write any code. Pick whichever way suits you:
+
+| Way | You need | Good for |
+| --- | --- | --- |
+| [The editor](#build-it-yourself-in-the-editor) | A browser | Your own art and full control |
+| [AI Room Builder Mode](#ai-room-builder-mode-claude-code) | [Claude Code](https://claude.com/claude-code) in a terminal | Going from one sentence to a tested room folder |
+| [AI Level Architect](#ai-level-architect-in-the-browser) | A browser and any AI chat | Using AI without a command line |
+
+### Build it yourself in the editor
 
 1. Fork this repository, then run `npm install` and `npm run dev`.
 2. Build your room in the editor and play it to the end.
@@ -13,6 +21,40 @@ You don't need to write any code.
 5. Add a `CREDITS.txt` to the same folder (see below).
 6. Run `npm test`, then restart `npm run dev` and play your room from the shelf.
 7. Open a pull request with only that folder in it.
+
+### AI Room Builder Mode (Claude Code)
+
+Describe a room in a sentence and Claude Code designs the puzzles, draws the art, writes `level.json` and `CREDITS.txt`, and runs the checks until they pass.
+
+1. Fork and clone this repository, then run `npm install`.
+2. Start Claude Code in the project folder:
+
+   ```sh
+   claude
+   ```
+
+3. Give it your idea:
+
+   ```text
+   /create-room a lighthouse where the lamp has gone out and the keeper left clues in the tide tables
+   ```
+
+4. Run `npm run dev` and play the room from the shelf, start to finish. The checks prove it can be won. Only you can tell whether it is any fun. Ask Claude to change anything you don't like, or open the room in the editor.
+5. Read `CREDITS.txt` and check it is true. It must name the AI tool, and the art and sound rules below still apply. Your idea must be original too, so no characters or places from books, films or games.
+6. Open a pull request with only the new folder in `public/levels/` in it.
+
+The instructions Claude follows are in [`.claude/commands/create-room.md`](.claude/commands/create-room.md).
+
+### AI Level Architect (in the browser)
+
+This is the option without a command line. It works with any AI chat, and you do the copying and pasting.
+
+1. On the home screen, open **AI Level Architect**, describe your room and choose **Copy AI level prompt + schema**.
+2. Paste the prompt into any AI chat, then paste its reply back into the studio and choose **Build this room**. The studio explains any mistakes in the reply and draws placeholder art for missing images.
+3. Play it, then replace the placeholders and adjust it in the editor.
+4. Carry on from step 3 of [Build it yourself in the editor](#build-it-yourself-in-the-editor) to export and submit it.
+
+Unlike `/create-room`, it doesn't write the folder or run the checks for you, so remember `CREDITS.txt` and `npm test`.
 
 ### Art and sound
 

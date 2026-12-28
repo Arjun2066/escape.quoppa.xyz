@@ -7,6 +7,14 @@ npm install
 npm run dev
 ```
 
+Want to add a room without writing code? Open [Claude Code](https://claude.com/claude-code) in this folder with `claude` and describe it:
+
+```text
+/create-room a lighthouse where the lamp has gone out
+```
+
+It designs the puzzles, draws the art and tests that the room can be finished. [How it works](CONTRIBUTING.md#ai-room-builder-mode-claude-code).
+
 ## What you can do
 
 - **Play.** Parallax rooms, close-ups, an inventory you can drag and combine, 360° item inspection, four puzzle types, two-step hints, a lantern mode, a pausing timer and a shareable scorecard.
@@ -33,6 +41,8 @@ Shortcuts while playing: arrow keys turn, `Esc` steps back, `1`–`9` hold an it
 All coordinates are percentages of a 16:9 stage, so rooms look the same at any size.
 
 ## Adding a built-in room
+
+The quickest way is `/create-room <your idea>` in Claude Code, which does all of this for you. By hand:
 
 1. Make the room in the editor and choose **Export .zip**.
 2. Unzip it into `public/levels/your-room-name/`, so that `level.json` sits directly in that folder.
