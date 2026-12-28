@@ -19,13 +19,15 @@ export interface StageProps {
   onHotspot?: (id: string, origin: { x: number; y: number }) => void;
   /** Editing freezes the camera so coordinates under the pointer are exact. */
   frozen?: boolean;
+  /** Fill the container and crop, instead of fitting inside it. For backdrops only. */
+  cover?: boolean;
   lantern?: boolean;
   equippedIcon?: string;
   hiddenLayers?: Set<string>;
   children?: ReactNode;
 }
 
-export function useStageBox() {
+export function useStageBox(cover = false) {
   const ref = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
   useLayoutEffect(() => {
@@ -33,14 +35,14 @@ export function useStageBox() {
     if (!el) return;
     const measure = () => {
       const { clientWidth: W, clientHeight: H } = el;
-      const w = Math.min(W, (H * 16) / 9);
+      const w = (cover ? Math.max : Math.min)(W, (H * 16) / 9);
       setBox({ w, h: (w * 9) / 16 });
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [cover]);
   return { ref, box };
 }
 
@@ -52,8 +54,8 @@ const variants = {
   exit: (z: Zoom) => ({ opacity: 0, x: z.dir === 'pan-left' ? '7%' : z.dir === 'pan-right' ? '-7%' : 0, scale: z.dir === 'in' ? 1.7 : z.dir === 'out' ? 0.88 : 1 }),
 };
 
-export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }, onHotspot, frozen, lantern, equippedIcon, hiddenLayers, children }: StageProps) {
-  const { ref, box } = useStageBox();
+export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }, onHotspot, frozen, cover, lantern, equippedIcon, hiddenLayers, children }: StageProps) {
+  const { ref, box } = useStageBox(cover);
   const px = useMotionValue(0), py = useMotionValue(0);
   const sx = useSpring(px, { stiffness: 60, damping: 18, mass: 0.6 }), sy = useSpring(py, { stiffness: 60, damping: 18, mass: 0.6 });
   const mx = useMotionValue(-999), my = useMotionValue(-999);
@@ -73,9 +75,9 @@ export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }
 
   return (
     <div ref={ref} data-testid="stage" onPointerMove={onMove} onPointerLeave={() => { mx.set(-999); px.set(0); py.set(0); }}
-      className={`absolute inset-0 grid place-items-center overflow-hidden bg-black select-none ${frozen ? '' : 'stage-cursor'}`}>
+      className={`absolute inset-0 flex items-center justify-center overflow-hidden bg-black select-none ${frozen ? '' : 'stage-cursor'}`}>
       <img src={assets.resolve(resolveLayer(backdrop, play).src)} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-35 blur-3xl" />
-      <div className="relative overflow-hidden" style={{ width: box.w, height: box.h }}>
+      <div className="relative shrink-0 overflow-hidden" style={{ width: box.w, height: box.h }}>
         <AnimatePresence custom={zoom} initial={false}>
           <motion.div key={view.id} custom={zoom} variants={variants} initial="enter" animate="show" exit="exit" transition={transition}
             className="absolute inset-0" style={{ transformOrigin: `${zoom.x}% ${zoom.y}%` }}>

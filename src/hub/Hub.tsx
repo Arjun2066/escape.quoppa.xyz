@@ -47,7 +47,7 @@ export function Hub() {
       onDragLeave={() => { if (--depth.current <= 0) { depth.current = 0; setOver(false); } }}
       onDrop={(e) => { e.preventDefault(); depth.current = 0; setOver(false); void openFile(e.dataTransfer.files[0]); }}>
       <motion.div className="hub-stage fixed inset-0" initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: flagship ? 1 : 0, scale: flagship ? 1 : 1.06 }} transition={{ duration: 1.8, ease: [0.2, 0.7, 0.2, 1] }}>
-        {flagship && backdrop && play && <Stage view={backdrop} play={play} assets={flagship.assets} />}
+        {flagship && backdrop && play && <Stage cover view={backdrop} play={play} assets={flagship.assets} />}
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#07080bf2_0%,#07080bc7_30%,#07080b33_62%,#07080b8c),linear-gradient(0deg,#07080bf5_0%,transparent_46%)]" />
       </motion.div>
 
