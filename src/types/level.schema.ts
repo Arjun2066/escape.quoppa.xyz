@@ -1,0 +1,275 @@
+import { z } from 'zod';
+
+/** Percentages of the stage. The stage is always 16:9, so rooms scale identically on every display. */
+const pct = z.number().min(-20).max(120);
+const id = z.string().min(1).max(64).regex(/^[A-Za-z0-9_-]+$/, 'Use letters, numbers, "-" and "_" only');
+const asset = z.string().max(20_000_000);
+
+export const pointSchema = z.object({ x: pct, y: pct });
+export const flagValueSchema = z.union([z.boolean(), z.number(), z.string()]);
+
+export const conditionSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('hasItem'), itemId: id }),
+  z.object({ type: z.literal('notHasItem'), itemId: id }),
+  z.object({ type: z.literal('itemEquipped'), itemId: id }),
+  z.object({ type: z.literal('flagEquals'), flag: id, value: flagValueSchema }),
+  z.object({ type: z.literal('puzzleSolved'), puzzleId: id }),
+]);
+
+export const actionSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('giveItem'), itemId: id }),
+  z.object({ type: z.literal('consumeItem'), itemId: id }),
+  z.object({ type: z.literal('setFlag'), flag: id, value: flagValueSchema }),
+  z.object({ type: z.literal('navigateToView'), viewId: id }),
+  z.object({ type: z.literal('openPuzzle'), puzzleId: id }),
+  z.object({ type: z.literal('showDialogue'), text: z.string().max(1200), speaker: z.string().max(80).optional() }),
+  z.object({ type: z.literal('playSound'), src: asset, volume: z.number().min(0).max(1).optional() }),
+  z.object({ type: z.literal('winGame') }),
+]);
+
+export const layerStateSchema = z.object({
+  when: z.array(conditionSchema).min(1),
+  src: asset.optional(),
+  opacity: z.number().min(0).max(1).optional(),
+  visible: z.boolean().optional(),
+});
+
+export const layerSchema = z.object({
+  id,
+  name: z.string().max(80),
+  depth: z.enum(['background', 'midground', 'foreground']),
+  src: asset,
+  /** Pixels of travel (at 1920 wide) when the pointer reaches the screen edge. */
+  parallax: z.number().min(-80).max(80).default(8),
+  opacity: z.number().min(0).max(1).default(1),
+  visible: z.boolean().default(true),
+  /** Placement in percent of the stage. Defaults to a full-bleed layer. */
+  rect: z.object({ x: pct, y: pct, w: z.number().min(0.5).max(200), h: z.number().min(0.5).max(200) }).optional(),
+  /** First matching state wins. */
+  states: z.array(layerStateSchema).default([]),
+});
+
+export const ruleSchema = z.object({
+  id,
+  when: z.array(conditionSchema).default([]),
+  then: z.array(actionSchema).default([]),
+});
+
+export const hotspotSchema = z.object({
+  id,
+  label: z.string().min(1).max(80),
+  polygon: z.array(pointSchema).min(3, 'A hotspot needs at least 3 points').max(64),
+  cursor: z.enum(['inspect', 'grab', 'gear', 'navigate', 'talk']).default('inspect'),
+  /** Follow this layer's parallax so the shape stays glued to the artwork. */
+  layerId: id.optional(),
+  visibleWhen: z.array(conditionSchema).default([]),
+  /** Rules are read top to bottom. The first one whose conditions all pass runs. */
+  rules: z.array(ruleSchema).default([]),
+});
+
+export const viewSchema = z.object({
+  id,
+  name: z.string().min(1).max(80),
+  kind: z.enum(['room', 'closeup']).default('room'),
+  /** Where "Step back" goes from a close-up. */
+  parentId: id.optional(),
+  nav: z.object({ left: id.optional(), right: id.optional(), back: id.optional() }).default({}),
+  layers: z.array(layerSchema).min(1, 'A view needs at least one layer').max(24),
+  hotspots: z.array(hotspotSchema).default([]),
+  lighting: z
+    .object({
+      vignette: z.number().min(0).max(1).default(0.55),
+      warmth: z.number().min(0).max(1).default(0.25),
+      dust: z.number().min(0).max(1).default(0.5),
+    })
+    .default({ vignette: 0.55, warmth: 0.25, dust: 0.5 }),
+});
+
+const puzzleBase = { id, title: z.string().min(1).max(100), onSolve: z.array(actionSchema).default([]) };
+
+export const keypadSchema = z.object({
+  ...puzzleBase,
+  type: z.literal('keypad'),
+  mode: z.enum(['numeric', 'alphanumeric']).default('numeric'),
+  finish: z.enum(['brass', 'steel']).default('brass'),
+  solution: z.string().min(1).max(10).regex(/^[A-Za-z0-9]+$/, 'Letters and numbers only'),
+  prompt: z.string().max(200).default(''),
+});
+export const dialSchema = z.object({
+  ...puzzleBase,
+  type: z.literal('dial'),
+  /** Each ring lists its symbols. Built-in glyph names draw an engraving; anything else is shown as text. */
+  rings: z.array(z.array(z.string().min(1).max(24)).min(2).max(16)).min(3).max(5),
+  solution: z.array(z.string()).min(3).max(5),
+  prompt: z.string().max(200).default(''),
+});
+export const noteSchema = z.object({
+  ...puzzleBase,
+  type: z.literal('note'),
+  style: z.enum(['parchment', 'typewriter']).default('parchment'),
+  pages: z
+    .array(z.object({ heading: z.string().max(120).default(''), body: z.string().max(3000), image: asset.optional(), glyph: z.string().max(24).optional() }))
+    .min(1)
+    .max(20),
+});
+export const clutterSchema = z.object({
+  ...puzzleBase,
+  type: z.literal('clutter'),
+  image: asset,
+  prompt: z.string().max(200).default(''),
+  targets: z.array(z.object({ id, label: z.string().min(1).max(60), polygon: z.array(pointSchema).min(3) })).min(1).max(20),
+});
+export const puzzleSchema = z.discriminatedUnion('type', [keypadSchema, dialSchema, noteSchema, clutterSchema]);
+
+export const itemSchema = z.object({
+  id,
+  name: z.string().min(1).max(60),
+  description: z.string().max(300).default(''),
+  lore: z.string().max(1500).default(''),
+  icon: asset,
+  /** Optional turntable sprite sheet, dragged to rotate in the inspect window. */
+  spin: z.object({ src: asset, frames: z.number().int().min(2).max(120), columns: z.number().int().min(1).max(24) }).optional(),
+});
+
+export const combinationSchema = z.object({
+  id,
+  ingredients: z.tuple([id, id]),
+  result: id,
+  text: z.string().max(400).default(''),
+  actions: z.array(actionSchema).default([]),
+});
+
+export const hintSchema = z.object({
+  id,
+  /** The hint applies until this flag is truthy. */
+  requiredFlagNotSet: id,
+  /** Extra conditions that must hold before this hint is offered. */
+  when: z.array(conditionSchema).default([]),
+  nudgeText: z.string().min(1).max(400),
+  explicitSolutionText: z.string().min(1).max(600),
+});
+
+const loopSchema = z.object({ src: asset, volume: z.number().min(0).max(1).default(0.4) });
+
+const levelShape = z.object({
+  schemaVersion: z.literal(1),
+  id,
+  title: z.string().min(1).max(100),
+  subtitle: z.string().max(200).default(''),
+  description: z.string().max(1200).default(''),
+  author: z.string().max(80).default(''),
+  difficulty: z.enum(['easy', 'medium', 'hard']).default('medium'),
+  estimatedMinutes: z.number().int().min(1).max(240).default(10),
+  cover: asset.optional(),
+  startView: id,
+  intro: z.string().max(1200).default(''),
+  audio: z.object({ music: loopSchema.optional(), ambience: z.array(loopSchema).max(4).default([]) }).default({ ambience: [] }),
+  flags: z.record(z.string(), flagValueSchema).default({}),
+  items: z.array(itemSchema).default([]),
+  combinations: z.array(combinationSchema).default([]),
+  puzzles: z.array(puzzleSchema).default([]),
+  views: z.array(viewSchema).min(1, 'A room needs at least one view').max(40),
+  hints: z.array(hintSchema).default([]),
+  victory: z.object({ title: z.string().max(100).default('You escaped'), text: z.string().max(800).default('') }).default({ title: 'You escaped', text: '' }),
+});
+
+/** Structure plus cross-references: every id a rule mentions has to exist. */
+export const levelSchema = levelShape.superRefine((level, ctx) => {
+  const views = new Set(level.views.map((v) => v.id));
+  const items = new Set(level.items.map((i) => i.id));
+  const puzzles = new Set(level.puzzles.map((p) => p.id));
+  const bad = (path: (string | number)[], message: string) => ctx.addIssue({ code: 'custom', path, message });
+  const unique = (list: { id: string }[], path: (string | number)[], what: string) => {
+    const seen = new Set<string>();
+    list.forEach((e, i) => (seen.has(e.id) ? bad([...path, i, 'id'], `Duplicate ${what} id "${e.id}"`) : seen.add(e.id)));
+  };
+  const conds = (list: Condition[], path: (string | number)[]) =>
+    list.forEach((c, i) => {
+      if ('itemId' in c && !items.has(c.itemId)) bad([...path, i, 'itemId'], `No item called "${c.itemId}"`);
+      if ('puzzleId' in c && !puzzles.has(c.puzzleId)) bad([...path, i, 'puzzleId'], `No puzzle called "${c.puzzleId}"`);
+    });
+  const acts = (list: Action[], path: (string | number)[]) =>
+    list.forEach((a, i) => {
+      if ('itemId' in a && !items.has(a.itemId)) bad([...path, i, 'itemId'], `No item called "${a.itemId}"`);
+      if ('puzzleId' in a && !puzzles.has(a.puzzleId)) bad([...path, i, 'puzzleId'], `No puzzle called "${a.puzzleId}"`);
+      if ('viewId' in a && !views.has(a.viewId)) bad([...path, i, 'viewId'], `No view called "${a.viewId}"`);
+    });
+
+  unique(level.views, ['views'], 'view');
+  unique(level.items, ['items'], 'item');
+  unique(level.puzzles, ['puzzles'], 'puzzle');
+  if (!views.has(level.startView)) bad(['startView'], `No view called "${level.startView}"`);
+  level.views.forEach((v, vi) => {
+    const p = ['views', vi];
+    unique(v.layers, [...p, 'layers'], 'layer');
+    unique(v.hotspots, [...p, 'hotspots'], 'hotspot');
+    if (v.parentId && !views.has(v.parentId)) bad([...p, 'parentId'], `No view called "${v.parentId}"`);
+    for (const dir of ['left', 'right', 'back'] as const) {
+      const t = v.nav[dir];
+      if (t && !views.has(t)) bad([...p, 'nav', dir], `No view called "${t}"`);
+    }
+    v.layers.forEach((l, li) => l.states.forEach((s, si) => conds(s.when, [...p, 'layers', li, 'states', si, 'when'])));
+    v.hotspots.forEach((h, hi) => {
+      const hp = [...p, 'hotspots', hi];
+      if (h.layerId && !v.layers.some((l) => l.id === h.layerId)) bad([...hp, 'layerId'], `No layer called "${h.layerId}" in this view`);
+      conds(h.visibleWhen, [...hp, 'visibleWhen']);
+      h.rules.forEach((r, ri) => {
+        conds(r.when, [...hp, 'rules', ri, 'when']);
+        acts(r.then, [...hp, 'rules', ri, 'then']);
+      });
+    });
+  });
+  level.puzzles.forEach((p, pi) => {
+    acts(p.onSolve, ['puzzles', pi, 'onSolve']);
+    if (p.type === 'dial') {
+      if (p.solution.length !== p.rings.length) bad(['puzzles', pi, 'solution'], 'The solution needs one symbol per ring');
+      else p.solution.forEach((s, i) => !p.rings[i].includes(s) && bad(['puzzles', pi, 'solution', i], `Ring ${i + 1} has no symbol "${s}"`));
+    }
+    if (p.type === 'keypad' && p.mode === 'numeric' && !/^\d+$/.test(p.solution)) bad(['puzzles', pi, 'solution'], 'A numeric keypad needs a numeric code');
+  });
+  level.combinations.forEach((c, ci) => {
+    [...c.ingredients, c.result].forEach((i) => !items.has(i) && bad(['combinations', ci], `No item called "${i}"`));
+    acts(c.actions, ['combinations', ci, 'actions']);
+  });
+  level.hints.forEach((h, hi) => conds(h.when, ['hints', hi, 'when']));
+});
+
+export type Point = z.infer<typeof pointSchema>;
+export type FlagValue = z.infer<typeof flagValueSchema>;
+export type Condition = z.infer<typeof conditionSchema>;
+export type Action = z.infer<typeof actionSchema>;
+export type Layer = z.infer<typeof layerSchema>;
+export type Rule = z.infer<typeof ruleSchema>;
+export type Hotspot = z.infer<typeof hotspotSchema>;
+export type View = z.infer<typeof viewSchema>;
+export type Puzzle = z.infer<typeof puzzleSchema>;
+export type KeypadPuzzle = z.infer<typeof keypadSchema>;
+export type DialPuzzle = z.infer<typeof dialSchema>;
+export type NotePuzzle = z.infer<typeof noteSchema>;
+export type ClutterPuzzle = z.infer<typeof clutterSchema>;
+export type Item = z.infer<typeof itemSchema>;
+export type Combination = z.infer<typeof combinationSchema>;
+export type Hint = z.infer<typeof hintSchema>;
+export type LevelDefinition = z.infer<typeof levelSchema>;
+
+export interface Diagnostic { path: string; message: string }
+
+export type ParseResult = { ok: true; level: LevelDefinition } | { ok: false; errors: Diagnostic[] };
+
+/** Turn a raw path into something a level author can find: views › study › hotspots › door. */
+function readablePath(raw: unknown, path: PropertyKey[]): string {
+  let node: unknown = raw;
+  const out: string[] = [];
+  for (const key of path) {
+    node = node && typeof node === 'object' ? (node as Record<PropertyKey, unknown>)[key] : undefined;
+    const named = typeof key === 'number' && node && typeof node === 'object' ? (node as { id?: unknown }).id : undefined;
+    out.push(typeof key === 'number' ? (typeof named === 'string' ? named : `#${key + 1}`) : String(key));
+  }
+  return out.join(' › ') || 'level';
+}
+
+export function parseLevel(raw: unknown): ParseResult {
+  const r = levelSchema.safeParse(raw);
+  if (r.success) return { ok: true, level: r.data };
+  return { ok: false, errors: r.error.issues.map((i) => ({ path: readablePath(raw, i.path), message: i.message })) };
+}

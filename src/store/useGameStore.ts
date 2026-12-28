@@ -1,0 +1,162 @@
+import { create } from 'zustand';
+import type { Action, LevelDefinition } from '../types/level.schema';
+import { applyActions, currentHint, findCombination, initialPlay, matchRule, type PlayState } from '../engine/logic';
+import { AssetStore } from '../engine/assets';
+import { audio } from '../audio/AudioManager';
+
+interface Toast { id: number; itemId: string }
+interface Dialogue { text: string; speaker?: string }
+
+interface GameStore {
+  // Static definition
+  level: LevelDefinition | null;
+  assets: AssetStore;
+  // Active session
+  play: PlayState;
+  mode: 'hub' | 'play' | 'edit';
+  elapsed: number;
+  showTimer: boolean;
+  hintsUsed: Record<string, 1 | 2>;
+  hintOpen: boolean;
+  won: boolean;
+  introOpen: boolean;
+  // Transient UI
+  activePuzzle: string | null;
+  inspecting: string | null;
+  dialogue: Dialogue[];
+  toasts: Toast[];
+  lantern: boolean;
+  zoom: { x: number; y: number; dir: 'in' | 'out' | 'pan-left' | 'pan-right' | 'turn' };
+
+  loadLevel: (level: LevelDefinition, assets: AssetStore, mode?: 'play' | 'edit') => void;
+  replaceLevel: (level: LevelDefinition) => void;
+  setMode: (m: 'play' | 'edit') => void;
+  exitToHub: () => void;
+  reset: () => void;
+  beginPlay: () => void;
+  run: (actions: Action[], origin?: { x: number; y: number }) => void;
+  clickHotspot: (hotspotId: string, origin: { x: number; y: number }) => void;
+  navigate: (viewId: string, dir: GameStore['zoom']['dir']) => void;
+  equip: (itemId: string | null) => void;
+  combine: (a: string, b: string) => boolean;
+  inspect: (itemId: string | null) => void;
+  solvePuzzle: (puzzleId: string) => void;
+  closePuzzle: () => void;
+  markFound: (puzzleId: string, targetId: string) => void;
+  dismissDialogue: () => void;
+  dismissToast: (id: number) => void;
+  toggleHint: () => void;
+  revealHint: () => void;
+  tick: (ms: number) => void;
+  toggleTimer: () => void;
+  toggleLantern: () => void;
+}
+
+const session = {
+  elapsed: 0, hintsUsed: {}, hintOpen: false, won: false, activePuzzle: null, inspecting: null,
+  dialogue: [], toasts: [], zoom: { x: 50, y: 50, dir: 'turn' as const },
+};
+const emptyPlay: PlayState = { viewId: '', inventory: [], equipped: null, flags: {}, solved: [], found: {} };
+let toastId = 0;
+let winTimer = 0;
+
+export const useGameStore = create<GameStore>((set, get) => ({
+  level: null, assets: new AssetStore(), play: emptyPlay, mode: 'hub', showTimer: true, lantern: false, introOpen: false, ...session,
+
+  loadLevel: (level, assets, mode = 'play') => {
+    clearTimeout(winTimer);
+    if (get().assets !== assets) get().assets.dispose();
+    set({ level, assets, play: initialPlay(level), mode, ...session, introOpen: mode === 'play' && !!level.intro });
+  },
+  replaceLevel: (level) => {
+    const { play } = get();
+    const viewId = level.views.some((v) => v.id === play.viewId) ? play.viewId : level.startView;
+    const known = new Set(level.items.map((i) => i.id));
+    set({ level, play: { ...play, viewId, flags: { ...level.flags, ...play.flags }, inventory: play.inventory.filter((i) => known.has(i)) } });
+  },
+  setMode: (mode) => set({ mode, activePuzzle: null, inspecting: null, hintOpen: false, dialogue: [], introOpen: false }),
+  exitToHub: () => { clearTimeout(winTimer); audio.stopLoops(); set({ mode: 'hub', ...session }); },
+  reset: () => { const { level } = get(); clearTimeout(winTimer); if (level) set({ play: initialPlay(level), ...session }); },
+  beginPlay: () => set({ introOpen: false }),
+
+  run: (actions, origin) => {
+    const { play, level, assets } = get();
+    if (!level) return;
+    const { state, effects } = applyActions(actions, play);
+    effects.sounds.forEach((s) => void audio.play(assets.resolve(s.src), s.volume));
+    if (effects.gained.length) audio.ui('pickup');
+    const moved = state.viewId !== play.viewId;
+    const target = level.views.find((v) => v.id === state.viewId);
+    set((g) => ({
+      play: state,
+      dialogue: effects.dialogue.length ? effects.dialogue : moved ? [] : g.dialogue,
+      toasts: [...g.toasts, ...effects.gained.map((itemId) => ({ id: ++toastId, itemId }))],
+      activePuzzle: effects.openPuzzle ?? g.activePuzzle,
+      zoom: moved ? { ...(origin ?? { x: 50, y: 50 }), dir: target?.kind === 'closeup' ? 'in' : 'turn' } : g.zoom,
+    }));
+    if (effects.won) {
+      // Let the final state change (an opening door, say) land before the scorecard covers it.
+      winTimer = window.setTimeout(() => set({ won: true, activePuzzle: null, dialogue: [], hintOpen: false }), 1900);
+    }
+  },
+  clickHotspot: (hotspotId, origin) => {
+    const { level, play, run } = get();
+    const h = level?.views.find((v) => v.id === play.viewId)?.hotspots.find((x) => x.id === hotspotId);
+    if (!h) return;
+    const rule = matchRule(h.rules, play);
+    if (!rule) return set({ dialogue: [{ text: 'Nothing happens.' }] });
+    set({ dialogue: [] });
+    run(rule.then, origin);
+  },
+  navigate: (viewId, dir) => {
+    audio.ui('drawer');
+    set((g) => ({ play: { ...g.play, viewId }, dialogue: [], zoom: { x: 50, y: 50, dir } }));
+  },
+  equip: (itemId) => { audio.ui('click'); set((g) => ({ play: { ...g.play, equipped: g.play.equipped === itemId ? null : itemId } })); },
+  combine: (a, b) => {
+    const { level, play, run } = get();
+    const recipe = level && a !== b ? findCombination(level, a, b) : undefined;
+    if (!recipe) { audio.ui('error'); set({ dialogue: [{ text: "Those two don't fit together." }] }); return false; }
+    if (!play.inventory.includes(a) || !play.inventory.includes(b)) return false;
+    audio.ui('combine');
+    run([
+      { type: 'consumeItem', itemId: a }, { type: 'consumeItem', itemId: b }, { type: 'giveItem', itemId: recipe.result },
+      ...recipe.actions, ...(recipe.text ? [{ type: 'showDialogue' as const, text: recipe.text }] : []),
+    ]);
+    set((g) => ({ play: { ...g.play, equipped: null } }));
+    return true;
+  },
+  inspect: (inspecting) => { if (inspecting) audio.ui('drawer'); set({ inspecting }); },
+  solvePuzzle: (puzzleId) => {
+    const { level, play, run } = get();
+    const p = level?.puzzles.find((x) => x.id === puzzleId);
+    if (!p) return;
+    const first = !play.solved.includes(puzzleId);
+    if (first) set({ play: { ...play, solved: [...play.solved, puzzleId] } });
+    set({ activePuzzle: null });
+    if (first) run(p.onSolve);
+  },
+  closePuzzle: () => set({ activePuzzle: null }),
+  markFound: (puzzleId, targetId) => set((g) => ({
+    play: { ...g.play, found: { ...g.play.found, [puzzleId]: [...new Set([...(g.play.found[puzzleId] ?? []), targetId])] } },
+  })),
+  dismissDialogue: () => set((g) => ({ dialogue: g.dialogue.slice(1) })),
+  dismissToast: (id) => set((g) => ({ toasts: g.toasts.filter((t) => t.id !== id) })),
+  toggleHint: () => {
+    const { level, play, hintOpen, hintsUsed } = get();
+    if (!level) return;
+    const h = currentHint(level, play);
+    set({ hintOpen: !hintOpen, hintsUsed: !hintOpen && h && !hintsUsed[h.id] ? { ...hintsUsed, [h.id]: 1 } : hintsUsed });
+  },
+  revealHint: () => {
+    const { level, play, hintsUsed } = get();
+    const h = level && currentHint(level, play);
+    if (h) set({ hintsUsed: { ...hintsUsed, [h.id]: 2 } });
+  },
+  tick: (ms) => {
+    const g = get();
+    if (g.mode === 'play' && !g.won && !g.introOpen && !g.activePuzzle && !g.inspecting && !g.hintOpen) set({ elapsed: g.elapsed + ms });
+  },
+  toggleTimer: () => set((g) => ({ showTimer: !g.showTimer })),
+  toggleLantern: () => { audio.ui('click'); set((g) => ({ lantern: !g.lantern })); },
+}));
