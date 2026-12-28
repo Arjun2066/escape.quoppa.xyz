@@ -1319,7 +1319,13 @@
             }
           ],
           "cursor": "inspect",
-          "visibleWhen": [],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "locker_open",
+              "value": true
+            }
+          ],
           "rules": [
             {
               "id": "rule-1",
@@ -1356,7 +1362,13 @@
             }
           ],
           "cursor": "inspect",
-          "visibleWhen": [],
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "locker_open",
+              "value": true
+            }
+          ],
           "rules": [
             {
               "id": "rule-1",
