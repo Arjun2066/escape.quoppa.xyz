@@ -107,9 +107,10 @@ function Arrow({ side, label, onClick }: { side: 'left' | 'right'; label: string
   const Icon = side === 'left' ? ChevronLeft : ChevronRight;
   return (
     <button onClick={onClick} aria-label={`Go to ${label}`} data-testid={`nav-${side}`}
-      className={`group absolute top-1/2 z-30 flex h-24 -translate-y-1/2 items-center gap-2 ${side === 'left' ? 'left-3' : 'right-3 flex-row-reverse'}`}>
+      className={`group absolute top-1/2 z-30 -translate-y-1/2 ${side === 'left' ? 'left-3' : 'right-3'}`}>
       <span className="glass grid h-16 w-11 place-items-center rounded-lg text-ivory transition-colors group-hover:text-brass-lit"><Icon size={24} /></span>
-      <span className="glass pointer-events-none rounded-md px-2.5 py-1 text-[13px] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">{label}</span>
+      {/* Out of the layout, so the hidden label never blocks hotspots beside the arrow. */}
+      <span className={`glass pointer-events-none absolute top-1/2 -translate-y-1/2 rounded-md px-2.5 py-1 text-[13px] whitespace-nowrap opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 ${side === 'left' ? 'left-full ml-2' : 'right-full mr-2'}`}>{label}</span>
     </button>
   );
 }

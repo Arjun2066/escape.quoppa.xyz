@@ -12,6 +12,7 @@ export async function playthrough({ page, shot, expect }) {
   expect((await page.title()) === 'Quoppa Escape Studio', 'the page has the right name');
   await page.getByRole('button', { name: 'Play', exact: true }).click();
   await page.getByText('Look around').click(); await shot('study', 1200);
+  expect((await page.getByTestId('nav-right').boundingBox()).width < 60, 'the turn arrow only covers what you can see');
   await page.getByRole('button', { name: 'Hint', exact: true }).click();
   await page.getByText('Show me the answer').click(); await shot('hint', 500);
   const paused = await page.getByTestId('timer').textContent();
