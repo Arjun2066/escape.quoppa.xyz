@@ -1,0 +1,34 @@
+The Headmaster's Office at Hogwarts, by Quoppa Escape Studio
+
+An unofficial fan-made room. Harry Potter, Hogwarts and all related names and characters
+belong to their owners. This room is not made, endorsed or approved by them. All writing
+and artwork here was made for this room; nothing is copied from the books or films.
+
+ART
+Every scene and item was composed and path traced for this room (source in
+tools/room-renderer). The phoenix, griffin, Sorting Hat, desk, throne, portraits, stained
+glass, cauldron, potions, silver instruments, sword, telescope, Pensieve, deluminator,
+wand, cup and candles are original models. Supporting props and materials are CC0, from
+Poly Haven (https://polyhaven.com):
+  Models: ArmChair_01, GothicCabinet_01, book_encyclopedia_set_01, brass_pan_01,
+  brass_pot_01, brass_pot_02, brass_vase_01, brass_vase_02, brass_vase_03, brass_vase_04,
+  concrete_cat_statue, horse_statue_01, kite_shield, large_castle_door, lion_head,
+  magnifying_glass_01, mantel_clock_01, marble_bust_01, ornate_medieval_dagger,
+  round_spectacles, seadogs_compass, side_table_tall_01, treasure_chest,
+  wooden_bookshelf_worn, wooden_bucket_02, wooden_candlestick, wooden_lantern_01,
+  wooden_stool_01
+  Textures: brown_leather, castle_wall_slates, dark_paneled_wood, dark_wooden_planks,
+  marble_01, metal_plate, monastery_stone_floor, velour_velvet
+
+SOUND
+All CC0, from OpenGameArt.org, trimmed, looped and levelled for this room:
+  https://opengameart.org/content/cc0-mystery                music, by PolygonDan
+  https://opengameart.org/content/fire-crackling             hearth fire, by AntumDeluge
+  https://opengameart.org/content/rain-long-thunder          distant storm, by WuxiaScrub
+  https://opengameart.org/content/boiling-water-loops        cauldron, by TinyWorlds
+  https://opengameart.org/content/magic-spell-sfx            spell chime and pouring, by JaggedStone
+  https://opengameart.org/content/spell-sounds               reveal, by HaelDB (offered as CC0 or OGA-BY; used as CC0)
+  https://opengameart.org/content/stone-door                 stone grinding, by bonebrah
+  https://opengameart.org/content/moving-boulder             stone knock, by themightyglider
+  https://opengameart.org/content/creaky-door-hinge-spooky   hinges
+  https://opengameart.org/content/door-lock-sounds           locks

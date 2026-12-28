@@ -1,0 +1,2612 @@
+{
+  "schemaVersion": 1,
+  "id": "hogwarts-office",
+  "title": "The Headmaster's Office at Hogwarts",
+  "subtitle": "The staircase has sealed. The castle gates will not hold.",
+  "description": "A dark enchantment has shut the gargoyle staircase behind you, and Death Eaters are at the gates. Dumbledore left a way out, hidden the way he hid everything: in plain sight, with a joke attached.",
+  "author": "Quoppa Escape Studio",
+  "difficulty": "medium",
+  "estimatedMinutes": 12,
+  "cover": "assets/images/cover.jpg",
+  "startView": "office",
+  "intro": "Stone grinds on stone. Behind you, the gargoyle staircase folds itself shut.\n\nFar below, lights are moving at the castle gates. They are not friendly ones.\n\nDumbledore is away, but his candles are lit and his notes are open on the desk. He knew somebody would be standing here tonight.",
+  "audio": {
+    "music": {
+      "src": "assets/audio/music-mystery.mp3",
+      "volume": 0.3
+    },
+    "ambience": [
+      {
+        "src": "assets/audio/hearth-fire.mp3",
+        "volume": 0.3
+      },
+      {
+        "src": "assets/audio/storm.mp3",
+        "volume": 0.28
+      },
+      {
+        "src": "assets/audio/cauldron.mp3",
+        "volume": 0.12
+      }
+    ]
+  },
+  "flags": {
+    "notes_read": false,
+    "shelves_searched": false,
+    "orb_found": false,
+    "delum_fixed": false,
+    "lights_caught": false,
+    "griffin_open": false,
+    "wand_taken": false,
+    "vial_in": false,
+    "felix_in": false,
+    "brewed": false,
+    "cabinet_open": false,
+    "vault_open": false,
+    "escaped": false
+  },
+  "items": [
+    {
+      "id": "boomslang-vial",
+      "name": "Vial of Boomslang Skin",
+      "description": "Shredded green skin, for the cauldron.",
+      "lore": "The scales still shift colour when nobody is looking straight at them. The label is in a narrow, impatient hand, and adds: \"Counted. All of it.\"",
+      "icon": "assets/images/items/boomslang-vial.webp",
+      "spin": {
+        "src": "assets/images/items/boomslang-vial-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "felix-dropper",
+      "name": "Felix Felicis Dropper",
+      "description": "Liquid luck. About nine drops left.",
+      "lore": "The gold inside jumps like a fish in a bowl. It is hard to hold this and not feel that things are about to go well.",
+      "icon": "assets/images/items/felix-dropper.webp",
+      "spin": {
+        "src": "assets/images/items/felix-dropper-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "broken-deluminator",
+      "name": "Broken Deluminator",
+      "description": "A silver lighter for putting lights out. Its orb is missing.",
+      "lore": "Click it and nothing happens. Under the lid is an empty socket, the size and shape of a small round light.",
+      "icon": "assets/images/items/broken-deluminator.webp",
+      "spin": {
+        "src": "assets/images/items/broken-deluminator-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "orb-fragment",
+      "name": "Glowing Orb Fragment",
+      "description": "A sliver of cold light that rolled under the Sorting Hat.",
+      "lore": "It hums faintly against your palm. One side is broken clean, as if it had been knocked from a setting.",
+      "icon": "assets/images/items/orb-fragment.webp",
+      "spin": {
+        "src": "assets/images/items/orb-fragment-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "working-deluminator",
+      "name": "Working Deluminator",
+      "description": "It draws in stray lights, and keeps them.",
+      "lore": "The orb has settled in its socket. When you raise the lid, every candle in the room leans very slightly towards you.",
+      "icon": "assets/images/items/working-deluminator.webp",
+      "spin": {
+        "src": "assets/images/items/working-deluminator-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "elder-wand",
+      "name": "Elder Wand",
+      "description": "Old, knotted, and much too sure of itself.",
+      "lore": "Carved in clusters, like berries on a branch. It is not yours, and it knows. But it seems willing to help for one evening.",
+      "icon": "assets/images/items/elder-wand.webp",
+      "spin": {
+        "src": "assets/images/items/elder-wand-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "triwizard-cup",
+      "name": "Triwizard Cup Portkey",
+      "description": "Blue crystal, held by three silver dragons. Touch it and go.",
+      "lore": "It pulls at you, somewhere behind the ribs. Wherever it leads, it is not here.",
+      "icon": "assets/images/items/triwizard-cup.webp",
+      "spin": {
+        "src": "assets/images/items/triwizard-cup-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    }
+  ],
+  "combinations": [
+    {
+      "id": "mend-deluminator",
+      "ingredients": [
+        "broken-deluminator",
+        "orb-fragment"
+      ],
+      "result": "working-deluminator",
+      "text": "The fragment drops into the socket and clicks. The nearest candle bends towards your hand. It works.",
+      "actions": [
+        {
+          "type": "setFlag",
+          "flag": "delum_fixed",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/spell.mp3",
+          "volume": 0.6
+        }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "notes",
+      "type": "note",
+      "title": "Albus Dumbledore's Private Notes & Chocolate Frog Cards",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "notes_read",
+          "value": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "My four best cards",
+          "image": "assets/images/notes-cards.webp",
+          "body": "I have never got tired of collecting them.\n\nThree of these four are hidden in the balcony window. The griffin wants them as the window has them, left to right.\n\nThey only show once the stray lights are gone."
+        },
+        {
+          "heading": "A Revealing Draught",
+          "image": "assets/images/notes-recipe.webp",
+          "body": "One vial of boomslang skin. Nine drops of Felix Felicis. Then the oldest wand you can find.\n\nBoth bottles are on the alcove shelves, by the deluminator I broke. Its orb rolled under the Sorting Hat, who denies it."
+        },
+        {
+          "heading": "If I am not here",
+          "image": "assets/images/notes-sweets.webp",
+          "body": "The black cabinet opens to a sweet word: seven letters, and the half of my favourite that fizzes. The bowl on this desk will remind you.\n\nThe chest inside wants a number. Ask the cauldron.\n\nA. D."
+        }
+      ]
+    },
+    {
+      "id": "shelves",
+      "type": "clutter",
+      "title": "The potion shelves",
+      "image": "assets/images/shelf.webp",
+      "prompt": "Three things here are worth taking.",
+      "targets": [
+        {
+          "id": "boomslang",
+          "label": "Vial of Boomslang Skin",
+          "polygon": [
+            {
+              "x": 17.84,
+              "y": 76.22
+            },
+            {
+              "x": 18.37,
+              "y": 68.7
+            },
+            {
+              "x": 19.52,
+              "y": 68.05
+            },
+            {
+              "x": 22.82,
+              "y": 68.28
+            },
+            {
+              "x": 23.58,
+              "y": 75.53
+            },
+            {
+              "x": 23.77,
+              "y": 89.75
+            },
+            {
+              "x": 22.52,
+              "y": 91.53
+            },
+            {
+              "x": 19.66,
+              "y": 91.94
+            },
+            {
+              "x": 18.46,
+              "y": 91.54
+            },
+            {
+              "x": 18.06,
+              "y": 90.64
+            }
+          ]
+        },
+        {
+          "id": "felix",
+          "label": "Felix Felicis Dropper",
+          "polygon": [
+            {
+              "x": 53.52,
+              "y": 36.17
+            },
+            {
+              "x": 56.27,
+              "y": 26.1
+            },
+            {
+              "x": 56.74,
+              "y": 25.09
+            },
+            {
+              "x": 58.94,
+              "y": 26.07
+            },
+            {
+              "x": 61.63,
+              "y": 36.16
+            },
+            {
+              "x": 61.37,
+              "y": 42.34
+            },
+            {
+              "x": 59.66,
+              "y": 45.37
+            },
+            {
+              "x": 55.74,
+              "y": 45.44
+            },
+            {
+              "x": 54.26,
+              "y": 44.0
+            },
+            {
+              "x": 53.74,
+              "y": 42.32
+            }
+          ]
+        },
+        {
+          "id": "deluminator",
+          "label": "Broken Deluminator",
+          "polygon": [
+            {
+              "x": 55.81,
+              "y": 86.14
+            },
+            {
+              "x": 56.49,
+              "y": 83.9
+            },
+            {
+              "x": 62.63,
+              "y": 81.7
+            },
+            {
+              "x": 65.98,
+              "y": 81.93
+            },
+            {
+              "x": 68.3,
+              "y": 89.18
+            },
+            {
+              "x": 68.72,
+              "y": 91.58
+            },
+            {
+              "x": 68.43,
+              "y": 92.65
+            },
+            {
+              "x": 65.13,
+              "y": 95.48
+            },
+            {
+              "x": 64.69,
+              "y": 95.49
+            },
+            {
+              "x": 56.31,
+              "y": 89.2
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "boomslang-vial"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "felix-dropper"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "broken-deluminator"
+        },
+        {
+          "type": "setFlag",
+          "flag": "shelves_searched",
+          "value": true
+        },
+        {
+          "type": "showDialogue",
+          "text": "Two ingredients for the cauldron, and a silver lighter with a hole where its light should be."
+        }
+      ]
+    },
+    {
+      "id": "griffin-lock",
+      "type": "dial",
+      "title": "The griffin's lock",
+      "prompt": "Three rings, four houses on each.",
+      "rings": [
+        [
+          "badger",
+          "serpent",
+          "lion",
+          "eagle"
+        ],
+        [
+          "serpent",
+          "lion",
+          "badger",
+          "eagle"
+        ],
+        [
+          "badger",
+          "eagle",
+          "lion",
+          "serpent"
+        ]
+      ],
+      "solution": [
+        "lion",
+        "eagle",
+        "serpent"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "griffin_open",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/stone-grind.mp3",
+          "volume": 0.9
+        },
+        {
+          "type": "showDialogue",
+          "text": "The griffin lowers its head a hand's breadth. Below it a stone drawer grinds open, and a wand rises out of it."
+        }
+      ]
+    },
+    {
+      "id": "cabinet-word",
+      "type": "keypad",
+      "title": "The black cabinet",
+      "mode": "alphanumeric",
+      "finish": "brass",
+      "solution": "SHERBET",
+      "prompt": "A sweet word, seven letters.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "cabinet_open",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/unlock.mp3",
+          "volume": 0.8
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/creak.mp3",
+          "volume": 0.5
+        },
+        {
+          "type": "showDialogue",
+          "text": "The carved doors sigh and swing apart. Blue light moves across the ceiling."
+        }
+      ]
+    },
+    {
+      "id": "vault-chest",
+      "type": "keypad",
+      "title": "The Pensieve vault chest",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "1881",
+      "prompt": "Four digits, then Enter.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "vault_open",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/unlock.mp3",
+          "volume": 0.9
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/reveal.mp3",
+          "volume": 0.7
+        },
+        {
+          "type": "showDialogue",
+          "text": "The lid lifts by itself. Inside, blue as deep ice: the Triwizard Cup."
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "office",
+      "name": "The Headmaster's desk",
+      "kind": "room",
+      "nav": {
+        "left": "balcony",
+        "right": "alcove"
+      },
+      "lighting": {
+        "vignette": 0.55,
+        "warmth": 0.3,
+        "dust": 0.85
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Tower room",
+          "depth": "background",
+          "src": "assets/images/office-room.webp",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "orb_found",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/office-room-no-orb.webp"
+            }
+          ]
+        },
+        {
+          "id": "orb-glow",
+          "name": "Orb glow",
+          "depth": "background",
+          "src": "assets/images/office-orb-glow.webp",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "orb_found",
+                  "value": true
+                }
+              ],
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "cabinet",
+          "name": "Pensieve cabinet",
+          "depth": "midground",
+          "src": "assets/images/office-cabinet.webp",
+          "parallax": 12,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cabinet_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/office-cabinet-open.webp"
+            }
+          ]
+        },
+        {
+          "id": "perch",
+          "name": "Fawkes' perch",
+          "depth": "midground",
+          "src": "assets/images/office-perch.webp",
+          "parallax": 13,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "desk",
+          "name": "Desk",
+          "depth": "midground",
+          "src": "assets/images/office-desk.webp",
+          "parallax": 17,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "glow",
+          "name": "Candlelight",
+          "depth": "midground",
+          "src": "assets/images/office-glow.webp",
+          "parallax": 11,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "near",
+          "name": "Floating candles",
+          "depth": "foreground",
+          "src": "assets/images/office-near.webp",
+          "parallax": 46,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "portraits",
+          "label": "Sleeping portraits",
+          "polygon": [
+            {
+              "x": 33,
+              "y": 13.5
+            },
+            {
+              "x": 65.5,
+              "y": 13.5
+            },
+            {
+              "x": 65.5,
+              "y": 31
+            },
+            {
+              "x": 33,
+              "y": 31
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Every former head of Hogwarts, fast asleep. One of them opens an eye, sees you looking, and snores harder."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "door",
+          "label": "Staircase door",
+          "polygon": [
+            {
+              "x": 75.62,
+              "y": 31.7
+            },
+            {
+              "x": 77.87,
+              "y": 24.77
+            },
+            {
+              "x": 84.35,
+              "y": 20.03
+            },
+            {
+              "x": 88.47,
+              "y": 18.19
+            },
+            {
+              "x": 91.14,
+              "y": 17.62
+            },
+            {
+              "x": 95.65,
+              "y": 17.72
+            },
+            {
+              "x": 100,
+              "y": 19.68
+            },
+            {
+              "x": 100,
+              "y": 27.76
+            },
+            {
+              "x": 100,
+              "y": 95.54
+            },
+            {
+              "x": 75.75,
+              "y": 87.29
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/stone-thud.mp3",
+                  "volume": 0.8
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The oak is only a door. Behind it, the gargoyle has turned its back and the stair has gone. You will have to leave another way."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "hat",
+          "label": "Sorting Hat",
+          "polygon": [
+            {
+              "x": 32.81,
+              "y": 43.48
+            },
+            {
+              "x": 35.38,
+              "y": 35.4
+            },
+            {
+              "x": 36.6,
+              "y": 33.36
+            },
+            {
+              "x": 38.28,
+              "y": 32.61
+            },
+            {
+              "x": 39.41,
+              "y": 34.37
+            },
+            {
+              "x": 40.81,
+              "y": 42.66
+            },
+            {
+              "x": 39.87,
+              "y": 44.32
+            },
+            {
+              "x": 38.54,
+              "y": 45.03
+            },
+            {
+              "x": 35.1,
+              "y": 45
+            },
+            {
+              "x": 32.85,
+              "y": 44.22
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "orb_found",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "\"I was keeping that warm,\" says the hat. \"You may tell him it was never lost.\""
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "\"Brave enough to stay, clever enough to look,\" the hat mutters. \"Mind what is under my brim. It glows, and I am trying to sleep.\""
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "orb",
+          "label": "Glowing orb fragment",
+          "polygon": [
+            {
+              "x": 38.6,
+              "y": 42.07
+            },
+            {
+              "x": 38.78,
+              "y": 41.13
+            },
+            {
+              "x": 39.13,
+              "y": 40.65
+            },
+            {
+              "x": 42.0,
+              "y": 40.66
+            },
+            {
+              "x": 42.42,
+              "y": 41.31
+            },
+            {
+              "x": 42.53,
+              "y": 42.09
+            },
+            {
+              "x": 42.27,
+              "y": 45.38
+            },
+            {
+              "x": 41.88,
+              "y": 45.77
+            },
+            {
+              "x": 39.04,
+              "y": 45.61
+            },
+            {
+              "x": 38.71,
+              "y": 45.05
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "orb_found",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "giveItem",
+                  "itemId": "orb-fragment"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "orb_found",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/spell.mp3",
+                  "volume": 0.4
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "It rolls out from under the brim into your hand, cold and bright."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "cabinet",
+          "label": "Pensieve cabinet",
+          "polygon": [
+            {
+              "x": 0,
+              "y": 32.26
+            },
+            {
+              "x": 0,
+              "y": 28.39
+            },
+            {
+              "x": 25.48,
+              "y": 31.96
+            },
+            {
+              "x": 26.29,
+              "y": 32.94
+            },
+            {
+              "x": 26.27,
+              "y": 60.37
+            },
+            {
+              "x": 25.77,
+              "y": 86.45
+            },
+            {
+              "x": 25.34,
+              "y": 91.97
+            },
+            {
+              "x": 0,
+              "y": 99.93
+            },
+            {
+              "x": 0,
+              "y": 93.2
+            },
+            {
+              "x": 0,
+              "y": 60.68
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cabinet_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "vault"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "cabinet-word"
+                }
+              ]
+            }
+          ],
+          "layerId": "cabinet"
+        },
+        {
+          "id": "fawkes",
+          "label": "Fawkes",
+          "polygon": [
+            {
+              "x": 64.91,
+              "y": 82.17
+            },
+            {
+              "x": 64.99,
+              "y": 75.77
+            },
+            {
+              "x": 68.47,
+              "y": 49.01
+            },
+            {
+              "x": 70.61,
+              "y": 36.79
+            },
+            {
+              "x": 73.99,
+              "y": 38.67
+            },
+            {
+              "x": 75.24,
+              "y": 40.59
+            },
+            {
+              "x": 74.95,
+              "y": 46.57
+            },
+            {
+              "x": 73.86,
+              "y": 55.82
+            },
+            {
+              "x": 70.28,
+              "y": 76.81
+            },
+            {
+              "x": 67.06,
+              "y": 84.7
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The phoenix tilts his head, looks at you, then at the desk, then at you again. He has done this before."
+                }
+              ]
+            }
+          ],
+          "layerId": "perch"
+        },
+        {
+          "id": "notes",
+          "label": "Private notes",
+          "polygon": [
+            {
+              "x": 39.2,
+              "y": 75.95
+            },
+            {
+              "x": 44.69,
+              "y": 72.31
+            },
+            {
+              "x": 50.55,
+              "y": 72.12
+            },
+            {
+              "x": 51.36,
+              "y": 72.1
+            },
+            {
+              "x": 56.66,
+              "y": 72.26
+            },
+            {
+              "x": 57.36,
+              "y": 75.66
+            },
+            {
+              "x": 57.37,
+              "y": 76.6
+            },
+            {
+              "x": 57.11,
+              "y": 77.06
+            },
+            {
+              "x": 44.19,
+              "y": 77.06
+            },
+            {
+              "x": 40.1,
+              "y": 76.61
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "notes"
+                }
+              ]
+            }
+          ],
+          "layerId": "desk"
+        },
+        {
+          "id": "sweets",
+          "label": "Silver bowl",
+          "polygon": [
+            {
+              "x": 57.64,
+              "y": 71.3
+            },
+            {
+              "x": 60.02,
+              "y": 69.65
+            },
+            {
+              "x": 62.45,
+              "y": 69.7
+            },
+            {
+              "x": 64.35,
+              "y": 71.24
+            },
+            {
+              "x": 64.49,
+              "y": 71.73
+            },
+            {
+              "x": 63.88,
+              "y": 74.33
+            },
+            {
+              "x": 62.71,
+              "y": 76.71
+            },
+            {
+              "x": 60.81,
+              "y": 77.1
+            },
+            {
+              "x": 59.4,
+              "y": 76.6
+            },
+            {
+              "x": 58.04,
+              "y": 73.69
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Sherbet lemons. A card reads: \"Help yourself. The sherbet is the good half.\""
+                }
+              ]
+            }
+          ],
+          "layerId": "desk"
+        }
+      ]
+    },
+    {
+      "id": "alcove",
+      "name": "Potions and curiosities",
+      "kind": "room",
+      "nav": {
+        "left": "office"
+      },
+      "lighting": {
+        "vignette": 0.55,
+        "warmth": 0.28,
+        "dust": 0.85
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Alcove",
+          "depth": "background",
+          "src": "assets/images/alcove-room.webp",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "brewed",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/alcove-room-gold.webp"
+            }
+          ]
+        },
+        {
+          "id": "smoke",
+          "name": "Instrument smoke",
+          "depth": "background",
+          "src": "assets/images/alcove-smoke.webp",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "cauldron",
+          "name": "Cauldron",
+          "depth": "midground",
+          "src": "assets/images/alcove-cauldron.webp",
+          "parallax": 13,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "brewed",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/alcove-cauldron-gold.webp"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "vial_in",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "felix_in",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/alcove-cauldron-mixed.webp"
+            }
+          ]
+        },
+        {
+          "id": "glow",
+          "name": "Fire and candlelight",
+          "depth": "midground",
+          "src": "assets/images/alcove-glow.webp",
+          "parallax": 12,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "brew-glow",
+          "name": "Cauldron glow",
+          "depth": "midground",
+          "src": "assets/images/alcove-brew.webp",
+          "parallax": 13,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "brewed",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/alcove-brew-gold.webp"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "vial_in",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "felix_in",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/alcove-brew-mixed.webp"
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "name": "Floating candles",
+          "depth": "foreground",
+          "src": "assets/images/alcove-near.webp",
+          "parallax": 46,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "shelves",
+          "label": "Potion shelves",
+          "polygon": [
+            {
+              "x": 0,
+              "y": 91.92
+            },
+            {
+              "x": 0.56,
+              "y": 21.39
+            },
+            {
+              "x": 0.66,
+              "y": 17.68
+            },
+            {
+              "x": 5.32,
+              "y": 8.5
+            },
+            {
+              "x": 6.83,
+              "y": 8.2
+            },
+            {
+              "x": 23.5,
+              "y": 11.25
+            },
+            {
+              "x": 24.87,
+              "y": 12.25
+            },
+            {
+              "x": 29.04,
+              "y": 22.81
+            },
+            {
+              "x": 29.4,
+              "y": 89.75
+            },
+            {
+              "x": 0.15,
+              "y": 97.34
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "puzzleSolved",
+                  "puzzleId": "shelves"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Moonwort, dittany, asphodel. Nothing else tonight calls for."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "shelves"
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "sword",
+          "label": "Sword of Gryffindor",
+          "polygon": [
+            {
+              "x": 82.36,
+              "y": 69.34
+            },
+            {
+              "x": 83.29,
+              "y": 32.35
+            },
+            {
+              "x": 83.45,
+              "y": 32.07
+            },
+            {
+              "x": 93.21,
+              "y": 30.88
+            },
+            {
+              "x": 94.33,
+              "y": 32.47
+            },
+            {
+              "x": 95.3,
+              "y": 69.14
+            },
+            {
+              "x": 94.58,
+              "y": 92.51
+            },
+            {
+              "x": 93.39,
+              "y": 96.03
+            },
+            {
+              "x": 83.33,
+              "y": 93.17
+            },
+            {
+              "x": 83.15,
+              "y": 92.81
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Rubies the size of eggs, and a blade without a mark on it. The glass has no lock, no hinge and no opinion of you. It opens for need, not for want."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "instruments",
+          "label": "Silver instruments",
+          "polygon": [
+            {
+              "x": 74.78,
+              "y": 93.4
+            },
+            {
+              "x": 74.85,
+              "y": 69.56
+            },
+            {
+              "x": 75.02,
+              "y": 59.48
+            },
+            {
+              "x": 75.72,
+              "y": 50.12
+            },
+            {
+              "x": 77.38,
+              "y": 42.47
+            },
+            {
+              "x": 78.17,
+              "y": 42.24
+            },
+            {
+              "x": 81.06,
+              "y": 42.62
+            },
+            {
+              "x": 81.76,
+              "y": 59.94
+            },
+            {
+              "x": 81.56,
+              "y": 93.54
+            },
+            {
+              "x": 79.24,
+              "y": 95.33
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "They whirr, puff, and settle again. The smoke makes the shape of a cup, or possibly a hat."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "cauldron",
+          "label": "Pewter cauldron",
+          "polygon": [
+            {
+              "x": 44.85,
+              "y": 58.55
+            },
+            {
+              "x": 46.19,
+              "y": 58.04
+            },
+            {
+              "x": 53.81,
+              "y": 58.04
+            },
+            {
+              "x": 55.15,
+              "y": 58.55
+            },
+            {
+              "x": 56.89,
+              "y": 63.88
+            },
+            {
+              "x": 56.12,
+              "y": 85.3
+            },
+            {
+              "x": 54.19,
+              "y": 88.5
+            },
+            {
+              "x": 45.94,
+              "y": 88.6
+            },
+            {
+              "x": 44.01,
+              "y": 85.66
+            },
+            {
+              "x": 43.11,
+              "y": 63.88
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "brewed",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Gold to the brim, and spitting sparks. The number on the chimney stone is still burning."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "boomslang-vial"
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "felix_in",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "boomslang-vial"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "vial_in",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/pour.mp3",
+                  "volume": 0.8
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The boomslang skin meets the gold, and the whole cauldron turns to amber. Now it wants a wand."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "boomslang-vial"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "boomslang-vial"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "vial_in",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/pour.mp3",
+                  "volume": 0.8
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The boomslang skin hisses under. The green goes thick and sullen. It is waiting for some luck."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "felix-dropper"
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "vial_in",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "felix-dropper"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "felix_in",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/pour.mp3",
+                  "volume": 0.8
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Nine drops, and the whole cauldron turns to amber. Now it wants a wand."
+                }
+              ]
+            },
+            {
+              "id": "rule-5",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "felix-dropper"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "felix-dropper"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "felix_in",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/pour.mp3",
+                  "volume": 0.8
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Nine drops. Each one leaves a ring of gold. It is waiting for something with scales."
+                }
+              ]
+            },
+            {
+              "id": "rule-6",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "elder-wand"
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "vial_in",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "felix_in",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "brewed",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/spell.mp3",
+                  "volume": 0.9
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/reveal.mp3",
+                  "volume": 0.8
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "\"Lumos Maxima.\" The draught goes up in golden sparks, and on the stone above the mantel four figures burn through: 1 8 8 1."
+                }
+              ]
+            },
+            {
+              "id": "rule-7",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "elder-wand"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The wand twitches, then thinks better of it. The draught is not finished: boomslang skin and Felix Felicis, says the recipe."
+                }
+              ]
+            },
+            {
+              "id": "rule-8",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "vial_in",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "felix_in",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Amber, and simmering. All it needs is a stir from a very old wand."
+                }
+              ]
+            },
+            {
+              "id": "rule-9",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "boomslang-vial"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It bubbles hopefully. Take the vial in hand first, then pour it in."
+                }
+              ]
+            },
+            {
+              "id": "rule-10",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "felix-dropper"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It bubbles hopefully. Take the dropper in hand first, then add the drops."
+                }
+              ]
+            },
+            {
+              "id": "rule-11",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Something green is keeping itself warm. A Revealing Draught, half begun, and nobody has added the interesting parts."
+                }
+              ]
+            }
+          ],
+          "layerId": "cauldron"
+        },
+        {
+          "id": "code",
+          "label": "Burning number",
+          "polygon": [
+            {
+              "x": 40.54,
+              "y": 20.05
+            },
+            {
+              "x": 41.87,
+              "y": 18.35
+            },
+            {
+              "x": 53.15,
+              "y": 18.21
+            },
+            {
+              "x": 58.03,
+              "y": 18.35
+            },
+            {
+              "x": 58.36,
+              "y": 18.69
+            },
+            {
+              "x": 59.19,
+              "y": 30.11
+            },
+            {
+              "x": 59.03,
+              "y": 30.91
+            },
+            {
+              "x": 53.15,
+              "y": 30.96
+            },
+            {
+              "x": 40.89,
+              "y": 30.91
+            },
+            {
+              "x": 40.74,
+              "y": 30.62
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "brewed",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "1 8 8 1. The year Dumbledore was born. He never could resist signing his work."
+                }
+              ]
+            }
+          ],
+          "layerId": "cauldron"
+        }
+      ]
+    },
+    {
+      "id": "balcony",
+      "name": "The astronomy balcony",
+      "kind": "room",
+      "nav": {
+        "right": "office"
+      },
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.16,
+        "dust": 0.8
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Balcony",
+          "depth": "background",
+          "src": "assets/images/balcony-room.webp",
+          "parallax": 9,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lights_caught",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/balcony-room-lit.webp"
+            }
+          ]
+        },
+        {
+          "id": "window",
+          "name": "Stained glass",
+          "depth": "midground",
+          "src": "assets/images/balcony-window.webp",
+          "parallax": 11,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lights_caught",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/balcony-window-lit.webp"
+            }
+          ]
+        },
+        {
+          "id": "griffin",
+          "name": "Stone griffin",
+          "depth": "midground",
+          "src": "assets/images/balcony-griffin.webp",
+          "parallax": 14,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wand_taken",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/balcony-griffin-empty.webp"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "griffin_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/balcony-griffin-open.webp"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lights_caught",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/balcony-griffin-lit.webp"
+            }
+          ]
+        },
+        {
+          "id": "lights",
+          "name": "Stray lights",
+          "depth": "midground",
+          "src": "assets/images/balcony-lights.webp",
+          "parallax": 20,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lights_caught",
+                  "value": true
+                }
+              ],
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "lights-glow",
+          "name": "Glow of the stray lights",
+          "depth": "midground",
+          "src": "assets/images/balcony-lights-glow.webp",
+          "parallax": 20,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lights_caught",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/balcony-runes-glow.webp"
+            }
+          ]
+        },
+        {
+          "id": "glow",
+          "name": "Candlelight",
+          "depth": "midground",
+          "src": "assets/images/balcony-glow.webp",
+          "parallax": 11,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "near",
+          "name": "Floating candles",
+          "depth": "foreground",
+          "src": "assets/images/balcony-near.webp",
+          "parallax": 46,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "window",
+          "label": "Stained glass window",
+          "polygon": [
+            {
+              "x": 26.83,
+              "y": 32.52
+            },
+            {
+              "x": 30.63,
+              "y": 0
+            },
+            {
+              "x": 43.94,
+              "y": 0
+            },
+            {
+              "x": 50,
+              "y": 0
+            },
+            {
+              "x": 56.06,
+              "y": 0
+            },
+            {
+              "x": 69.37,
+              "y": 0
+            },
+            {
+              "x": 73.17,
+              "y": 32.52
+            },
+            {
+              "x": 74.84,
+              "y": 76.28
+            },
+            {
+              "x": 74.59,
+              "y": 78.53
+            },
+            {
+              "x": 25.41,
+              "y": 78.53
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lights_caught",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Runes run round the glass, and in the three medallions, left to right: a lion, an eagle, a serpent."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "working-deluminator"
+                }
+              ],
+              "then": [
+                {
+                  "type": "consumeItem",
+                  "itemId": "working-deluminator"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "lights_caught",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/spell.mp3",
+                  "volume": 0.8
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/reveal.mp3",
+                  "volume": 0.7
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Click. The stray lights stream into the deluminator, one after another, and it shuts itself for good. In the dark, the window begins to write."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "working-deluminator"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The lights drift just out of reach. The deluminator could gather them, if you had it in hand."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The Black Lake, and the moon on it. There is something in the three round panes, but these stray lights glare on the glass and drown it out."
+                }
+              ]
+            }
+          ],
+          "layerId": "window"
+        },
+        {
+          "id": "telescope",
+          "label": "Brass telescope",
+          "polygon": [
+            {
+              "x": 0.51,
+              "y": 70.29
+            },
+            {
+              "x": 10.76,
+              "y": 51.37
+            },
+            {
+              "x": 18.9,
+              "y": 37.58
+            },
+            {
+              "x": 21.56,
+              "y": 41.71
+            },
+            {
+              "x": 18,
+              "y": 92.04
+            },
+            {
+              "x": 15.43,
+              "y": 99.15
+            },
+            {
+              "x": 14.59,
+              "y": 99.49
+            },
+            {
+              "x": 4.03,
+              "y": 96.97
+            },
+            {
+              "x": 3.63,
+              "y": 96.65
+            },
+            {
+              "x": 0.49,
+              "y": 70.55
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The castle gates, very close. Hooded figures, and a silver light holding them back. It is thinner than it was a minute ago."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "griffin",
+          "label": "Stone griffin",
+          "polygon": [
+            {
+              "x": 70.19,
+              "y": 53.37
+            },
+            {
+              "x": 73.8,
+              "y": 38.99
+            },
+            {
+              "x": 74.92,
+              "y": 35.77
+            },
+            {
+              "x": 93.96,
+              "y": 34.48
+            },
+            {
+              "x": 95.31,
+              "y": 37.86
+            },
+            {
+              "x": 99.91,
+              "y": 53.72
+            },
+            {
+              "x": 95.65,
+              "y": 100
+            },
+            {
+              "x": 95.29,
+              "y": 100
+            },
+            {
+              "x": 73.74,
+              "y": 96.43
+            },
+            {
+              "x": 73.44,
+              "y": 95.81
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "griffin_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It has gone back to being a statue. It does look pleased with itself."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lights_caught",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "griffin-lock"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/stone-thud.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Three rings of house animals, set into the plinth. They will not turn. The griffin is staring at the window, as though waiting for it to say something."
+                }
+              ]
+            }
+          ],
+          "layerId": "griffin"
+        },
+        {
+          "id": "wand",
+          "label": "Elder Wand",
+          "polygon": [
+            {
+              "x": 77.09,
+              "y": 83.58
+            },
+            {
+              "x": 91.18,
+              "y": 83.58
+            },
+            {
+              "x": 91.18,
+              "y": 89.66
+            },
+            {
+              "x": 77.09,
+              "y": 89.66
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "griffin_open",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "wand_taken",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "giveItem",
+                  "itemId": "elder-wand"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "wand_taken",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/spell.mp3",
+                  "volume": 0.5
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "It is warm, and heavier than it looks. Every candle in the tower stands up straight."
+                }
+              ]
+            }
+          ],
+          "layerId": "griffin"
+        }
+      ]
+    },
+    {
+      "id": "vault",
+      "name": "Inside the Pensieve cabinet",
+      "kind": "closeup",
+      "parentId": "office",
+      "nav": {},
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.12,
+        "dust": 0.6
+      },
+      "layers": [
+        {
+          "id": "vault",
+          "name": "Pensieve and chest",
+          "depth": "background",
+          "src": "assets/images/vault.webp",
+          "parallax": 10,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "vault_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/vault-open.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "pensieve",
+          "label": "Pensieve",
+          "polygon": [
+            {
+              "x": 8.57,
+              "y": 38.66
+            },
+            {
+              "x": 13.85,
+              "y": 36.61
+            },
+            {
+              "x": 28.46,
+              "y": 34.77
+            },
+            {
+              "x": 43.54,
+              "y": 36.04
+            },
+            {
+              "x": 46.56,
+              "y": 42.05
+            },
+            {
+              "x": 39.74,
+              "y": 83.06
+            },
+            {
+              "x": 33.11,
+              "y": 91.3
+            },
+            {
+              "x": 26.5,
+              "y": 92.82
+            },
+            {
+              "x": 17.9,
+              "y": 87.1
+            },
+            {
+              "x": 7.14,
+              "y": 44.45
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Silver, neither liquid nor smoke. For a moment you see this room from above, and yourself in it, reaching for something blue."
+                }
+              ]
+            }
+          ],
+          "layerId": "vault"
+        },
+        {
+          "id": "chest",
+          "label": "Enchanted chest",
+          "polygon": [
+            {
+              "x": 55.55,
+              "y": 68.05
+            },
+            {
+              "x": 56.58,
+              "y": 52.25
+            },
+            {
+              "x": 57.01,
+              "y": 48.96
+            },
+            {
+              "x": 84.74,
+              "y": 49.96
+            },
+            {
+              "x": 86.79,
+              "y": 50.38
+            },
+            {
+              "x": 88.31,
+              "y": 53.09
+            },
+            {
+              "x": 89.5,
+              "y": 59.65
+            },
+            {
+              "x": 87.96,
+              "y": 91.96
+            },
+            {
+              "x": 85.65,
+              "y": 91.87
+            },
+            {
+              "x": 56.11,
+              "y": 89.01
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "vault_open",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "vault-chest"
+                }
+              ]
+            }
+          ],
+          "layerId": "vault"
+        },
+        {
+          "id": "cup",
+          "label": "Triwizard Cup",
+          "polygon": [
+            {
+              "x": 61.28,
+              "y": 35.59
+            },
+            {
+              "x": 63.69,
+              "y": 31.98
+            },
+            {
+              "x": 81.19,
+              "y": 32.8
+            },
+            {
+              "x": 83.86,
+              "y": 36.9
+            },
+            {
+              "x": 77.01,
+              "y": 78.57
+            },
+            {
+              "x": 74.99,
+              "y": 81.06
+            },
+            {
+              "x": 72.47,
+              "y": 81.57
+            },
+            {
+              "x": 68.8,
+              "y": 81.1
+            },
+            {
+              "x": 65.46,
+              "y": 78.78
+            },
+            {
+              "x": 64.68,
+              "y": 76.55
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "vault_open",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "giveItem",
+                  "itemId": "triwizard-cup"
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "escaped",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/reveal.mp3",
+                  "volume": 0.9
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            }
+          ],
+          "layerId": "vault"
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "hint-search",
+      "requiredFlagNotSet": "shelves_searched",
+      "when": [],
+      "nudgeText": "Dumbledore wrote everything down, and he never tidied the potion shelves. Start with the desk, then look right.",
+      "explicitSolutionText": "Click the open notes on the desk and read all three pages. Then go right to the alcove, click the potion shelves, and find the Vial of Boomslang Skin, the Felix Felicis Dropper and the Broken Deluminator."
+    },
+    {
+      "id": "hint-lights",
+      "requiredFlagNotSet": "lights_caught",
+      "when": [],
+      "nudgeText": "The deluminator is missing its light. The Sorting Hat is sitting on something that glows. Once mended, where are there too many lights?",
+      "explicitSolutionText": "In the office, click the glowing orb under the Sorting Hat's brim. In your things, drag the Broken Deluminator onto the Orb Fragment. Click the Working Deluminator to hold it, go left to the balcony, and click the stained glass window."
+    },
+    {
+      "id": "hint-griffin",
+      "requiredFlagNotSet": "wand_taken",
+      "when": [],
+      "nudgeText": "The window is writing now, and the griffin is watching it. Read the three round panes from left to right.",
+      "explicitSolutionText": "On the balcony, click the stone griffin. Set the rings to lion, eagle, serpent and pull. Then take the Elder Wand hovering over the open drawer."
+    },
+    {
+      "id": "hint-portkey",
+      "requiredFlagNotSet": "escaped",
+      "when": [],
+      "nudgeText": "Finish the draught on page two of the notes, then try the black cabinet. Its word is a sweet one, and the bowl on the desk knows it.",
+      "explicitSolutionText": "In the alcove, hold the boomslang vial and click the cauldron. Do the same with the Felix Felicis, then the Elder Wand. The number is 1881. In the office, click the black cabinet and enter SHERBET. Inside, enter 1881 on the chest, then touch the Triwizard Cup."
+    }
+  ],
+  "victory": {
+    "title": "The Portkey takes you",
+    "text": "A hook behind the ribs, a roar of wind and colour, and then wet grass and quiet. Far off, on its rock above the lake, the castle still has one window lit. Somebody has left you a sherbet lemon in your pocket."
+  }
+}

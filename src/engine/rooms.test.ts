@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { applyActions, checkAll, findCombination, initialPlay, matchRule, type PlayState } from './logic';
 import { extOf, mimeOf } from './assets';
 import { mapAssets } from './refs';
+import { importZip } from './bundle';
 import { parseLevel, type Action } from '../types/level.schema';
 
 /** Every room in public/levels must pass these, so a contributed room is checked just by being there. */
@@ -51,5 +52,18 @@ describe.each(slugs)('%s', (slug) => {
     while (walk.length) for (const p of parents.get(walk.pop()!) ?? []) if (!ok.has(p)) { ok.add(p); walk.push(p); }
     expect(wins.size, 'ways to win').toBeGreaterThan(0);
     expect([...nodes.keys()].filter((k) => !ok.has(k)).slice(0, 3), 'states with no way out').toEqual([]);
+  });
+});
+
+/** A packed room next to its folder must open cleanly and hold exactly the same room. */
+const zips = fs.readdirSync(ROOT).filter((f) => f.endsWith('.zip'));
+describe.each(zips)('%s', (name) => {
+  const slug = name.slice(0, -4), dir = `${ROOT}/${slug}`;
+  it('imports with nothing missing and matches its folder', async () => {
+    const { level, assets, notes } = await importZip(new Blob([fs.readFileSync(`${ROOT}/${name}`)]));
+    const source = parseLevel(JSON.parse(fs.readFileSync(`${dir}/level.json`, 'utf8')));
+    expect(notes).toEqual([]);
+    expect(level).toEqual(source.ok && source.level);
+    for (const [path, blob] of assets.files) expect(Buffer.from(await blob.arrayBuffer()).equals(fs.readFileSync(`${dir}/${path}`)), path).toBe(true);
   });
 });

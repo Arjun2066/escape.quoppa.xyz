@@ -119,3 +119,67 @@ export async function solveStudy(page, shot = async () => {}) {
   await page.getByTestId('victory').waitFor();
   await shot('victory', 1500);
 }
+
+async function turnRings(page, symbols) {
+  for (const [i, want] of symbols.entries()) {
+    for (let n = 0; n < 8 && (await page.locator(`[data-ring="${i}"]`).getAttribute('data-symbol')) !== want; n++) { await page.locator(`[data-ring-up="${i}"]`).click(); await page.waitForTimeout(120); }
+  }
+}
+async function typeCode(page, code) {
+  await page.waitForTimeout(500);
+  for (const k of code) await page.locator(`[data-key="${k}"]`).click();
+}
+
+/** Close any message first, as a player would when it is in the way, then click. */
+async function act(page, id) {
+  const line = page.getByTestId('dialogue');
+  if (await line.count()) { await line.first().click().catch(() => {}); await line.first().waitFor({ state: 'detached' }); }
+  await hot(page, id);
+}
+
+/** The Headmaster's Office, start to finish. */
+export async function solveHogwarts(page, shot = async () => {}, hint = async () => {}) {
+  await hint('read all three pages');
+  await act(page, 'door'); await page.getByTestId('dialogue').waitFor();
+  await act(page, 'notes'); await shot('notes-1', 700);
+  for (const n of [2, 3]) { await page.getByLabel('Next page').click(); await shot(`notes-${n}`, 800); }
+  await page.getByText('Put it down').click();
+  await act(page, 'orb'); await page.locator('[data-item="orb-fragment"]').waitFor(); await shot('orb-taken', 900);
+  await page.getByTestId('nav-right').click(); await shot('alcove', 1200);
+  await act(page, 'shelves'); await page.waitForTimeout(500); await shot('shelf', 600);
+  for (const t of ['boomslang', 'felix', 'deluminator']) await clickShape(page, `[data-target="${t}"]`);
+  await page.locator('[data-item="broken-deluminator"]').waitFor(); await page.waitForTimeout(900);
+  await hint('Working Deluminator');
+  await page.getByLabel('Hold Broken Deluminator').click();
+  await settle(page, '[data-item="broken-deluminator"]'); await settle(page, '[data-item="orb-fragment"]');
+  const a = await page.locator('[data-item="broken-deluminator"]').boundingBox(), b = await page.locator('[data-item="orb-fragment"]').boundingBox();
+  await page.mouse.move(a.x + 30, a.y + 35); await page.mouse.down();
+  await page.mouse.move(a.x + 10, a.y + 30, { steps: 5 }); await page.mouse.move(b.x + 30, b.y + 32, { steps: 10 }); await page.mouse.up();
+  await page.locator('[data-item="working-deluminator"]').waitFor(); await shot('mended', 900);
+  await page.getByTestId('nav-left').click(); await page.waitForTimeout(900);
+  await page.getByTestId('nav-left').click(); await shot('balcony', 1200);
+  await page.getByLabel('Hold Working Deluminator').click();
+  await act(page, 'window'); await shot('balcony-lit', 1700);
+  await hint('lion, eagle, serpent');
+  await act(page, 'griffin'); await page.waitForTimeout(500);
+  await turnRings(page, ['lion', 'eagle', 'serpent']); await shot('dial', 700);
+  await page.getByText('Pull the cylinder').click(); await shot('griffin-open', 2600);
+  await act(page, 'wand'); await page.locator('[data-item="elder-wand"]').waitFor(); await page.waitForTimeout(700);
+  await hint('SHERBET');
+  await page.locator('[data-item="elder-wand"]').hover(); await page.getByLabel('Inspect Elder Wand').click(); await shot('inspect', 800);
+  await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+  await page.getByTestId('nav-right').click(); await page.waitForTimeout(900);
+  await page.getByTestId('nav-right').click(); await page.waitForTimeout(900);
+  for (const [i, name] of ['Vial of Boomslang Skin', 'Felix Felicis Dropper', 'Elder Wand'].entries()) {
+    await page.getByLabel(`Hold ${name}`).click(); await act(page, 'cauldron'); await shot(`brew-${i + 1}`, 1300);
+  }
+  await act(page, 'code');
+  await page.getByTestId('nav-left').click();
+  await act(page, 'cabinet'); await typeCode(page, 'SHERBET'); await shot('cabinet-word', 200);
+  await page.locator('[data-key="enter"]').click(); await shot('cabinet-open', 2400);
+  await act(page, 'cabinet'); await shot('vault', 1200);
+  await act(page, 'chest'); await typeCode(page, '9'); await page.locator('[data-key="enter"]').click(); await page.waitForTimeout(1000); // wrong on purpose
+  await typeCode(page, '1881'); await page.locator('[data-key="enter"]').click(); await shot('vault-open', 2400);
+  await act(page, 'cup');
+  await page.getByTestId('victory').waitFor(); await shot('victory', 1500);
+}

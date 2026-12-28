@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { URL_, clickShape, hot, solveStudy } from './lib.mjs';
+import { URL_, clickShape, hot, solveHogwarts, solveStudy } from './lib.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'quoppa-'));
 const home = async (page) => { await page.goto(URL_); await page.locator('button:text-is("Play"):not(:disabled)').waitFor(); };
@@ -101,6 +101,7 @@ export async function newRoom({ page, shot, expect }) {
 /** Edits survive a reload without exporting, the built-in room stays as it was, and saved rooms can be deleted. */
 export async function autosave({ page, shot, expect }) {
   await home(page);
+  const rooms = await page.locator('[data-cart]').count();
   await page.getByText("See how it's built").click();
   await page.getByTestId('polygon-canvas').waitFor();
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mNk+M9Qz0AEYBxVSF+FAAhKDveksOjmAAAAAElFTkSuQmCC', 'base64');
@@ -126,7 +127,40 @@ export async function autosave({ page, shot, expect }) {
   await page.getByRole('dialog').getByText('Delete room').click();
   await page.getByRole('button', { name: 'Second Title, your copy' }).waitFor({ state: 'detached' });
   await page.reload(); await page.getByText('Create New Room').waitFor(); await page.waitForTimeout(500);
-  expect((await page.locator('[data-cart]').count()) === 1, 'the deleted room stays deleted');
+  expect((await page.locator('[data-cart]').count()) === rooms, 'the deleted room stays deleted');
+}
+
+/** The Headmaster's Office: from its cartridge to the scorecard, reading all four hints on the way. */
+export async function hogwarts({ page, shot, expect }) {
+  await home(page);
+  await page.getByRole('button', { name: "The Headmaster's Office at Hogwarts", exact: true }).click(); await shot('hub', 1600);
+  await page.getByRole('button', { name: 'Play', exact: true }).click(); await shot('intro', 900);
+  await page.getByText('Look around').click(); await shot('office', 1400);
+  // Each hint must be the one for this moment, a nudge first and the answer second.
+  const hint = async (answer) => {
+    await page.getByRole('button', { name: 'Hint', exact: true }).click();
+    await page.getByText('Show me the answer').waitFor();
+    expect(!(await page.getByText(answer).count()), `the nudge keeps "${answer}" to itself`);
+    await page.getByText('Show me the answer').click(); await page.getByText(answer).first().waitFor();
+    await page.getByLabel('Close hint').click(); await page.waitForTimeout(400);
+  };
+  // Parallax: near layers must travel further than the wall behind them.
+  const xs = () => page.$$eval('[data-layer]', (l) => l.map((i) => i.getBoundingClientRect().x));
+  const { width, height } = page.viewportSize();
+  await page.mouse.move(width * 0.1, height * 0.4); await page.waitForTimeout(900); const left = await xs();
+  await page.mouse.move(width * 0.9, height * 0.4); await page.waitForTimeout(900); const right = await xs();
+  const travel = left.map((x, i) => Math.abs(x - right[i]));
+  expect(travel[0] > 4 && travel.at(-1) > travel[0] * 2, `layers move by depth (${travel.map((t) => t.toFixed(0))})`);
+  await solveHogwarts(page, shot, hint);
+  expect((await page.getByTestId('victory').locator('xpath=..').textContent()).includes('4 of 4'), 'all four puzzles counted');
+}
+
+/** The packed room, dropped on the hub like any other download. */
+export async function hogwartsZip({ page, expect, shot }) {
+  await home(page);
+  await page.getByTestId('zip-input').setInputFiles('public/levels/hogwarts-office.zip');
+  await page.getByText('Look around').or(page.getByRole('button', { name: 'Play', exact: true })).first().waitFor(); await shot('opened', 1500);
+  expect(!(await page.getByText('placeholder').count()), 'no placeholder art was needed');
 }
 
 /** The AI importer and its error messages, plus a bad file. */

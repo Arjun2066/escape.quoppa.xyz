@@ -26,7 +26,9 @@ Shortcuts while playing: arrow keys turn, `Esc` steps back, `1`–`9` hold an it
 | `src/store/` | `useGameStore` holds the level and the playthrough, `useEditorStore` holds selection and undo history, `useLibrary` holds the shelf and autosave |
 | `src/player/`, `src/editor/`, `src/hub/` | The three screens |
 | `public/levels/clockmakers-study/` | The flagship room. No component knows anything about it |
-| `tools/room-renderer/` | Offline path tracer that made its art |
+| `public/levels/hogwarts-office/` | *The Headmaster's Office at Hogwarts*, an unofficial fan room, with a ready-made `.zip` beside it |
+| `tools/pack-room.mjs` | Packs a room folder into a `.zip`: `node tools/pack-room.mjs hogwarts-office` |
+| `tools/room-renderer/` | Offline path tracer that made the rooms' art |
 
 All coordinates are percentages of a 16:9 stage, so rooms look the same at any size.
 
