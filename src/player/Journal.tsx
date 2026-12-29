@@ -5,6 +5,7 @@ import { knownPeople } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import type { Clue, Person } from '../types/level.schema';
 import { Modal } from '../ui/Modal';
+import { stains } from '../ui/stains';
 
 type Tab = 'clues' | 'people';
 
@@ -36,7 +37,7 @@ function Notebook() {
         ))}
       </div>
       <div className="grid h-[min(600px,calc(100vh-170px))] grid-cols-[2fr_3fr] font-hand text-[#40281a]">
-        <section className="paper min-h-0 overflow-y-auto rounded-l-md px-6 py-7" aria-label={tab === 'clues' ? 'Clues found' : 'People you know about'}>
+        <section style={stains(tab, false)} className="paper min-h-0 overflow-y-auto rounded-l-md px-6 py-7" aria-label={tab === 'clues' ? 'Clues found' : 'People you know about'}>
           <ul ref={list} className="space-y-0.5">
             {tab === 'clues' ? clues.map((c) => (
               <li key={c.id}><button aria-current={c.id === clueId} data-clue={c.id} className={row(c.id === clueId)} onClick={() => openClue(c.id)}>
@@ -50,7 +51,7 @@ function Notebook() {
         </section>
         <AnimatePresence mode="wait" initial={false}>
           <motion.section key={tab === 'clues' ? clueId : `p-${personId}`} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} exit={{ opacity: 0.4 }} transition={{ duration: 0.12 }}
-            className="paper min-h-0 overflow-y-auto rounded-r-md px-11 py-9" aria-live="polite" data-testid="journal-page">
+            style={stains(String(tab === 'clues' ? clueId : personId))} className="paper min-h-0 overflow-y-auto rounded-r-md px-11 py-9" aria-live="polite" data-testid="journal-page">
             {tab === 'clues' && clue && <CluePage clue={clue} by={who(clue.personId)} image={clue.image && assets.resolve(clue.image)} />}
             {tab === 'people' && person && <PersonPage person={person} src={person.portrait && assets.resolve(person.portrait)} clues={clues.filter((c) => c.personId === person.id)} onClue={openClue} />}
           </motion.section>

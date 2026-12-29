@@ -5,6 +5,7 @@ import type { NotePuzzle } from '../../types/level.schema';
 import { audio } from '../../audio/AudioManager';
 import type { AssetStore } from '../../engine/assets';
 import { Glyph } from '../../ui/Glyph';
+import { stains } from '../../ui/stains';
 
 export function Note({ puzzle, assets, onDone }: { puzzle: NotePuzzle; assets: AssetStore; onDone: () => void }) {
   const [[page, dir], setPage] = useState([0, 1]);
@@ -29,7 +30,7 @@ export function Note({ puzzle, assets, onDone }: { puzzle: NotePuzzle; assets: A
               exit: (d: number) => (d > 0 ? { rotateY: -165, zIndex: 2 } : { rotateY: 0, zIndex: 0 }),
             }}
             initial="enter" animate="show" exit="exit" transition={{ duration: 0.62, ease: [0.45, 0.05, 0.3, 1] }}
-            className={`paper absolute inset-0 origin-left overflow-y-auto rounded-r-md px-11 py-9 [backface-visibility:hidden] ${typed ? 'font-mono text-sm' : 'font-hand text-[19.5px]'}`}>
+            style={stains(`${puzzle.id}-${page}`, p.body.length < 260 && !p.image)} className={`paper absolute inset-0 origin-left overflow-y-auto rounded-r-md px-11 py-9 [backface-visibility:hidden] ${typed ? 'font-mono text-sm' : 'font-hand text-[19.5px]'}`}>
             {p.heading && <h2 className={`mb-3 text-[#3b2110] ${typed ? 'text-base font-semibold' : 'text-[27px] leading-tight'}`}>{p.heading}</h2>}
             {p.image && <img src={assets.resolve(p.image)} alt="" className="mb-3 max-h-52 w-full rounded-sm object-cover sepia-[.5]" />}
             <div className={`${typed ? 'leading-[1.62]' : 'leading-[1.3]'} whitespace-pre-wrap text-[#40281a]`}>{p.body}</div>

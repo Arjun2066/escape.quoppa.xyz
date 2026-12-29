@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { audio } from '../../audio/AudioManager';
 import type { AssetStore } from '../../engine/assets';
 import type { PlacePuzzle } from '../../types/level.schema';
+import { stains } from '../../ui/stains';
 
 type Piece = PlacePuzzle['pieces'][number];
 interface Props { puzzle: PlacePuzzle; assets: AssetStore; placed: Record<string, string>; onPlace: (pieceId: string, placeId: string | null) => void; onSolve: () => void }
@@ -44,7 +45,7 @@ export function Place({ puzzle, assets, placed, onPlace, onSolve }: Props) {
             </div>
           );
         }} /></motion.div>
-        {puzzle.notes.length > 0 && <aside className="paper max-h-[calc(100vh-250px)] overflow-y-auto rounded-md px-5 py-4 font-hand text-[18px] leading-[1.25] text-[#40281a]"><ul className="space-y-2.5">{puzzle.notes.map((n, i) => <li key={i}>{n}</li>)}</ul></aside>}
+        {puzzle.notes.length > 0 && <aside style={stains(`${puzzle.id}-notes`, false)} className="paper max-h-[calc(100vh-250px)] overflow-y-auto rounded-md px-5 py-4 font-hand text-[18px] leading-[1.25] text-[#40281a]"><ul className="space-y-2.5">{puzzle.notes.map((n, i) => <li key={i}>{n}</li>)}</ul></aside>}
       </div>
       <footer className="mt-4 flex min-h-12 items-center gap-4">
         <div data-tray="yes" className="flex min-h-12 flex-1 flex-wrap items-center gap-2">{waiting.map(chip)}{!waiting.length && !done && <p className="text-[13px] text-mist">Drag a name to move it, or swap two.</p>}</div>
@@ -58,7 +59,7 @@ export function Place({ puzzle, assets, placed, onPlace, onSolve }: Props) {
 /** The table, timeline or shelf the pieces go on. The editor uses it too. */
 export function Board({ puzzle, assets, render }: { puzzle: PlacePuzzle; assets: AssetStore; render: (s: PlacePuzzle['places'][number]) => React.ReactNode }) {
   return (
-    <div className="paper relative aspect-video rounded-md" data-testid="board">
+    <div style={stains(puzzle.id)} className="paper relative aspect-video rounded-md" data-testid="board">
       {puzzle.image && <img src={assets.resolve(puzzle.image)} alt="" draggable={false} className="absolute inset-0 size-full rounded-md object-cover" />}
       {puzzle.places.map((s) => (
         <div key={s.id} className="absolute flex -translate-1/2 flex-col items-center" style={{ left: `${s.x}%`, top: `${s.y}%` }}>
