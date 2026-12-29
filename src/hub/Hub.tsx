@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { FolderOpen, Pencil, Play, RotateCcw, Trash2, WandSparkles } from 'lucide-react';
+import { Check, FolderOpen, Link, Pencil, Play, RotateCcw, Trash2, WandSparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { audio } from '../audio/AudioManager';
 import { createBlankRoom } from '../engine/blank';
@@ -8,7 +8,7 @@ import { formatTime, initialPlay } from '../engine/logic';
 import { clearProgress, hasStarted, readProgress } from '../engine/progress';
 import { Stage } from '../player/Stage';
 import { useGameStore } from '../store/useGameStore';
-import { BUILT_IN, loadCartridge, useLibrary, type Loaded } from '../store/useLibrary';
+import { BUILT_IN, loadCartridge, roomPath, useLibrary, type Loaded } from '../store/useLibrary';
 import { ask } from '../ui/Ask';
 import { Diagnostics, type Problem } from '../ui/Diagnostics';
 import { Modal } from '../ui/Modal';
@@ -22,6 +22,7 @@ export function Hub() {
   const [listed, setListed] = useState(false), [inserting, setInserting] = useState(false);
   const [architect, setArchitect] = useState(false);
   const [problem, setProblem] = useState<Problem | null>(null), [notes, setNotes] = useState<{ key: string; text: string } | null>(null);
+  const [copied, setCopied] = useState<string | null>(null);
   const [busy, setBusy] = useState(false), [over, setOver] = useState(false);
   const picker = useRef<HTMLInputElement>(null), depth = useRef(0), taken = useRef(false);
   const still = useReducedMotion();
@@ -57,6 +58,11 @@ export function Hub() {
     enter('play', null);
   };
   const choose = (key: string) => { if (inserting || key === selected) return; audio.unlock(); audio.ui('click'); select(key); };
+  const copyLink = async (key: string) => {
+    const url = window.location.origin + roomPath(key);
+    try { await navigator.clipboard.writeText(url); setCopied(key); window.setTimeout(() => setCopied(null), 2200); }
+    catch { setNotes({ key, text: `Your browser blocked copying. The link is ${url}` }); }
+  };
   const create = () => { const r = createBlankRoom(); audio.unlock(); audio.ui('drawer'); loadLevel(r.level, r.assets, 'edit'); };
   const keep = async (r: Imported) => {
     let key: string;
@@ -119,6 +125,7 @@ export function Hub() {
               {place && <button className="btn h-12 border border-ivory/20 bg-black/35 px-5 text-[15px] backdrop-blur hover:border-brass hover:text-brass-lit" disabled={inserting} onClick={startAgain}><RotateCcw size={16} />Start again</button>}
               <button className="btn h-12 border border-ivory/20 bg-black/35 px-5 text-[15px] backdrop-blur hover:border-brass hover:text-brass-lit" disabled={!ready || inserting} onClick={() => enter('edit')}>{room.kind === 'built-in' ? "See how it's built" : <><Pencil size={16} />Edit</>}</button>
               {room.kind !== 'built-in' && <button className="icon-btn !size-12 border border-ivory/20 bg-black/35 hover:!text-[#e58b84]" aria-label="Delete room" title="Delete room" disabled={inserting} onClick={discard}><Trash2 size={17} /></button>}
+              {room.kind === 'built-in' && <button className="btn h-12 border border-ivory/20 bg-black/35 px-5 text-[15px] backdrop-blur hover:border-brass hover:text-brass-lit" disabled={inserting} onClick={() => void copyLink(room.key)}>{copied === room.key ? <Check size={16} /> : <Link size={16} />}<span aria-live="polite">{copied === room.key ? 'Link copied' : 'Copy link'}</span></button>}
               <span className="ml-2 text-ivory/70">{place ? `${chapter ? `Chapter ${chapter}, ` : ''}${formatTime(place.elapsed)} played so far` : `About ${room.minutes} minutes, ${room.difficulty}`}</span>
             </div>
             {notes?.key === room.key && <p className="mt-3 text-[13px] text-brass-lit" role="status">{notes.text}</p>}

@@ -95,6 +95,8 @@ Third-party, CC0:
 
 A maintainer then plays the room. Expect feedback on whether the clues are fair, the hints help and the hotspots are easy to find. Keep it suitable for a general audience.
 
+Once your room is published it has its own link, `https://escape.quoppa.xyz/room/your-room-name/`. Its title, description and cover image are what people see when somebody shares it.
+
 ## Improve the studio
 
 For anything larger than a small fix, open an issue first so we can agree on the approach. The [README](README.md) explains how the code is organised.

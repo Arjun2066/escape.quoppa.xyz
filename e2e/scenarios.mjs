@@ -402,7 +402,7 @@ export async function toBeContinued({ page, shot, expect }) {
 export { clickShape };
 
 /** A link can point at one room. Anything it does not know shows the usual shelf. */
-export async function roomLink({ page, expect }) {
+export async function roomLink({ page, shot, expect }) {
   const heading = async (q) => { await page.goto(new URL(q, URL_).href); await page.locator('[aria-pressed="true"]').waitFor(); await page.waitForTimeout(700); return (await page.locator('h1').first().innerText()).toLowerCase(); };
   const plain = await heading('/');
   expect(plain.includes('clockmaker'), 'the shelf starts with the first room');
@@ -410,7 +410,16 @@ export async function roomLink({ page, expect }) {
   expect((await heading('/?room=last-voice-of-hollin-point&x=1')).length > 0, 'extra parts of a link do no harm');
   const about = () => page.evaluate(() => [document.title, ...[...document.querySelectorAll('link[rel=canonical]')].map((l) => l.href)].join(' '));
   await heading('/?room=house-of-forty-doors&from=blog');
-  expect((await about()) === 'The House of Forty Doors | Quoppa Escape Studio https://escape.quoppa.xyz/?room=house-of-forty-doors', 'a room link names its room');
+  expect((await about()) === 'The House of Forty Doors | Quoppa Escape Studio https://escape.quoppa.xyz/room/house-of-forty-doors/', 'a room link names its room');
+  expect(new URL(page.url()).pathname === '/room/house-of-forty-doors/', 'an old link moves to the room page');
+  expect((await heading('/room/night-train/')).includes('evermere') && (await heading('/room/night-train')).includes('evermere'), 'a room page picks its room');
+  await page.evaluate(() => { window.copied = []; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t) => { window.copied.push(t); } } }); });
+  await page.getByRole('button', { name: 'Copy link' }).click(); await page.getByText('Link copied').waitFor(); await shot('copied');
+  expect((await page.evaluate(() => window.copied.join())) === new URL('/room/night-train/', URL_).href, 'the button copies the link to this room');
+  await page.evaluate(() => { navigator.clipboard.writeText = async () => { throw new Error('blocked'); }; });
+  await page.getByRole('button', { name: 'Copy link' }).click(); await page.getByText('Your browser blocked copying. The link is').waitFor();
+  await heading('/room/nowhere/');
+  expect((await about()) === 'Quoppa Escape Studio https://escape.quoppa.xyz/', 'a page for an unknown room is the home page');
   await heading('/?room=nowhere');
   expect((await about()) === 'Quoppa Escape Studio https://escape.quoppa.xyz/', 'an unknown room is just the home page');
   for (const q of ['/?room=nowhere', '/?room=', '/?room=..%2F..%2Fx', '/?room=%3Cb%3E']) expect((await heading(q)) === plain, `${q} shows the usual shelf`);
@@ -418,4 +427,5 @@ export async function roomLink({ page, expect }) {
   await page.getByRole('button', { name: "The Clockmaker's Study", exact: true }).click();
   await page.waitForTimeout(700);
   expect((await page.locator('h1').first().innerText()).toLowerCase() === plain, 'another room can still be picked');
+  expect(new URL(page.url()).pathname === '/room/clockmakers-study/', 'the address follows the room');
 }

@@ -34,20 +34,22 @@ interface Library {
 
 export const BUILT_IN: Cartridge[] = builtIn.map(({ slug, ...r }) => ({ ...r, key: `/levels/${slug}`, kind: 'built-in' }));
 
-/** A link such as /?room=clockmakers-study opens the shelf with that room already picked. */
-const slug = new URLSearchParams(window.location.search).get('room');
+/** The address that opens the shelf with a room already picked. Only built-in rooms have one. */
+export const roomPath = (key: string) => `/room/${key.replace('/levels/', '')}/`;
+const { pathname, search } = window.location;
+const slug = /^\/room\/([^/]+)\/?$/.exec(pathname)?.[1] ?? new URLSearchParams(search).get('room');
 const linked = BUILT_IN.find((c) => c.key === `/levels/${slug}`), first = (linked ?? BUILT_IN[0])?.key ?? '';
 
-/** Tells search engines and the browser tab which room a link is about. Its address is set here only, as two would disagree. */
-export function describePage() {
-  const canonical = document.createElement('link');
-  canonical.rel = 'canonical';
-  canonical.href = `https://escape.quoppa.xyz/${linked ? `?room=${slug}` : ''}`;
-  document.head.append(canonical);
-  if (!linked) return;
-  document.title = `${linked.title} | Quoppa Escape Studio`;
-  document.querySelector('meta[name="description"]')?.setAttribute('content', linked.description);
+const about = document.querySelector('meta[name="description"]'), general = about?.getAttribute('content') ?? '';
+/** Keeps the address bar, the tab and the page's own details in step with the room on show. */
+function describePage(room?: Cartridge) {
+  const own = room?.kind === 'built-in' ? room : undefined, path = own ? roomPath(own.key) : '/';
+  if (window.location.pathname + window.location.search !== path) window.history.replaceState(null, '', path);
+  document.title = own ? `${own.title} | Quoppa Escape Studio` : 'Quoppa Escape Studio';
+  about?.setAttribute('content', own?.description ?? general);
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://escape.quoppa.xyz${path}`);
 }
+if (linked || pathname !== '/') describePage(linked);
 
 let saved: SavedRoom[] = [], covers: string[] = [];
 let queue: Promise<unknown> = Promise.resolve();
@@ -66,7 +68,7 @@ function save(id: string, level: LevelDefinition, assets: AssetStore): Promise<v
 
 export const useLibrary = create<Library>((set, get) => ({
   mine: [], selected: first, saving: 'idle',
-  select: (selected) => set({ selected }),
+  select: (selected) => { set({ selected }); describePage(BUILT_IN.find((c) => c.key === selected)); },
   refresh: async () => {
     saved = await listRooms();
     covers.forEach((u) => URL.revokeObjectURL(u));
