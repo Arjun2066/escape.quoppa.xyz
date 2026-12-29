@@ -59,7 +59,7 @@ export function Scorecard() {
             </div>
           </div>
           <div className="px-8 pt-4 pb-8 phone:px-4 phone:pb-4">
-            {level.victory.text && <p className="text-[15px] text-ivory/85">{level.victory.text}</p>}
+            {level.victory.text && <p className="text-[15px] whitespace-pre-line text-ivory/85">{level.victory.text}</p>}
             {more && <p className="mt-3 text-[13px] text-mist">Your place is saved, so you can go on from here when the next chapter arrives.</p>}
             <dl className="mt-6 grid auto-cols-fr grid-flow-col divide-x divide-line rounded-lg border border-line bg-obsidian/60">
               {stats.map(([k, v], i) => (

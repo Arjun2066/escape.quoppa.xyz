@@ -10,7 +10,7 @@ export const onPhone = (page) => { const { width, height } = page.viewportSize()
 
 export async function open(name, { width = 1920, height = 1080 } = {}) {
   // Chrome now and then hangs while starting, so do not wait long, and try once more.
-  const start = () => chromium.launch({ timeout: 20_000, channel: 'chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : []), '--enable-gpu', '--ignore-gpu-blocklist'] });
+  const start = () => chromium.launch({ timeout: 20_000, channel: 'chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required', '--disable-audio-output', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : []), '--enable-gpu', '--ignore-gpu-blocklist'] });
   const browser = await start().catch(start);
   // Sizes this small are opened as a real phone, with touch and no mouse.
   const phone = isPhone(width, height);
@@ -148,7 +148,7 @@ async function typeCode(page, code) {
 }
 
 /** Close any message first, as a player would when it is in the way, then click. */
-async function act(page, id) {
+export async function act(page, id) {
   const line = page.getByTestId('dialogue');
   if (await line.count()) { await line.first().click().catch(() => {}); await line.first().waitFor({ state: 'detached' }); }
   await hot(page, id);

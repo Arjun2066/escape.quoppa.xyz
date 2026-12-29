@@ -1,0 +1,22 @@
+The Temple Under the Lake, by Quoppa Escape Studio
+
+Story, puzzles, scenes, portraits, music and most sounds were made for this project with an AI
+tool: Claude Code, by Anthropic. The scenes were modelled and path traced from original geometry
+and CC0 models. Everything is released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The village, the lake, the temple, the survey and everybody in the story are invented.
+
+Images made for this room: everything in assets/images
+
+Models and textures used in the renders, all CC0, from Poly Haven (https://polyhaven.com):
+  small props such as lanterns, brass vessels, the trunk, the suitcases, the stool, the bucket, the
+  hammer, the binoculars, the compass, the oil lamp and the bowl, and the wood, floor and wall textures
+
+Sounds made for this room, computed from sine waves and noise:
+  assets/audio/music.mp3, lake.mp3, knock-three.mp3, dark.mp3, stone.mp3, splash.mp3, match.mp3,
+  brass.mp3, clunk.mp3, paper.mp3
+
+Sounds from other people, all CC0:
+  assets/audio/door-open.mp3, locked.mp3, unlock.mp3
+                                the same files as in The Clockmaker's Study, listed in public/credits.txt

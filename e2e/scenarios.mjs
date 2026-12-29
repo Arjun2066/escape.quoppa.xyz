@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { URL_, clickShape, hot, settle, solvePannimoonj, solveStudy } from './lib.mjs';
+import { act, URL_, clickShape, hot, settle, solvePannimoonj, solveStudy } from './lib.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'quoppa-'));
 const home = async (page) => { await page.goto(URL_); await page.locator('button:text-is("Play"):not(:disabled)').waitFor(); };
@@ -472,4 +472,27 @@ export async function sideways({ page, shot }) {
   await page.getByRole('button', { name: 'Play', exact: true }).click(); await shot('intro', 900);
   await page.getByText('Look around').click();
   await page.getByText('Look around').waitFor({ state: 'detached' });
+}
+
+/** A room with sudden scares: the note before it starts, the lantern going out, the switch that turns scares off, and stones that sing. */
+export async function scares({ page, shot, expect }) {
+  const at = (viewId, flags, inventory) => page.evaluate(([viewId, flags, inventory]) => localStorage.setItem('quoppa-progress:/levels/temple-under-the-lake', JSON.stringify({ v: 1, play: { viewId, flags: Object.fromEntries(flags.map((f) => [f, true])), inventory, visited: ['gate', 'pillars'], chapter: 'nine-nine-nine', solved: [], journal: [] }, elapsed: 60, hintsUsed: {} })), [viewId, flags, inventory]);
+  const room = new URL('/room/temple-under-the-lake/', URL_).href;
+  // Leaving a room saves it, so go back to the hub before setting the place to start from.
+  const enter = async (...place) => { await page.goto(room); await page.getByRole('button', { name: /^(Play|Continue)/ }).waitFor(); await at(...place); await page.goto(room); await page.getByRole('button', { name: /^Continue/ }).click(); await page.waitForTimeout(1200); };
+  await page.goto(room); await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await page.getByLabel('Turn off sudden scares').waitFor(); await shot('note', 600);
+  const seen = ['chapter_two', 'gate_open', 'count_done', 'silt_done', 'prints_done'];
+  await enter('pillars', seen, ['mallet']);
+  await page.getByLabel('Hold Wooden mallet', { exact: true }).click(); await hot(page, 'singing-stones');
+  await page.getByTestId('tones-puzzle').waitFor(); await page.waitForTimeout(400);
+  for (const p of ['p2', 'p1', 'p3', 'p5', 'p2', 'p4']) await page.locator(`[data-pillar="${p}"]`).click();
+  await page.getByTestId('tones-puzzle').waitFor({ state: 'detached' });
+  await act(page, 'stone-door'); await page.getByTestId('scare').waitFor(); await page.getByTestId('scare').waitFor({ state: 'detached' });
+  await act(page, 'relight'); await shot('lit', 900);
+  await enter('pillars', [...seen, 'stones_done', 'hall_open'], []);
+  await page.getByLabel('Sudden scares').click(); await act(page, 'stone-door'); await page.getByTestId('scare').waitFor();
+  expect(Number(await page.getByTestId('scare').evaluate((e) => getComputedStyle(e).opacity)) < 0.9, 'with scares off it darkens gently, not at once');
+  await page.getByTestId('scare').waitFor({ state: 'detached' });
+  await act(page, 'relight');
 }

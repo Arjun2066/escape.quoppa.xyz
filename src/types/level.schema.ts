@@ -146,6 +146,8 @@ export const placeSchema = z.object({
   /** What the player is told after a wrong check, and what they hear. */
   wrongText: z.string().max(200).default(''),
   wrongSound: asset.optional(),
+  /** Show the pictures on the pieces large, for when the picture is the clue. */
+  bigPictures: z.boolean().default(false),
   /** There may be more pieces than places. */
   pieces: z.array(z.object({ id, label: z.string().min(1).max(40), image: asset.optional() })).min(2).max(16),
   places: z.array(z.object({ id, label: z.string().max(40).default(''), x: z.number().min(0).max(100), y: z.number().min(0).max(100), answer: id, /** Other pieces that are just as right here. */ accepts: z.array(id).max(16).default([]) })).min(2).max(16),

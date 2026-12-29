@@ -125,7 +125,7 @@ export function Player() {
             <h1 className="font-display text-3xl font-bold text-ivory">{level.title}</h1>
             <p className="mt-5 font-note text-xl leading-relaxed whitespace-pre-line text-ivory/85">{level.intro}</p>
             {level.contentNote && <div className="mt-6 rounded-lg border border-line bg-obsidian/60 px-5 py-4 text-left text-[14px] text-ivory/85"><p>{level.contentNote}</p>{hasScares(level) && <label className="mt-3 flex min-h-8 cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-brass" checked={g.calm} onChange={g.toggleCalm} />Turn off sudden scares</label>}</div>}
-            <button className="btn-brass mt-8 h-11 px-7 text-[15px]" onClick={() => { audio.unlock(); g.beginPlay(); }}>Look around</button>
+            <button className="btn-brass mt-8 mb-1 h-11 px-7 text-[15px]" onClick={() => { audio.unlock(); g.beginPlay(); }}>Look around</button>
           </Modal>
         )}
       </AnimatePresence>

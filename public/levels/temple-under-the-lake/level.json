@@ -1,0 +1,7478 @@
+{
+  "schemaVersion": 1,
+  "id": "temple-under-the-lake",
+  "title": "The Temple Under the Lake",
+  "subtitle": "The lake is going down. Something in it is waking up.",
+  "description": "January 1963. A granite temple is rising out of a village lake, a few steps more every night, and a lamp moves in the tower where nobody can stand. Cross the water, read the stones, and find out who is walking about in there. Chapters one and two of six.",
+  "author": "Quoppa Escape Studio",
+  "difficulty": "hard",
+  "estimatedMinutes": 40,
+  "cover": "assets/images/cover.webp",
+  "startView": "veranda",
+  "contentNote": "This story is about drowning, being shut in, and the death of a child. None of it is shown. There are a few sudden scares.",
+  "intro": "A village near Kanadukathan, Sunday 13 January 1963.\n\nYou found one old lady in a house of forty doors, and people talk. In November a second letter came, about a ghost in a lake.\n\nTonight is Bhogi, when everybody burns what they no longer want. Behind the house is the lake. In the lake is a temple, and only the top of its tower has ever shown. This week, more of it shows every morning.\n\nMeenakshi Aachi has come out to the veranda to meet you.",
+  "audio": {
+    "music": {
+      "src": "assets/audio/music.mp3",
+      "volume": 0.3
+    },
+    "ambience": [
+      {
+        "src": "assets/audio/lake.mp3",
+        "volume": 0.34
+      }
+    ]
+  },
+  "flags": {
+    "bag_open": false,
+    "trunks_done": false,
+    "book_read": false,
+    "lantern_taken": false,
+    "gauge_done": false,
+    "ghosts_done": false,
+    "cups_done": false,
+    "fire_done": false,
+    "rhyme_heard": false,
+    "chain_done": false,
+    "chapter_two": false,
+    "gate_open": false,
+    "back_once": false,
+    "back_twice": false,
+    "count_done": false,
+    "silt_done": false,
+    "stones_done": false,
+    "hall_open": false,
+    "hall_again": false,
+    "prints_done": false,
+    "dark": false,
+    "lamp_lit": false,
+    "wall_open": false,
+    "heard_murugan": false,
+    "heard_kannappan": false,
+    "heard_hale": false,
+    "heard_thangam": false,
+    "heard_sambandam": false,
+    "heard_raghavan": false,
+    "heard_aachi": false,
+    "sheet_seen": false,
+    "ended": false
+  },
+  "items": [
+    {
+      "id": "letter",
+      "name": "Aachi's letter",
+      "description": "It leans to the left, and the ink is smudged.",
+      "lore": "\"They tell me there is a ghost in my lake. I do not believe in ghosts. I believe in people who would like me to stay away.\n\nI come home from Penang in January, after forty-one years. Come for Pongal. Bring sensible shoes, and no garlands, please. Jasmine brings my arms up in welts.\n\nMeenakshi\"",
+      "icon": "assets/images/items/letter.webp"
+    },
+    {
+      "id": "lantern",
+      "name": "Lantern",
+      "description": "Full of oil. It should last the night.",
+      "lore": "Aachi filled it herself. She wants you to have a good look at everything.",
+      "icon": "assets/images/items/lantern.webp",
+      "spin": {
+        "src": "assets/images/items/lantern-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "mallet",
+      "name": "Wooden mallet",
+      "description": "Light, with brass rings. Not for nails.",
+      "lore": "The head is worn smooth in the middle, by something harder than wood and struck very gently.",
+      "icon": "assets/images/items/mallet.webp",
+      "spin": {
+        "src": "assets/images/items/mallet-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "numbers",
+      "name": "Page of old numbers",
+      "description": "Tamil numbers, one to eight.",
+      "lore": "Copied in pencil by somebody careful, in February 1953. The corner with the nine has been torn away.",
+      "icon": "assets/images/items/numbers.webp"
+    }
+  ],
+  "combinations": [],
+  "puzzles": [
+    {
+      "id": "letter-note",
+      "type": "note",
+      "title": "A letter from Penang",
+      "style": "parchment",
+      "onSolve": [],
+      "pages": [
+        {
+          "heading": "October 1962",
+          "body": "To the detective,\n\nThey tell me there is a ghost in my lake. I do not believe in ghosts. I believe in people who would like me to stay away.\n\nI come home from Penang in January, after forty-one years. Come for Pongal. Bring sensible shoes, and no garlands, please. Jasmine brings my arms up in welts.\n\nMeenakshi"
+        }
+      ]
+    },
+    {
+      "id": "luggage",
+      "type": "clutter",
+      "title": "The two trunks",
+      "image": "assets/images/luggage.webp",
+      "prompt": "Aachi has not finished unpacking. Find everything on the list.",
+      "targets": [
+        {
+          "id": "shoes",
+          "label": "Flat white shoes",
+          "polygon": [
+            {
+              "x": 17.72,
+              "y": 53.42
+            },
+            {
+              "x": 18.88,
+              "y": 51.32
+            },
+            {
+              "x": 27.15,
+              "y": 49.69
+            },
+            {
+              "x": 29.2,
+              "y": 50.29
+            },
+            {
+              "x": 30.06,
+              "y": 56.51
+            },
+            {
+              "x": 31.57,
+              "y": 71.76
+            },
+            {
+              "x": 28.5,
+              "y": 73.78
+            },
+            {
+              "x": 22.03,
+              "y": 74.76
+            },
+            {
+              "x": 19.92,
+              "y": 69.79
+            },
+            {
+              "x": 17.91,
+              "y": 58.47
+            }
+          ]
+        },
+        {
+          "id": "passport",
+          "label": "Passport",
+          "polygon": [
+            {
+              "x": 60.13,
+              "y": 21.9
+            },
+            {
+              "x": 60.26,
+              "y": 21.69
+            },
+            {
+              "x": 68.17,
+              "y": 18.6
+            },
+            {
+              "x": 68.42,
+              "y": 18.82
+            },
+            {
+              "x": 71.68,
+              "y": 34.97
+            },
+            {
+              "x": 71.67,
+              "y": 35.28
+            },
+            {
+              "x": 71.49,
+              "y": 35.63
+            },
+            {
+              "x": 63.47,
+              "y": 38.87
+            },
+            {
+              "x": 63.2,
+              "y": 38.65
+            },
+            {
+              "x": 60.1,
+              "y": 22.38
+            }
+          ]
+        },
+        {
+          "id": "thermometer",
+          "label": "Thermometer",
+          "polygon": [
+            {
+              "x": 44.44,
+              "y": 78.9
+            },
+            {
+              "x": 45.75,
+              "y": 77.92
+            },
+            {
+              "x": 58.25,
+              "y": 68.31
+            },
+            {
+              "x": 58.39,
+              "y": 68.67
+            },
+            {
+              "x": 58.5,
+              "y": 69.07
+            },
+            {
+              "x": 58.59,
+              "y": 69.48
+            },
+            {
+              "x": 58.63,
+              "y": 69.93
+            },
+            {
+              "x": 46.22,
+              "y": 79.92
+            },
+            {
+              "x": 44.9,
+              "y": 80.9
+            },
+            {
+              "x": 44.78,
+              "y": 80.4
+            }
+          ]
+        },
+        {
+          "id": "needles",
+          "label": "Steel needle case",
+          "polygon": [
+            {
+              "x": 39.23,
+              "y": 24.11
+            },
+            {
+              "x": 40.49,
+              "y": 18.04
+            },
+            {
+              "x": 41.07,
+              "y": 18.18
+            },
+            {
+              "x": 51.13,
+              "y": 22.31
+            },
+            {
+              "x": 51.74,
+              "y": 22.82
+            },
+            {
+              "x": 50.57,
+              "y": 30.78
+            },
+            {
+              "x": 49.96,
+              "y": 30.87
+            },
+            {
+              "x": 46.29,
+              "y": 29.32
+            },
+            {
+              "x": 43.27,
+              "y": 28.69
+            },
+            {
+              "x": 39.91,
+              "y": 26.68
+            }
+          ]
+        },
+        {
+          "id": "bandage",
+          "label": "Roll of bandage",
+          "polygon": [
+            {
+              "x": 81.7,
+              "y": 58.55
+            },
+            {
+              "x": 84.0,
+              "y": 56.31
+            },
+            {
+              "x": 87.17,
+              "y": 56.62
+            },
+            {
+              "x": 88.34,
+              "y": 58.04
+            },
+            {
+              "x": 89.01,
+              "y": 60.23
+            },
+            {
+              "x": 89.0,
+              "y": 64.4
+            },
+            {
+              "x": 88.02,
+              "y": 66.64
+            },
+            {
+              "x": 83.42,
+              "y": 68.36
+            },
+            {
+              "x": 81.59,
+              "y": 66.62
+            },
+            {
+              "x": 80.95,
+              "y": 64.47
+            }
+          ]
+        },
+        {
+          "id": "spectacles",
+          "label": "Spectacles",
+          "polygon": [
+            {
+              "x": 53.23,
+              "y": 47.05
+            },
+            {
+              "x": 54.55,
+              "y": 40.86
+            },
+            {
+              "x": 55.71,
+              "y": 37.82
+            },
+            {
+              "x": 64.66,
+              "y": 42.82
+            },
+            {
+              "x": 63.92,
+              "y": 49.62
+            },
+            {
+              "x": 62.63,
+              "y": 54.37
+            },
+            {
+              "x": 61.83,
+              "y": 54.81
+            },
+            {
+              "x": 60.6,
+              "y": 54.23
+            },
+            {
+              "x": 54.8,
+              "y": 51.38
+            },
+            {
+              "x": 53.67,
+              "y": 50.28
+            }
+          ]
+        },
+        {
+          "id": "fan",
+          "label": "Paper fan",
+          "polygon": [
+            {
+              "x": 9.38,
+              "y": 24.4
+            },
+            {
+              "x": 11.53,
+              "y": 22.51
+            },
+            {
+              "x": 15.32,
+              "y": 22.47
+            },
+            {
+              "x": 16.86,
+              "y": 23.74
+            },
+            {
+              "x": 18.19,
+              "y": 28.68
+            },
+            {
+              "x": 17.92,
+              "y": 32.82
+            },
+            {
+              "x": 16.49,
+              "y": 36.16
+            },
+            {
+              "x": 12.07,
+              "y": 38.05
+            },
+            {
+              "x": 9.08,
+              "y": 36.57
+            },
+            {
+              "x": 7.81,
+              "y": 31.54
+            }
+          ]
+        },
+        {
+          "id": "talcum",
+          "label": "Tin of talcum",
+          "polygon": [
+            {
+              "x": 26.05,
+              "y": 34.62
+            },
+            {
+              "x": 32.54,
+              "y": 28.45
+            },
+            {
+              "x": 33.3,
+              "y": 28.65
+            },
+            {
+              "x": 35.2,
+              "y": 32.63
+            },
+            {
+              "x": 35.53,
+              "y": 34.23
+            },
+            {
+              "x": 35.34,
+              "y": 36.61
+            },
+            {
+              "x": 28.9,
+              "y": 42.82
+            },
+            {
+              "x": 28.13,
+              "y": 42.63
+            },
+            {
+              "x": 26.26,
+              "y": 38.61
+            },
+            {
+              "x": 25.88,
+              "y": 37.49
+            }
+          ]
+        },
+        {
+          "id": "umbrella",
+          "label": "Black umbrella",
+          "polygon": [
+            {
+              "x": 55.47,
+              "y": 83.04
+            },
+            {
+              "x": 56.44,
+              "y": 81.53
+            },
+            {
+              "x": 57.09,
+              "y": 79.36
+            },
+            {
+              "x": 82.21,
+              "y": 72.44
+            },
+            {
+              "x": 87.29,
+              "y": 73.85
+            },
+            {
+              "x": 87.38,
+              "y": 74.8
+            },
+            {
+              "x": 82.87,
+              "y": 77.87
+            },
+            {
+              "x": 57.11,
+              "y": 88.42
+            },
+            {
+              "x": 55.83,
+              "y": 87.64
+            },
+            {
+              "x": 55.08,
+              "y": 85.57
+            }
+          ]
+        },
+        {
+          "id": "bangles",
+          "label": "Glass bangles",
+          "polygon": [
+            {
+              "x": 70.12,
+              "y": 46.75
+            },
+            {
+              "x": 70.64,
+              "y": 42.68
+            },
+            {
+              "x": 73.93,
+              "y": 36.19
+            },
+            {
+              "x": 78.0,
+              "y": 35.79
+            },
+            {
+              "x": 79.92,
+              "y": 38.21
+            },
+            {
+              "x": 80.37,
+              "y": 42.07
+            },
+            {
+              "x": 79.9,
+              "y": 45.69
+            },
+            {
+              "x": 77.24,
+              "y": 51.28
+            },
+            {
+              "x": 73.36,
+              "y": 52.83
+            },
+            {
+              "x": 70.74,
+              "y": 50.56
+            }
+          ]
+        },
+        {
+          "id": "tag",
+          "label": "Luggage label",
+          "polygon": [
+            {
+              "x": 33.05,
+              "y": 59.5
+            },
+            {
+              "x": 33.87,
+              "y": 57.55
+            },
+            {
+              "x": 34.1,
+              "y": 55.23
+            },
+            {
+              "x": 34.23,
+              "y": 54.98
+            },
+            {
+              "x": 34.35,
+              "y": 54.74
+            },
+            {
+              "x": 34.49,
+              "y": 54.51
+            },
+            {
+              "x": 39.35,
+              "y": 49.81
+            },
+            {
+              "x": 47.23,
+              "y": 53.28
+            },
+            {
+              "x": 46.15,
+              "y": 61.96
+            },
+            {
+              "x": 33.19,
+              "y": 59.72
+            }
+          ]
+        },
+        {
+          "id": "conch",
+          "label": "Conch shell",
+          "polygon": [
+            {
+              "x": 85.71,
+              "y": 29.57
+            },
+            {
+              "x": 87.29,
+              "y": 23.32
+            },
+            {
+              "x": 88.75,
+              "y": 21.17
+            },
+            {
+              "x": 92.29,
+              "y": 20.49
+            },
+            {
+              "x": 94.53,
+              "y": 21.22
+            },
+            {
+              "x": 96.12,
+              "y": 25.72
+            },
+            {
+              "x": 95.66,
+              "y": 30.57
+            },
+            {
+              "x": 92.69,
+              "y": 34.59
+            },
+            {
+              "x": 89.1,
+              "y": 35.27
+            },
+            {
+              "x": 84.68,
+              "y": 35.18
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "trunks_done",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/paper.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "showDialogue",
+          "text": "Two trunks, and two lives in them. One belongs to a lady who likes silk. The other belongs to a nurse."
+        },
+        {
+          "type": "showDialogue",
+          "speaker": "Meenakshi Aachi",
+          "text": "My nurse, from the ship. A good girl. She went back to Madras last Sunday, and she must have forgotten her things."
+        },
+        {
+          "type": "addClue",
+          "clueId": "trunks"
+        }
+      ]
+    },
+    {
+      "id": "keeper-note",
+      "type": "note",
+      "title": "The keeper's book",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "book_read",
+          "value": true
+        },
+        {
+          "type": "addClue",
+          "clueId": "keeper-book"
+        }
+      ],
+      "pages": [
+        {
+          "heading": "Orders for the lake",
+          "body": "Lake full, 30 steps. Best January since my father-in-law's time.\n\n~~~ January. Order from the house. Open the low sluice every night after dark, and close it before light. Three steps each night. Nobody in the village is to be told.\n\n(The rest of the date has run. Somebody has put this book down in water.)"
+        },
+        {
+          "heading": "Underneath",
+          "body": "Three steps last night. The fish are going to the deep end.\n\nThree steps. The top of a door is showing. I did not know there was a door.\n\nThree steps. I do not like this. It is the owner's lake, and the owner's order.\n\nMurugan"
+        }
+      ]
+    },
+    {
+      "id": "gauge",
+      "type": "keypad",
+      "title": "The falling lake",
+      "mode": "numeric",
+      "finish": "steel",
+      "solution": "7",
+      "prompt": "Use the keeper's book and the cuts on this post. How many nights has the lake been falling?",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "gauge_done",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/splash.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "showDialogue",
+          "text": "Seven nights. So it began on the 6th, the night after Aachi came home. This lake is not drying up. Somebody is letting it out in the dark."
+        },
+        {
+          "type": "addClue",
+          "clueId": "seven-nights"
+        }
+      ]
+    },
+    {
+      "id": "ghosts",
+      "type": "place",
+      "title": "Where they saw the light",
+      "prompt": "Seven people saw a lamp. Put each name by the night or the year.",
+      "image": "assets/images/sightings.svg",
+      "showScore": true,
+      "wrongText": "The village would not agree with that.",
+      "notes": [
+        "The four nights are all in the week that is just ending.",
+        "Everything they told you is in your journal, under People.",
+        "Mind how high up each lamp was."
+      ],
+      "pieces": [
+        {
+          "id": "sambandam",
+          "label": "Sambandam",
+          "image": "assets/images/people/sambandam.webp"
+        },
+        {
+          "id": "aachi",
+          "label": "Meenakshi Aachi",
+          "image": "assets/images/people/aachi.webp"
+        },
+        {
+          "id": "hale",
+          "label": "Edwin Hale",
+          "image": "assets/images/people/hale.webp"
+        },
+        {
+          "id": "murugan",
+          "label": "Murugan",
+          "image": "assets/images/people/murugan.webp"
+        },
+        {
+          "id": "raghavan",
+          "label": "Dr Raghavan",
+          "image": "assets/images/people/raghavan.webp"
+        },
+        {
+          "id": "thangam",
+          "label": "Thangam",
+          "image": "assets/images/people/thangam.webp"
+        },
+        {
+          "id": "kannappan",
+          "label": "Kannappan",
+          "image": "assets/images/people/kannappan.webp"
+        }
+      ],
+      "places": [
+        {
+          "id": "mon",
+          "label": "Monday night",
+          "x": 44,
+          "y": 27,
+          "answer": "murugan"
+        },
+        {
+          "id": "wed",
+          "label": "Wednesday night",
+          "x": 75,
+          "y": 27,
+          "answer": "kannappan"
+        },
+        {
+          "id": "thu",
+          "label": "Thursday night",
+          "x": 44,
+          "y": 45,
+          "answer": "hale"
+        },
+        {
+          "id": "sat",
+          "label": "Saturday night",
+          "x": 75,
+          "y": 45,
+          "answer": "aachi"
+        },
+        {
+          "id": "y54",
+          "label": "1954",
+          "x": 16,
+          "y": 73,
+          "answer": "thangam"
+        },
+        {
+          "id": "y57",
+          "label": "1957",
+          "x": 44,
+          "y": 82,
+          "answer": "sambandam"
+        },
+        {
+          "id": "y62",
+          "label": "January 1962",
+          "x": 78,
+          "y": 73,
+          "answer": "raghavan"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "ghosts_done",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/paper.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "showDialogue",
+          "text": "Look at that. Four lamps in the tower, all this week. Three lamps on the water, over ten years. The village has two ghosts and has only been counting one."
+        },
+        {
+          "type": "addClue",
+          "clueId": "two-ghosts"
+        }
+      ]
+    },
+    {
+      "id": "cups",
+      "type": "place",
+      "title": "Eight cups",
+      "prompt": "Whose is whose? Look at what each person left beside it.",
+      "image": "assets/images/cups.webp",
+      "showScore": true,
+      "wrongText": "Somebody would be drinking from the wrong cup.",
+      "notes": [
+        "1: a few petals of jasmine beside it.",
+        "2: black tea, no milk, and a shred of pipe tobacco.",
+        "3: empty, and it never held tea. It smells of whisky.",
+        "4: a crumb of yellow wax.",
+        "5: a stub of chalk.",
+        "6: a smear of white ash.",
+        "7: a strand of wet rope.",
+        "8: lake water, right to the brim."
+      ],
+      "pieces": [
+        {
+          "id": "murugan",
+          "label": "Murugan",
+          "image": "assets/images/people/murugan.webp"
+        },
+        {
+          "id": "thangam",
+          "label": "Thangam",
+          "image": "assets/images/people/thangam.webp"
+        },
+        {
+          "id": "aachi",
+          "label": "Meenakshi Aachi",
+          "image": "assets/images/people/aachi.webp"
+        },
+        {
+          "id": "raghavan",
+          "label": "Dr Raghavan",
+          "image": "assets/images/people/raghavan.webp"
+        },
+        {
+          "id": "sambandam",
+          "label": "Sambandam",
+          "image": "assets/images/people/sambandam.webp"
+        },
+        {
+          "id": "hale",
+          "label": "Edwin Hale",
+          "image": "assets/images/people/hale.webp"
+        },
+        {
+          "id": "kannappan",
+          "label": "Kannappan",
+          "image": "assets/images/people/kannappan.webp"
+        },
+        {
+          "id": "nobody",
+          "label": "Nobody you have met"
+        }
+      ],
+      "places": [
+        {
+          "id": "cup-1",
+          "label": "Cup 1",
+          "x": 16.4,
+          "y": 34.1,
+          "answer": "aachi"
+        },
+        {
+          "id": "cup-2",
+          "label": "Cup 2",
+          "x": 39.5,
+          "y": 33.5,
+          "answer": "hale"
+        },
+        {
+          "id": "cup-3",
+          "label": "Cup 3",
+          "x": 61.2,
+          "y": 32.6,
+          "answer": "raghavan"
+        },
+        {
+          "id": "cup-4",
+          "label": "Cup 4",
+          "x": 84.1,
+          "y": 33.9,
+          "answer": "kannappan"
+        },
+        {
+          "id": "cup-5",
+          "label": "Cup 5",
+          "x": 14.2,
+          "y": 70.5,
+          "answer": "thangam"
+        },
+        {
+          "id": "cup-6",
+          "label": "Cup 6",
+          "x": 39.3,
+          "y": 70.3,
+          "answer": "sambandam"
+        },
+        {
+          "id": "cup-7",
+          "label": "Cup 7",
+          "x": 62.3,
+          "y": 69.5,
+          "answer": "murugan"
+        },
+        {
+          "id": "cup-8",
+          "label": "Cup 8",
+          "x": 85.1,
+          "y": 72.8,
+          "answer": "nobody"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "cups_done",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/splash.mp3",
+          "volume": 0.5
+        },
+        {
+          "type": "showDialogue",
+          "text": "Seven people, eight cups. The last one is brim full of lake water, and there are small wet fingermarks on the rim. They are still wet."
+        },
+        {
+          "type": "addClue",
+          "clueId": "eighth-cup"
+        }
+      ]
+    },
+    {
+      "id": "bhogi",
+      "type": "clutter",
+      "title": "What people are burning",
+      "image": "assets/images/bhogi.webp",
+      "prompt": "Tonight you burn what you no longer want. Look quickly.",
+      "targets": [
+        {
+          "id": "cap",
+          "label": "White cap",
+          "polygon": [
+            {
+              "x": 52.0,
+              "y": 34.52
+            },
+            {
+              "x": 53.45,
+              "y": 31.72
+            },
+            {
+              "x": 55.44,
+              "y": 30.4
+            },
+            {
+              "x": 59.98,
+              "y": 31.18
+            },
+            {
+              "x": 62.02,
+              "y": 34.56
+            },
+            {
+              "x": 64.26,
+              "y": 43.2
+            },
+            {
+              "x": 64.05,
+              "y": 46.64
+            },
+            {
+              "x": 53.11,
+              "y": 51.47
+            },
+            {
+              "x": 52.7,
+              "y": 50.93
+            },
+            {
+              "x": 51.45,
+              "y": 42.18
+            }
+          ]
+        },
+        {
+          "id": "broom",
+          "label": "Worn-out broom",
+          "polygon": [
+            {
+              "x": 10.87,
+              "y": 77.03
+            },
+            {
+              "x": 29.01,
+              "y": 66.21
+            },
+            {
+              "x": 29.15,
+              "y": 66.68
+            },
+            {
+              "x": 28.97,
+              "y": 68.27
+            },
+            {
+              "x": 28.33,
+              "y": 70.39
+            },
+            {
+              "x": 27.55,
+              "y": 72.6
+            },
+            {
+              "x": 13.53,
+              "y": 80.66
+            },
+            {
+              "x": 12.31,
+              "y": 79.49
+            },
+            {
+              "x": 11.23,
+              "y": 78.24
+            },
+            {
+              "x": 10.87,
+              "y": 77.53
+            }
+          ]
+        },
+        {
+          "id": "kite",
+          "label": "Red kite",
+          "polygon": [
+            {
+              "x": 72.14,
+              "y": 31.12
+            },
+            {
+              "x": 72.14,
+              "y": 30.9
+            },
+            {
+              "x": 73.32,
+              "y": 19.46
+            },
+            {
+              "x": 73.51,
+              "y": 19.24
+            },
+            {
+              "x": 81.9,
+              "y": 25.14
+            },
+            {
+              "x": 81.97,
+              "y": 25.34
+            },
+            {
+              "x": 85.3,
+              "y": 48.22
+            },
+            {
+              "x": 85.21,
+              "y": 48.6
+            },
+            {
+              "x": 82.49,
+              "y": 47.27
+            },
+            {
+              "x": 81.88,
+              "y": 46.69
+            }
+          ]
+        },
+        {
+          "id": "calendar",
+          "label": "Last year's calendar",
+          "polygon": [
+            {
+              "x": 28.67,
+              "y": 35.45
+            },
+            {
+              "x": 31.42,
+              "y": 19.46
+            },
+            {
+              "x": 39.61,
+              "y": 22.13
+            },
+            {
+              "x": 37.02,
+              "y": 38.25
+            }
+          ]
+        },
+        {
+          "id": "mask",
+          "label": "Clay mask",
+          "polygon": [
+            {
+              "x": 8.41,
+              "y": 47.19
+            },
+            {
+              "x": 9.57,
+              "y": 41.57
+            },
+            {
+              "x": 14.99,
+              "y": 38.48
+            },
+            {
+              "x": 17.66,
+              "y": 40.5
+            },
+            {
+              "x": 19.54,
+              "y": 48.35
+            },
+            {
+              "x": 19.14,
+              "y": 53.93
+            },
+            {
+              "x": 16.99,
+              "y": 58.95
+            },
+            {
+              "x": 15.01,
+              "y": 59.96
+            },
+            {
+              "x": 10.49,
+              "y": 58.18
+            },
+            {
+              "x": 8.64,
+              "y": 53.01
+            }
+          ]
+        },
+        {
+          "id": "telegram",
+          "label": "Telegram",
+          "polygon": [
+            {
+              "x": 60.25,
+              "y": 81.28
+            },
+            {
+              "x": 61.28,
+              "y": 68.22
+            },
+            {
+              "x": 72.61,
+              "y": 71.6
+            },
+            {
+              "x": 71.75,
+              "y": 84.79
+            }
+          ]
+        },
+        {
+          "id": "slate",
+          "label": "School slate",
+          "polygon": [
+            {
+              "x": 39.52,
+              "y": 70.31
+            },
+            {
+              "x": 50.44,
+              "y": 66.22
+            },
+            {
+              "x": 50.68,
+              "y": 66.46
+            },
+            {
+              "x": 52.41,
+              "y": 80.28
+            },
+            {
+              "x": 52.4,
+              "y": 80.51
+            },
+            {
+              "x": 52.27,
+              "y": 80.74
+            },
+            {
+              "x": 41.19,
+              "y": 85.0
+            },
+            {
+              "x": 41.0,
+              "y": 84.92
+            },
+            {
+              "x": 40.94,
+              "y": 84.7
+            },
+            {
+              "x": 39.37,
+              "y": 70.73
+            }
+          ]
+        },
+        {
+          "id": "beads",
+          "label": "String of beads",
+          "polygon": [
+            {
+              "x": 80.9,
+              "y": 57.78
+            },
+            {
+              "x": 82.07,
+              "y": 50.7
+            },
+            {
+              "x": 84.29,
+              "y": 49.16
+            },
+            {
+              "x": 87.77,
+              "y": 49.3
+            },
+            {
+              "x": 90.55,
+              "y": 53.09
+            },
+            {
+              "x": 91.11,
+              "y": 57.27
+            },
+            {
+              "x": 90.18,
+              "y": 60.0
+            },
+            {
+              "x": 87.37,
+              "y": 62.42
+            },
+            {
+              "x": 82.91,
+              "y": 61.96
+            },
+            {
+              "x": 81.25,
+              "y": 60.28
+            }
+          ]
+        },
+        {
+          "id": "slippers",
+          "label": "Old slippers",
+          "polygon": [
+            {
+              "x": 32.27,
+              "y": 50.08
+            },
+            {
+              "x": 35.52,
+              "y": 46.42
+            },
+            {
+              "x": 38.49,
+              "y": 46.34
+            },
+            {
+              "x": 40.19,
+              "y": 48.89
+            },
+            {
+              "x": 42.34,
+              "y": 57.2
+            },
+            {
+              "x": 42.34,
+              "y": 61.52
+            },
+            {
+              "x": 39.06,
+              "y": 65.34
+            },
+            {
+              "x": 34.97,
+              "y": 63.64
+            },
+            {
+              "x": 32.39,
+              "y": 57.51
+            },
+            {
+              "x": 31.75,
+              "y": 52.82
+            }
+          ]
+        },
+        {
+          "id": "trap",
+          "label": "Mousetrap",
+          "polygon": [
+            {
+              "x": 86.36,
+              "y": 78.4
+            },
+            {
+              "x": 87.26,
+              "y": 71.22
+            },
+            {
+              "x": 87.59,
+              "y": 70.98
+            },
+            {
+              "x": 94.69,
+              "y": 74.55
+            },
+            {
+              "x": 95.02,
+              "y": 74.79
+            },
+            {
+              "x": 96.01,
+              "y": 75.69
+            },
+            {
+              "x": 96.08,
+              "y": 75.93
+            },
+            {
+              "x": 95.22,
+              "y": 83.22
+            },
+            {
+              "x": 94.86,
+              "y": 83.41
+            },
+            {
+              "x": 86.42,
+              "y": 78.64
+            }
+          ]
+        },
+        {
+          "id": "bowl",
+          "label": "Wooden bowl",
+          "polygon": [
+            {
+              "x": 44.53,
+              "y": 18.17
+            },
+            {
+              "x": 46.0,
+              "y": 14.38
+            },
+            {
+              "x": 47.21,
+              "y": 13.19
+            },
+            {
+              "x": 51.83,
+              "y": 13.68
+            },
+            {
+              "x": 53.4,
+              "y": 15.89
+            },
+            {
+              "x": 54.25,
+              "y": 21.6
+            },
+            {
+              "x": 52.84,
+              "y": 26.7
+            },
+            {
+              "x": 50.56,
+              "y": 28.02
+            },
+            {
+              "x": 45.27,
+              "y": 25.64
+            },
+            {
+              "x": 44.39,
+              "y": 23.05
+            }
+          ]
+        },
+        {
+          "id": "card",
+          "label": "Playing card",
+          "polygon": [
+            {
+              "x": 59.62,
+              "y": 18.36
+            },
+            {
+              "x": 64.5,
+              "y": 15.61
+            },
+            {
+              "x": 67.13,
+              "y": 24.55
+            },
+            {
+              "x": 62.23,
+              "y": 27.36
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "fire_done",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/match.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "showDialogue",
+          "text": "Brooms, slippers, last year. And one thing nobody throws away by accident: a nurse's cap, starched and folded."
+        },
+        {
+          "type": "addClue",
+          "clueId": "cap"
+        }
+      ]
+    },
+    {
+      "id": "chain",
+      "type": "dial",
+      "title": "The boat chain",
+      "prompt": "Three rings of brass, green with lake water. Selvam has told you the order.",
+      "rings": [
+        [
+          "lotus",
+          "moon",
+          "serpent",
+          "fish",
+          "turtle",
+          "crocodile"
+        ],
+        [
+          "turtle",
+          "crocodile",
+          "lotus",
+          "moon",
+          "serpent",
+          "fish"
+        ],
+        [
+          "moon",
+          "serpent",
+          "fish",
+          "turtle",
+          "crocodile",
+          "lotus"
+        ]
+      ],
+      "solution": [
+        "turtle",
+        "fish",
+        "crocodile"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "chain_done",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/unlock.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "showDialogue",
+          "speaker": "Selvam",
+          "text": "You listened! Nobody ever listens to that part."
+        }
+      ]
+    },
+    {
+      "id": "gate-lock",
+      "type": "keypad",
+      "title": "The temple door",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "3142",
+      "prompt": "Four numbers. Something above the door is counting on its fingers.",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "gate_open",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/stone.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "showDialogue",
+          "text": "The door swings in without a sound. Hinges that have been under water for six hundred years ought to scream. Somebody has oiled them."
+        },
+        {
+          "type": "addClue",
+          "clueId": "gate-open"
+        }
+      ]
+    },
+    {
+      "id": "thousand",
+      "type": "keypad",
+      "title": "The hall of a thousand pillars",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "999",
+      "prompt": "The stone shows the plan of the hall: 27 rows, with 37 pillars in each. How many pillars are there?",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "count_done",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/stone.mp3",
+          "volume": 0.5
+        },
+        {
+          "type": "showDialogue",
+          "text": "Nine hundred and ninety-nine. One short. The slab sinks a finger's width, and a drawer of stone slides out of its side. There is a mallet in it."
+        },
+        {
+          "type": "giveItem",
+          "itemId": "mallet"
+        },
+        {
+          "type": "addClue",
+          "clueId": "one-missing"
+        }
+      ]
+    },
+    {
+      "id": "silt",
+      "type": "clutter",
+      "title": "What the lake kept",
+      "image": "assets/images/silt.webp",
+      "prompt": "Ten years of mud, and one week of visitors. Find everything on the list.",
+      "targets": [
+        {
+          "id": "notebook",
+          "label": "Survey notebook",
+          "polygon": [
+            {
+              "x": 31.68,
+              "y": 35.74
+            },
+            {
+              "x": 31.94,
+              "y": 33.15
+            },
+            {
+              "x": 32.19,
+              "y": 31.78
+            },
+            {
+              "x": 34.75,
+              "y": 17.52
+            },
+            {
+              "x": 35.03,
+              "y": 17.25
+            },
+            {
+              "x": 44.03,
+              "y": 20.24
+            },
+            {
+              "x": 44.24,
+              "y": 21.24
+            },
+            {
+              "x": 41.39,
+              "y": 39.56
+            },
+            {
+              "x": 41.1,
+              "y": 39.84
+            },
+            {
+              "x": 31.95,
+              "y": 36.7
+            }
+          ]
+        },
+        {
+          "id": "camera",
+          "label": "Camera",
+          "polygon": [
+            {
+              "x": 75.54,
+              "y": 27.18
+            },
+            {
+              "x": 77.42,
+              "y": 25.85
+            },
+            {
+              "x": 82.21,
+              "y": 24.44
+            },
+            {
+              "x": 84.15,
+              "y": 24.8
+            },
+            {
+              "x": 86.04,
+              "y": 32.42
+            },
+            {
+              "x": 86.11,
+              "y": 33.27
+            },
+            {
+              "x": 84.87,
+              "y": 35.61
+            },
+            {
+              "x": 77.05,
+              "y": 40.03
+            },
+            {
+              "x": 76.26,
+              "y": 39.51
+            },
+            {
+              "x": 74.48,
+              "y": 33.72
+            }
+          ]
+        },
+        {
+          "id": "trowel",
+          "label": "Trowel",
+          "polygon": [
+            {
+              "x": 48.36,
+              "y": 63.55
+            },
+            {
+              "x": 48.36,
+              "y": 63.49
+            },
+            {
+              "x": 54.62,
+              "y": 66.27
+            },
+            {
+              "x": 62.88,
+              "y": 77.76
+            },
+            {
+              "x": 62.73,
+              "y": 78.25
+            },
+            {
+              "x": 62.56,
+              "y": 78.77
+            },
+            {
+              "x": 62.37,
+              "y": 79.29
+            },
+            {
+              "x": 62.23,
+              "y": 79.69
+            },
+            {
+              "x": 62.17,
+              "y": 79.84
+            },
+            {
+              "x": 52.46,
+              "y": 72.41
+            }
+          ]
+        },
+        {
+          "id": "tape",
+          "label": "Measuring tape",
+          "polygon": [
+            {
+              "x": 15.78,
+              "y": 62.63
+            },
+            {
+              "x": 16.07,
+              "y": 58.36
+            },
+            {
+              "x": 17.01,
+              "y": 56.34
+            },
+            {
+              "x": 18.37,
+              "y": 55.31
+            },
+            {
+              "x": 21.57,
+              "y": 55.54
+            },
+            {
+              "x": 28.64,
+              "y": 62.27
+            },
+            {
+              "x": 28.79,
+              "y": 62.7
+            },
+            {
+              "x": 21.41,
+              "y": 67.01
+            },
+            {
+              "x": 17.54,
+              "y": 66.68
+            },
+            {
+              "x": 16.25,
+              "y": 64.91
+            }
+          ]
+        },
+        {
+          "id": "bottle",
+          "label": "Green bottle",
+          "polygon": [
+            {
+              "x": 63.34,
+              "y": 68.76
+            },
+            {
+              "x": 64.53,
+              "y": 67.24
+            },
+            {
+              "x": 69.12,
+              "y": 71.39
+            },
+            {
+              "x": 70.1,
+              "y": 73.4
+            },
+            {
+              "x": 72.11,
+              "y": 80.34
+            },
+            {
+              "x": 71.98,
+              "y": 81.44
+            },
+            {
+              "x": 69.93,
+              "y": 83.96
+            },
+            {
+              "x": 69.49,
+              "y": 83.64
+            },
+            {
+              "x": 65.52,
+              "y": 78.74
+            },
+            {
+              "x": 64.73,
+              "y": 74.67
+            }
+          ]
+        },
+        {
+          "id": "boat",
+          "label": "Toy boat",
+          "polygon": [
+            {
+              "x": 54.43,
+              "y": 25.25
+            },
+            {
+              "x": 56.13,
+              "y": 20.09
+            },
+            {
+              "x": 59.68,
+              "y": 17.63
+            },
+            {
+              "x": 65.6,
+              "y": 16.25
+            },
+            {
+              "x": 68.47,
+              "y": 18.36
+            },
+            {
+              "x": 67.75,
+              "y": 21.07
+            },
+            {
+              "x": 64.46,
+              "y": 26.33
+            },
+            {
+              "x": 62.36,
+              "y": 27.5
+            },
+            {
+              "x": 57.16,
+              "y": 28.22
+            },
+            {
+              "x": 54.8,
+              "y": 27.09
+            }
+          ]
+        },
+        {
+          "id": "hairpin",
+          "label": "Gold hairpin",
+          "polygon": [
+            {
+              "x": 38.12,
+              "y": 55.24
+            },
+            {
+              "x": 50.04,
+              "y": 43.37
+            },
+            {
+              "x": 50.75,
+              "y": 43.18
+            },
+            {
+              "x": 51.19,
+              "y": 43.48
+            },
+            {
+              "x": 51.64,
+              "y": 44.54
+            },
+            {
+              "x": 51.69,
+              "y": 45.06
+            },
+            {
+              "x": 51.59,
+              "y": 45.99
+            },
+            {
+              "x": 51.08,
+              "y": 46.95
+            },
+            {
+              "x": 45.31,
+              "y": 52.37
+            },
+            {
+              "x": 38.94,
+              "y": 58.01
+            }
+          ]
+        },
+        {
+          "id": "coin",
+          "label": "Square coin",
+          "polygon": [
+            {
+              "x": 63.08,
+              "y": 47.0
+            },
+            {
+              "x": 63.19,
+              "y": 46.77
+            },
+            {
+              "x": 67.81,
+              "y": 44.08
+            },
+            {
+              "x": 68.09,
+              "y": 44.21
+            },
+            {
+              "x": 69.84,
+              "y": 50.94
+            },
+            {
+              "x": 69.86,
+              "y": 51.3
+            },
+            {
+              "x": 69.75,
+              "y": 51.47
+            },
+            {
+              "x": 65.11,
+              "y": 54.2
+            },
+            {
+              "x": 64.84,
+              "y": 54.07
+            },
+            {
+              "x": 63.11,
+              "y": 47.28
+            }
+          ]
+        },
+        {
+          "id": "compass",
+          "label": "Compass",
+          "polygon": [
+            {
+              "x": 28.89,
+              "y": 70.22
+            },
+            {
+              "x": 29.18,
+              "y": 68.68
+            },
+            {
+              "x": 30.77,
+              "y": 67.1
+            },
+            {
+              "x": 34.74,
+              "y": 68.33
+            },
+            {
+              "x": 35.55,
+              "y": 70.38
+            },
+            {
+              "x": 36.07,
+              "y": 81.2
+            },
+            {
+              "x": 33.93,
+              "y": 86.05
+            },
+            {
+              "x": 33.21,
+              "y": 86.68
+            },
+            {
+              "x": 30.64,
+              "y": 85.88
+            },
+            {
+              "x": 29.13,
+              "y": 79.93
+            }
+          ]
+        },
+        {
+          "id": "padlock",
+          "label": "Padlock",
+          "polygon": [
+            {
+              "x": 20.15,
+              "y": 20.37
+            },
+            {
+              "x": 20.48,
+              "y": 18.84
+            },
+            {
+              "x": 21.53,
+              "y": 17.79
+            },
+            {
+              "x": 24.38,
+              "y": 18.49
+            },
+            {
+              "x": 25.6,
+              "y": 21.96
+            },
+            {
+              "x": 26.33,
+              "y": 27.11
+            },
+            {
+              "x": 26.08,
+              "y": 28.14
+            },
+            {
+              "x": 21.94,
+              "y": 29.69
+            },
+            {
+              "x": 21.24,
+              "y": 29.02
+            },
+            {
+              "x": 20.53,
+              "y": 25.64
+            }
+          ]
+        },
+        {
+          "id": "torch",
+          "label": "Torch",
+          "polygon": [
+            {
+              "x": 81.32,
+              "y": 66.78
+            },
+            {
+              "x": 91.15,
+              "y": 54.99
+            },
+            {
+              "x": 93.84,
+              "y": 52.72
+            },
+            {
+              "x": 95.01,
+              "y": 53.04
+            },
+            {
+              "x": 96.54,
+              "y": 56.13
+            },
+            {
+              "x": 96.48,
+              "y": 59.37
+            },
+            {
+              "x": 94.03,
+              "y": 64.15
+            },
+            {
+              "x": 83.12,
+              "y": 71.6
+            },
+            {
+              "x": 82.05,
+              "y": 70.57
+            },
+            {
+              "x": 81.24,
+              "y": 68.14
+            }
+          ]
+        },
+        {
+          "id": "bell",
+          "label": "Brass bell",
+          "polygon": [
+            {
+              "x": 51.06,
+              "y": 46.37
+            },
+            {
+              "x": 51.22,
+              "y": 32.26
+            },
+            {
+              "x": 51.33,
+              "y": 31.44
+            },
+            {
+              "x": 51.94,
+              "y": 30.58
+            },
+            {
+              "x": 52.7,
+              "y": 30.73
+            },
+            {
+              "x": 54.85,
+              "y": 31.3
+            },
+            {
+              "x": 58.95,
+              "y": 42.95
+            },
+            {
+              "x": 58.16,
+              "y": 44.03
+            },
+            {
+              "x": 55.05,
+              "y": 45.97
+            },
+            {
+              "x": 51.34,
+              "y": 46.56
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "silt_done",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/paper.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "giveItem",
+          "itemId": "numbers"
+        },
+        {
+          "type": "showDialogue",
+          "text": "A field notebook, February 1953. Most of it is porridge, but one page of old Tamil numbers is still clear. You keep it."
+        },
+        {
+          "type": "addClue",
+          "clueId": "survey"
+        },
+        {
+          "type": "showDialogue",
+          "text": "The hairpin was on top of the mud, not under it. Gold does not float. It was dropped here this week."
+        },
+        {
+          "type": "addClue",
+          "clueId": "hairpin"
+        }
+      ]
+    },
+    {
+      "id": "singing",
+      "type": "tones",
+      "title": "The singing pillars",
+      "prompt": "Five stone pillars and five carved dancers. The first dancer is the heaviest, and each one after is lighter than the last.",
+      "pillars": [
+        {
+          "id": "p1",
+          "label": "First",
+          "hz": 164.8,
+          "size": 1
+        },
+        {
+          "id": "p2",
+          "label": "Second",
+          "hz": 293.7,
+          "size": 0.22
+        },
+        {
+          "id": "p3",
+          "label": "Third",
+          "hz": 196,
+          "size": 0.72
+        },
+        {
+          "id": "p4",
+          "label": "Fourth",
+          "hz": 349.2,
+          "size": 0
+        },
+        {
+          "id": "p5",
+          "label": "Fifth",
+          "hz": 246.9,
+          "size": 0.46
+        }
+      ],
+      "solution": [
+        "p1",
+        "p3",
+        "p5",
+        "p2",
+        "p4"
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "stones_done",
+          "value": true
+        },
+        {
+          "type": "setFlag",
+          "flag": "hall_open",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/stone.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "showDialogue",
+          "text": "The last note does not stop. It goes into the floor and along the hall, and at the far end the stone door grinds aside."
+        }
+      ]
+    },
+    {
+      "id": "mud",
+      "type": "place",
+      "title": "Five sets of footprints",
+      "prompt": "Who has been walking in here? Match each set to somebody. Three names are left over.",
+      "showScore": true,
+      "wrongText": "Compare the shoes on the veranda steps.",
+      "notes": [
+        "Set 1: heavy, with rows of round nail heads.",
+        "Set 2: a criss-cross pattern, like a lorry tyre.",
+        "Set 3: smooth town soles. The left heel is worn right down.",
+        "Set 4: thin canvas soles, one patched. They go everywhere, as if looking for something.",
+        "Set 5: flat rubber soles, narrow, with neat short steps. Made yesterday."
+      ],
+      "pieces": [
+        {
+          "id": "sambandam",
+          "label": "Sambandam",
+          "image": "assets/images/people/sambandam.webp"
+        },
+        {
+          "id": "thangam",
+          "label": "Thangam",
+          "image": "assets/images/people/thangam.webp"
+        },
+        {
+          "id": "nurse",
+          "label": "The nurse"
+        },
+        {
+          "id": "murugan",
+          "label": "Murugan",
+          "image": "assets/images/people/murugan.webp"
+        },
+        {
+          "id": "kannappan",
+          "label": "Kannappan",
+          "image": "assets/images/people/kannappan.webp"
+        },
+        {
+          "id": "hale",
+          "label": "Edwin Hale",
+          "image": "assets/images/people/hale.webp"
+        },
+        {
+          "id": "aachi",
+          "label": "Meenakshi Aachi",
+          "image": "assets/images/people/aachi.webp"
+        },
+        {
+          "id": "raghavan",
+          "label": "Dr Raghavan",
+          "image": "assets/images/people/raghavan.webp"
+        }
+      ],
+      "places": [
+        {
+          "id": "set-1",
+          "label": "Set 1",
+          "x": 20,
+          "y": 30,
+          "answer": "hale"
+        },
+        {
+          "id": "set-2",
+          "label": "Set 2",
+          "x": 50,
+          "y": 30,
+          "answer": "murugan"
+        },
+        {
+          "id": "set-3",
+          "label": "Set 3",
+          "x": 80,
+          "y": 30,
+          "answer": "raghavan"
+        },
+        {
+          "id": "set-4",
+          "label": "Set 4",
+          "x": 33,
+          "y": 72,
+          "answer": "thangam"
+        },
+        {
+          "id": "set-5",
+          "label": "Set 5",
+          "x": 67,
+          "y": 72,
+          "answer": "nurse"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "prints_done",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/paper.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "showDialogue",
+          "text": "The flat white shoes from the second trunk. The nurse went back to Madras a week ago. She was standing here yesterday."
+        },
+        {
+          "type": "addClue",
+          "clueId": "nurse-print"
+        },
+        {
+          "type": "showDialogue",
+          "text": "And there is a sixth set. Small, bare and wet. They go in. None of them come out."
+        },
+        {
+          "type": "addClue",
+          "clueId": "sixth"
+        }
+      ]
+    },
+    {
+      "id": "square",
+      "type": "place",
+      "title": "The number stones",
+      "bigPictures": true,
+      "prompt": "Four stones are missing. Every row and every column must come to fifteen. Two of these belong somewhere else.",
+      "image": "assets/images/square.webp",
+      "showScore": true,
+      "wrongText": "Something heavy shifts behind the wall, and settles again.",
+      "pieces": [
+        {
+          "id": "three",
+          "label": "A",
+          "image": "assets/images/num-3.webp"
+        },
+        {
+          "id": "six",
+          "label": "B",
+          "image": "assets/images/num-6.webp"
+        },
+        {
+          "id": "nine",
+          "label": "C",
+          "image": "assets/images/num-9.webp"
+        },
+        {
+          "id": "eight",
+          "label": "D",
+          "image": "assets/images/num-8.webp"
+        },
+        {
+          "id": "five",
+          "label": "E",
+          "image": "assets/images/num-5.webp"
+        },
+        {
+          "id": "seven",
+          "label": "F",
+          "image": "assets/images/num-7.webp"
+        }
+      ],
+      "places": [
+        {
+          "id": "sq-2",
+          "label": "",
+          "x": 50.0,
+          "y": 27.3,
+          "answer": "seven"
+        },
+        {
+          "id": "sq-4",
+          "label": "",
+          "x": 37.2,
+          "y": 50.0,
+          "answer": "nine"
+        },
+        {
+          "id": "sq-8",
+          "label": "",
+          "x": 50.0,
+          "y": 72.7,
+          "answer": "three"
+        },
+        {
+          "id": "sq-9",
+          "label": "",
+          "x": 64.1,
+          "y": 75.0,
+          "answer": "eight"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "wall_open",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/stone.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "showDialogue",
+          "text": "Fifteen, whichever way you count it. The whole wall sinks into the floor. Behind it is the sound of water, a lot of it, a long way down."
+        },
+        {
+          "type": "addClue",
+          "clueId": "not-asleep"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "veranda",
+      "name": "Lake house veranda",
+      "kind": "room",
+      "nav": {
+        "left": "bonfire",
+        "right": "hall"
+      },
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.12,
+        "dust": 0.35
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Room",
+          "depth": "background",
+          "src": "assets/images/veranda-bg.webp",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "things",
+          "name": "Furniture",
+          "depth": "midground",
+          "src": "assets/images/veranda-mid.webp",
+          "parallax": 14,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "near",
+          "name": "Pillars",
+          "depth": "foreground",
+          "src": "assets/images/veranda-fg.webp",
+          "parallax": 34,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "bag",
+          "label": "Your bag",
+          "polygon": [
+            {
+              "x": 58.33,
+              "y": 91.01
+            },
+            {
+              "x": 58.57,
+              "y": 90.63
+            },
+            {
+              "x": 60.23,
+              "y": 89.62
+            },
+            {
+              "x": 66.52,
+              "y": 87.86
+            },
+            {
+              "x": 67.96,
+              "y": 87.71
+            },
+            {
+              "x": 68.9,
+              "y": 88.78
+            },
+            {
+              "x": 68.88,
+              "y": 95.02
+            },
+            {
+              "x": 68.35,
+              "y": 95.76
+            },
+            {
+              "x": 59.37,
+              "y": 98.9
+            },
+            {
+              "x": 58.31,
+              "y": 97.77
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "bag_open",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "bag_open",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/unlock.mp3",
+                  "volume": 0.4
+                },
+                {
+                  "type": "giveItem",
+                  "itemId": "letter"
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "letter",
+                  "quiet": true
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "letter-note"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "letter-note"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "aachi",
+          "label": "Meenakshi Aachi",
+          "polygon": [
+            {
+              "x": 32.31,
+              "y": 54.13
+            },
+            {
+              "x": 32.59,
+              "y": 53.55
+            },
+            {
+              "x": 40.81,
+              "y": 53.29
+            },
+            {
+              "x": 50.19,
+              "y": 66.39
+            },
+            {
+              "x": 49.55,
+              "y": 81.62
+            },
+            {
+              "x": 48.37,
+              "y": 82.59
+            },
+            {
+              "x": 41.82,
+              "y": 84.16
+            },
+            {
+              "x": 32.92,
+              "y": 85.2
+            },
+            {
+              "x": 32.6,
+              "y": 81.53
+            },
+            {
+              "x": 32.35,
+              "y": 66.41
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_aachi",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "heard_aachi",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Meenakshi Aachi",
+                  "text": "I would have known you anywhere, detective. Nobody else in this village walks as if the ground owed them an answer."
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "She takes your hand to welcome you. Two fingers settle on the inside of your wrist and stay there a moment. Her hair is full of fresh jasmine."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Meenakshi Aachi",
+                  "text": "A ghost! I ask you. Last night, Saturday, I saw it from my own bedroom. I looked up and there it was, above the trees. Marsh gas, I am sure."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "welcome"
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "light-aachi"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "trunks_done",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Meenakshi Aachi",
+                  "text": "You will want to look at everything. My trunks are there. I have nothing to hide, and nothing put away either."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lantern_taken",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Meenakshi Aachi",
+                  "text": "There is a lantern in the hall. I filled it for you. Take it, and look at every lock in that temple."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Meenakshi Aachi",
+                  "text": "The others are at the fire. Do be careful out there. And tell me what you open, won't you? The moment you open it."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "trunks",
+          "label": "Two trunks",
+          "polygon": [
+            {
+              "x": 75.39,
+              "y": 68.57
+            },
+            {
+              "x": 75.66,
+              "y": 67.36
+            },
+            {
+              "x": 87.83,
+              "y": 68.06
+            },
+            {
+              "x": 88.85,
+              "y": 68.29
+            },
+            {
+              "x": 100,
+              "y": 81.15
+            },
+            {
+              "x": 100,
+              "y": 81.96
+            },
+            {
+              "x": 100,
+              "y": 88.45
+            },
+            {
+              "x": 100,
+              "y": 88.77
+            },
+            {
+              "x": 76.24,
+              "y": 84.27
+            },
+            {
+              "x": 75.26,
+              "y": 80.85
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "trunks_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "One trunk for a lady and one for her nurse. The nurse went home without hers."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "luggage"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "shoes",
+          "label": "Row of shoes",
+          "polygon": [
+            {
+              "x": 0,
+              "y": 98.45
+            },
+            {
+              "x": 0,
+              "y": 86.18
+            },
+            {
+              "x": 0,
+              "y": 84.95
+            },
+            {
+              "x": 3.74,
+              "y": 84.58
+            },
+            {
+              "x": 34.67,
+              "y": 89.54
+            },
+            {
+              "x": 35.17,
+              "y": 94.58
+            },
+            {
+              "x": 34.02,
+              "y": 97.53
+            },
+            {
+              "x": 25.64,
+              "y": 99.13
+            },
+            {
+              "x": 6.47,
+              "y": 100
+            },
+            {
+              "x": 0,
+              "y": 100
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Everybody leaves their shoes on the steps. Hale's heavy boots, full of nails. Murugan's sandals, cut from a lorry tyre. Dr Raghavan's black town shoes, with the left heel worn right down. Thangam's canvas ones, patched at the toe."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "oars",
+          "label": "Two oars",
+          "polygon": [
+            {
+              "x": 24.59,
+              "y": 66.95
+            },
+            {
+              "x": 24.8,
+              "y": 34.13
+            },
+            {
+              "x": 25.11,
+              "y": 34.05
+            },
+            {
+              "x": 33.1,
+              "y": 34.02
+            },
+            {
+              "x": 33.56,
+              "y": 34.13
+            },
+            {
+              "x": 33.45,
+              "y": 66.9
+            },
+            {
+              "x": 33.05,
+              "y": 78.19
+            },
+            {
+              "x": 32.88,
+              "y": 78.46
+            },
+            {
+              "x": 25.04,
+              "y": 78.49
+            },
+            {
+              "x": 24.86,
+              "y": 78.23
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Painted by somebody young. A turtle, a fish, a lotus, a serpent, a moon, and a crocodile with far too many teeth."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "window",
+          "label": "Window",
+          "polygon": [
+            {
+              "x": 8.97,
+              "y": 25.66
+            },
+            {
+              "x": 9.22,
+              "y": 25.3
+            },
+            {
+              "x": 23.78,
+              "y": 25.3
+            },
+            {
+              "x": 24.28,
+              "y": 25.63
+            },
+            {
+              "x": 24.39,
+              "y": 25.98
+            },
+            {
+              "x": 24.66,
+              "y": 55.23
+            },
+            {
+              "x": 24.51,
+              "y": 55.6
+            },
+            {
+              "x": 24.07,
+              "y": 55.82
+            },
+            {
+              "x": 9.68,
+              "y": 55.82
+            },
+            {
+              "x": 9.43,
+              "y": 55.45
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It rained every day until Christmas. The wells are full and the fields are shining. Only the lake is going down."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "house-door",
+          "label": "Door to the hall",
+          "polygon": [
+            {
+              "x": 56.11,
+              "y": 23.75
+            },
+            {
+              "x": 56.66,
+              "y": 21.93
+            },
+            {
+              "x": 79.76,
+              "y": 21.93
+            },
+            {
+              "x": 80.06,
+              "y": 22.89
+            },
+            {
+              "x": 77.56,
+              "y": 74.25
+            },
+            {
+              "x": 77.25,
+              "y": 74.79
+            },
+            {
+              "x": 75.84,
+              "y": 74.98
+            },
+            {
+              "x": 59.68,
+              "y": 74.98
+            },
+            {
+              "x": 58.08,
+              "y": 74.79
+            },
+            {
+              "x": 57.6,
+              "y": 73.5
+            }
+          ],
+          "cursor": "navigate",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/door-open.mp3",
+                  "volume": 0.4
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "hall"
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        }
+      ],
+      "onEnter": []
+    },
+    {
+      "id": "hall",
+      "name": "Lake house hall",
+      "kind": "room",
+      "nav": {
+        "left": "veranda"
+      },
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.12,
+        "dust": 0.35
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Room",
+          "depth": "background",
+          "src": "assets/images/hall-bg.webp",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "things",
+          "name": "Furniture",
+          "depth": "midground",
+          "src": "assets/images/hall-mid.webp",
+          "parallax": 14,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "near",
+          "name": "Pillars",
+          "depth": "foreground",
+          "src": "assets/images/hall-fg.webp",
+          "parallax": 34,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "bedroom",
+          "label": "Bedroom door",
+          "polygon": [
+            {
+              "x": 77.8,
+              "y": 29.47
+            },
+            {
+              "x": 78.04,
+              "y": 28.53
+            },
+            {
+              "x": 79.17,
+              "y": 27.73
+            },
+            {
+              "x": 99.57,
+              "y": 27.73
+            },
+            {
+              "x": 99.96,
+              "y": 28.67
+            },
+            {
+              "x": 97.48,
+              "y": 78.71
+            },
+            {
+              "x": 95.81,
+              "y": 79.41
+            },
+            {
+              "x": 82.11,
+              "y": 79.41
+            },
+            {
+              "x": 80.36,
+              "y": 79.23
+            },
+            {
+              "x": 79.33,
+              "y": 77.87
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/locked.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Meenakshi Aachi",
+                  "text": "That is my room, detective. It is a terrible mess. Another time."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "keepers-book",
+          "label": "The keeper's book",
+          "polygon": [
+            {
+              "x": 39.54,
+              "y": 64.25
+            },
+            {
+              "x": 39.79,
+              "y": 63.81
+            },
+            {
+              "x": 52.73,
+              "y": 63.53
+            },
+            {
+              "x": 53.84,
+              "y": 68.86
+            },
+            {
+              "x": 53.87,
+              "y": 68.99
+            },
+            {
+              "x": 53.87,
+              "y": 69.25
+            },
+            {
+              "x": 53.77,
+              "y": 69.44
+            },
+            {
+              "x": 39.78,
+              "y": 69.77
+            },
+            {
+              "x": 39.68,
+              "y": 69.66
+            },
+            {
+              "x": 39.52,
+              "y": 64.61
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "keeper-note"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "lantern",
+          "label": "Lantern",
+          "polygon": [
+            {
+              "x": 78.08,
+              "y": 69.86
+            },
+            {
+              "x": 78.11,
+              "y": 60.77
+            },
+            {
+              "x": 79.35,
+              "y": 57.03
+            },
+            {
+              "x": 81.87,
+              "y": 56.56
+            },
+            {
+              "x": 82.56,
+              "y": 57.36
+            },
+            {
+              "x": 83.63,
+              "y": 61.44
+            },
+            {
+              "x": 83.57,
+              "y": 71.04
+            },
+            {
+              "x": 83.22,
+              "y": 71.45
+            },
+            {
+              "x": 79.41,
+              "y": 71.4
+            },
+            {
+              "x": 78.42,
+              "y": 70.71
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lantern_taken",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "lantern_taken",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/brass.mp3",
+                  "volume": 0.4
+                },
+                {
+                  "type": "giveItem",
+                  "itemId": "lantern"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You have already lit your lantern from this one."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "painting",
+          "label": "Painting of the lake",
+          "polygon": [
+            {
+              "x": 40.05,
+              "y": 23.04
+            },
+            {
+              "x": 40.33,
+              "y": 22.53
+            },
+            {
+              "x": 58.52,
+              "y": 22.53
+            },
+            {
+              "x": 58.8,
+              "y": 23.04
+            },
+            {
+              "x": 58.77,
+              "y": 44.13
+            },
+            {
+              "x": 58.61,
+              "y": 44.54
+            },
+            {
+              "x": 58.47,
+              "y": 44.64
+            },
+            {
+              "x": 40.39,
+              "y": 44.64
+            },
+            {
+              "x": 40.25,
+              "y": 44.54
+            },
+            {
+              "x": 40.08,
+              "y": 44.13
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "ghosts_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "One lamp high in the tower, for a week. One lamp low on the water, for ten years."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_murugan",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_kannappan",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_hale",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_thangam",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_sambandam",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_raghavan",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_aachi",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "ghosts"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The lake and the tower, before the war. It would be useful for working out who saw the light, and where. Talk to all seven of them first: Aachi here, and six people at the fire."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "wedding",
+          "label": "Wedding photograph",
+          "polygon": [
+            {
+              "x": 65.47,
+              "y": 42.58
+            },
+            {
+              "x": 65.5,
+              "y": 24.61
+            },
+            {
+              "x": 65.56,
+              "y": 24.37
+            },
+            {
+              "x": 65.91,
+              "y": 23.91
+            },
+            {
+              "x": 74.44,
+              "y": 23.91
+            },
+            {
+              "x": 74.77,
+              "y": 24.51
+            },
+            {
+              "x": 74.72,
+              "y": 42.56
+            },
+            {
+              "x": 74.49,
+              "y": 43.08
+            },
+            {
+              "x": 74.29,
+              "y": 43.19
+            },
+            {
+              "x": 65.81,
+              "y": 43.19
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A wedding, 1921. The guests are up to their ears in jasmine. The bride is wearing roses."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "bride"
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "sheet",
+          "label": "Somebody under a sheet",
+          "polygon": [
+            {
+              "x": 10.14,
+              "y": 75.86
+            },
+            {
+              "x": 13.51,
+              "y": 61.23
+            },
+            {
+              "x": 16.46,
+              "y": 57.25
+            },
+            {
+              "x": 19.0,
+              "y": 59.82
+            },
+            {
+              "x": 23.52,
+              "y": 75.11
+            },
+            {
+              "x": 23.62,
+              "y": 86.61
+            },
+            {
+              "x": 21.45,
+              "y": 89.3
+            },
+            {
+              "x": 17.22,
+              "y": 90.97
+            },
+            {
+              "x": 12.25,
+              "y": 91.08
+            },
+            {
+              "x": 10.14,
+              "y": 89.41
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "sheet_seen",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "sheet_seen",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You say good evening. It does not answer. You say it again, and lift the corner."
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "A chair. It is only a chair with a dust sheet on it."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A chair with a dust sheet on it. You are almost sure it was nearer the wall."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "hall-clock",
+          "label": "Wall clock",
+          "polygon": [
+            {
+              "x": 23.93,
+              "y": 25.53
+            },
+            {
+              "x": 25.59,
+              "y": 23.08
+            },
+            {
+              "x": 26.72,
+              "y": 22.9
+            },
+            {
+              "x": 29.44,
+              "y": 24.72
+            },
+            {
+              "x": 30.21,
+              "y": 27.53
+            },
+            {
+              "x": 30.03,
+              "y": 30.8
+            },
+            {
+              "x": 29.18,
+              "y": 32.78
+            },
+            {
+              "x": 27.9,
+              "y": 33.73
+            },
+            {
+              "x": 24.89,
+              "y": 32.95
+            },
+            {
+              "x": 23.73,
+              "y": 30.18
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Twenty to seven. The moon will be up at nine."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        }
+      ],
+      "onEnter": []
+    },
+    {
+      "id": "bonfire",
+      "name": "The Bhogi fire",
+      "kind": "room",
+      "nav": {
+        "left": "bank",
+        "right": "veranda"
+      },
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.05,
+        "dust": 0.12
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Scene",
+          "depth": "background",
+          "src": "assets/images/bonfire.webp",
+          "parallax": 7,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "house",
+          "label": "The lake house",
+          "polygon": [
+            {
+              "x": 68.98,
+              "y": 46.08
+            },
+            {
+              "x": 69.28,
+              "y": 26.75
+            },
+            {
+              "x": 69.34,
+              "y": 25.39
+            },
+            {
+              "x": 78.78,
+              "y": 16.4
+            },
+            {
+              "x": 100,
+              "y": 13.69
+            },
+            {
+              "x": 100,
+              "y": 22.85
+            },
+            {
+              "x": 100,
+              "y": 24.75
+            },
+            {
+              "x": 100,
+              "y": 51.24
+            },
+            {
+              "x": 100,
+              "y": 51.4
+            },
+            {
+              "x": 69.06,
+              "y": 46.21
+            }
+          ],
+          "cursor": "navigate",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "veranda"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fire",
+          "label": "The bonfire",
+          "polygon": [
+            {
+              "x": 39.27,
+              "y": 14.53
+            },
+            {
+              "x": 41.11,
+              "y": 5.06
+            },
+            {
+              "x": 53.03,
+              "y": 7.14
+            },
+            {
+              "x": 56.31,
+              "y": 18.07
+            },
+            {
+              "x": 55.86,
+              "y": 63.37
+            },
+            {
+              "x": 55.59,
+              "y": 67.22
+            },
+            {
+              "x": 50.32,
+              "y": 70.82
+            },
+            {
+              "x": 46.91,
+              "y": 71.12
+            },
+            {
+              "x": 42.69,
+              "y": 69.34
+            },
+            {
+              "x": 40.17,
+              "y": 65.34
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fire_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The cap has caught. It keeps its shape for a moment, and then it does not."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "bhogi"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cups",
+          "label": "Cups on the table",
+          "polygon": [
+            {
+              "x": 36.49,
+              "y": 80.67
+            },
+            {
+              "x": 37.52,
+              "y": 74.37
+            },
+            {
+              "x": 38.61,
+              "y": 72.19
+            },
+            {
+              "x": 39.45,
+              "y": 71.79
+            },
+            {
+              "x": 51.82,
+              "y": 71.47
+            },
+            {
+              "x": 52.57,
+              "y": 71.74
+            },
+            {
+              "x": 54.19,
+              "y": 73.9
+            },
+            {
+              "x": 54.97,
+              "y": 80.97
+            },
+            {
+              "x": 54.05,
+              "y": 88.97
+            },
+            {
+              "x": 37.57,
+              "y": 89.58
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cups_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Eight cups. You do not need to count them again. You count them again."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_murugan",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_kannappan",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_hale",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_thangam",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_sambandam",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_raghavan",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_aachi",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "cups"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Eight cups of tea, and everybody has left something beside theirs. Talk to all seven people first, and then you can say whose is whose. Aachi is on the veranda."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "murugan",
+          "label": "Murugan",
+          "polygon": [
+            {
+              "x": 12.78,
+              "y": 56.88
+            },
+            {
+              "x": 13.12,
+              "y": 56.07
+            },
+            {
+              "x": 14.9,
+              "y": 55.38
+            },
+            {
+              "x": 18.73,
+              "y": 55.56
+            },
+            {
+              "x": 22.18,
+              "y": 59.63
+            },
+            {
+              "x": 22.69,
+              "y": 63.52
+            },
+            {
+              "x": 22.69,
+              "y": 67.2
+            },
+            {
+              "x": 14.86,
+              "y": 68.76
+            },
+            {
+              "x": 13.76,
+              "y": 68.23
+            },
+            {
+              "x": 12.7,
+              "y": 60.11
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_murugan",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "heard_murugan",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Murugan",
+                  "text": "Monday it was, and I do not drink, detective. I was on the wall by the sluice, and it was above me. In the tower, where there is no floor to stand on."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Murugan",
+                  "text": "My book is in the hall. I write down what I am told to do. Read it, and then you will know as much as I do."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "light-murugan"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "gauge_done",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Murugan",
+                  "text": "There is a stone post in the lake, at the bank. It has been measuring that water longer than my family has."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Murugan",
+                  "text": "The order came from the house. It is her lake. What was I to say?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kannappan",
+          "label": "Kannappan",
+          "polygon": [
+            {
+              "x": 33.81,
+              "y": 54.07
+            },
+            {
+              "x": 34.13,
+              "y": 53.48
+            },
+            {
+              "x": 38.66,
+              "y": 52.74
+            },
+            {
+              "x": 39.37,
+              "y": 53.05
+            },
+            {
+              "x": 39.75,
+              "y": 53.79
+            },
+            {
+              "x": 39.78,
+              "y": 54.63
+            },
+            {
+              "x": 39.24,
+              "y": 62.88
+            },
+            {
+              "x": 35.29,
+              "y": 63.3
+            },
+            {
+              "x": 34.58,
+              "y": 62.71
+            },
+            {
+              "x": 33.82,
+              "y": 54.91
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_kannappan",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "heard_kannappan",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Kannappan",
+                  "text": "Wednesday, walking home with sand for my moulds. In the high window. It went on, and off, and on, as if somebody were passing in front of it."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Kannappan",
+                  "text": "I saw Meenakshi the night she came home, you know. She wanted lamps. I never forget a face. I had it in wax before I slept."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "light-kannappan"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Kannappan",
+                  "text": "Come to the workshop some time. I will show you every face but one."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "thangam",
+          "label": "Thangam",
+          "polygon": [
+            {
+              "x": 56.39,
+              "y": 63.53
+            },
+            {
+              "x": 56.39,
+              "y": 63.24
+            },
+            {
+              "x": 57.93,
+              "y": 58.68
+            },
+            {
+              "x": 59.12,
+              "y": 58.41
+            },
+            {
+              "x": 59.14,
+              "y": 58.41
+            },
+            {
+              "x": 63.27,
+              "y": 58.63
+            },
+            {
+              "x": 67.67,
+              "y": 62.36
+            },
+            {
+              "x": 67.66,
+              "y": 62.64
+            },
+            {
+              "x": 66.6,
+              "y": 65.01
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_thangam",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "heard_thangam",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thangam",
+                  "text": "The year I began to teach, 1954. It was going along beside the reeds, slowly, the way you go when you are rowing and tired."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thangam",
+                  "text": "My torch? I like walking. By the lake, yes. At night, yes. Is that against the law?"
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "light-thangam"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Thangam",
+                  "text": "I look for something every January. This year there is less water to look under."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "raghavan",
+          "label": "Dr Raghavan",
+          "polygon": [
+            {
+              "x": 72.11,
+              "y": 60.21
+            },
+            {
+              "x": 73.91,
+              "y": 50.32
+            },
+            {
+              "x": 74.14,
+              "y": 50.05
+            },
+            {
+              "x": 79.88,
+              "y": 50.9
+            },
+            {
+              "x": 80.02,
+              "y": 51.28
+            },
+            {
+              "x": 80.46,
+              "y": 68.35
+            },
+            {
+              "x": 80.36,
+              "y": 70.61
+            },
+            {
+              "x": 80.11,
+              "y": 70.92
+            },
+            {
+              "x": 77.88,
+              "y": 70.58
+            },
+            {
+              "x": 72.05,
+              "y": 68.91
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_raghavan",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "heard_raghavan",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Dr Raghavan",
+                  "text": "Last January. I came back for one night. It crossed the lake and left no line in the water behind it. I was on the first bus."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Dr Raghavan",
+                  "text": "This is not tea, no. Go home, detective. There is nothing in there. I wrote the report myself."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "light-raghavan"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Dr Raghavan",
+                  "text": "I looked up at the veranda just now and thought I saw somebody I used to know. It is the smoke. It gets in your eyes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hale",
+          "label": "Edwin Hale",
+          "polygon": [
+            {
+              "x": 83.64,
+              "y": 79.44
+            },
+            {
+              "x": 83.76,
+              "y": 71.21
+            },
+            {
+              "x": 84.1,
+              "y": 69.58
+            },
+            {
+              "x": 89.21,
+              "y": 64.88
+            },
+            {
+              "x": 94.3,
+              "y": 65.74
+            },
+            {
+              "x": 97.99,
+              "y": 72.1
+            },
+            {
+              "x": 98.16,
+              "y": 75.58
+            },
+            {
+              "x": 97.47,
+              "y": 82.52
+            },
+            {
+              "x": 94.08,
+              "y": 85.33
+            },
+            {
+              "x": 83.75,
+              "y": 79.7
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_hale",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "heard_hale",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Edwin Hale",
+                  "text": "Thursday. I was out in my boat, and I'd rather you didn't ask why. I had to tip my head right back to see it. I lost my hat."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Edwin Hale",
+                  "text": "My crates? Personal effects. I'm a sentimental man."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "light-hale"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Edwin Hale",
+                  "text": "You think I'm the villain. Quite right too. I usually am."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sambandam",
+          "label": "Sambandam",
+          "polygon": [
+            {
+              "x": 8.0,
+              "y": 79.95
+            },
+            {
+              "x": 9.56,
+              "y": 74.62
+            },
+            {
+              "x": 11.07,
+              "y": 72.88
+            },
+            {
+              "x": 11.24,
+              "y": 72.81
+            },
+            {
+              "x": 23.96,
+              "y": 72.16
+            },
+            {
+              "x": 24.12,
+              "y": 72.31
+            },
+            {
+              "x": 25.23,
+              "y": 75.49
+            },
+            {
+              "x": 25.25,
+              "y": 77.9
+            },
+            {
+              "x": 11.57,
+              "y": 84.42
+            },
+            {
+              "x": 8.02,
+              "y": 80.39
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_sambandam",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "heard_sambandam",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Sambandam",
+                  "text": "These eyes see very little. But the year they changed the coins, 1957, a light stopped just in front of my feet. I could hear water dripping from it."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Sambandam",
+                  "text": "And that lady on the veranda. I know her voice. She has been here before. Nobody listens to an old man, so I tell everybody."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "light-sambandam"
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "been-before"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Sambandam",
+                  "text": "Two of you came to sit down just now. You are very welcome, both of you."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": []
+    },
+    {
+      "id": "bank",
+      "name": "The lake bank",
+      "kind": "room",
+      "nav": {
+        "right": "bonfire"
+      },
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.05,
+        "dust": 0.12
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Scene",
+          "depth": "background",
+          "src": "assets/images/bank.webp",
+          "parallax": 7,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "tower",
+          "label": "The temple tower",
+          "polygon": [
+            {
+              "x": 41.87,
+              "y": 55.78
+            },
+            {
+              "x": 44.11,
+              "y": 44.17
+            },
+            {
+              "x": 49.16,
+              "y": 19.48
+            },
+            {
+              "x": 49.84,
+              "y": 17.92
+            },
+            {
+              "x": 52.14,
+              "y": 17.95
+            },
+            {
+              "x": 52.83,
+              "y": 19.55
+            },
+            {
+              "x": 57.76,
+              "y": 42.39
+            },
+            {
+              "x": 60.42,
+              "y": 55.68
+            },
+            {
+              "x": 60.14,
+              "y": 60.11
+            },
+            {
+              "x": 42.14,
+              "y": 60.25
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Seven storeys of black granite. There is a lamp in the high window. As you look, it goes out. Then it comes back."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gauge",
+          "label": "Stone post",
+          "polygon": [
+            {
+              "x": 70.0,
+              "y": 53.28
+            },
+            {
+              "x": 72.86,
+              "y": 46.31
+            },
+            {
+              "x": 75.69,
+              "y": 48.0
+            },
+            {
+              "x": 78.06,
+              "y": 54.1
+            },
+            {
+              "x": 78.11,
+              "y": 55.84
+            },
+            {
+              "x": 77.47,
+              "y": 100
+            },
+            {
+              "x": 77.23,
+              "y": 100
+            },
+            {
+              "x": 71.96,
+              "y": 100
+            },
+            {
+              "x": 71.19,
+              "y": 100
+            },
+            {
+              "x": 69.97,
+              "y": 54.89
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "gauge_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Nine steps of water. Seven nights ago it was thirty."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "book_read",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "addClue",
+                  "clueId": "nine"
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "gauge"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It is cut like a ruler, all the way down. The water stands at the ninth cut, and the stone above it is still wet. Somebody must write these down. You need to know how high it was before."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "nine"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "boat",
+          "label": "The boy and his boat",
+          "polygon": [
+            {
+              "x": 13.19,
+              "y": 89.12
+            },
+            {
+              "x": 17.35,
+              "y": 83.09
+            },
+            {
+              "x": 35.81,
+              "y": 71.43
+            },
+            {
+              "x": 36.3,
+              "y": 73.34
+            },
+            {
+              "x": 34.78,
+              "y": 85.11
+            },
+            {
+              "x": 33.66,
+              "y": 90.59
+            },
+            {
+              "x": 30.93,
+              "y": 95.25
+            },
+            {
+              "x": 22.91,
+              "y": 99.1
+            },
+            {
+              "x": 16.74,
+              "y": 98.46
+            },
+            {
+              "x": 12.72,
+              "y": 92.29
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "chapter_two",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/splash.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "gate"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "rhyme_heard",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "rhyme_heard",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Selvam",
+                  "text": "Two annas to the tower. You can pay me after. Everybody pays me after."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "selvam-boat"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Selvam",
+                  "text": "The chain has three rings. First the one who carries his house. Then the one who never shuts her eyes. Then the one who smiles before he bites."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "rhyme"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "chain_done",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "chain"
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "lantern_taken",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Selvam",
+                  "text": "You will want a lantern. There is one in the hall of the house. I have mine, but it is no use to anybody else."
+                }
+              ]
+            },
+            {
+              "id": "rule-5",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "gauge_done",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Selvam",
+                  "text": "Look at the stone post first. It says why the lake is going down. The keeper wrote the rest in his book, in the hall."
+                }
+              ]
+            },
+            {
+              "id": "rule-6",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "ghosts_done",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Selvam",
+                  "text": "You have not worked out who saw the light. There is a painting of the lake in the hall. Everybody at the fire saw something."
+                }
+              ]
+            },
+            {
+              "id": "rule-7",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "cups_done",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Selvam",
+                  "text": "Did you count the cups? On the table, by the fire. Go and count them."
+                }
+              ]
+            },
+            {
+              "id": "rule-8",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fire_done",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Selvam",
+                  "text": "Look in the fire before we go. People burn the best things at Bhogi."
+                }
+              ]
+            },
+            {
+              "id": "rule-9",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "gauge_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "ghosts_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "cups_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "fire_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "chain_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "chapter_two",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/splash.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Selvam",
+                  "text": "Mind your feet. It is only cold at first."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Selvam",
+                  "text": "Did they ever build the new school? They said there would be a bell."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "school"
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/knock-three.mp3",
+                  "volume": 0.9
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Halfway across, something knocks on the bottom of the boat. Three times, slowly. The boy does not look down. \"He only wants to know who it is,\" he says."
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "gate"
+                },
+                {
+                  "type": "startChapter",
+                  "chapterId": "nine-nine-nine"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": []
+    },
+    {
+      "id": "gate",
+      "name": "The tower gate",
+      "kind": "room",
+      "nav": {
+        "back": "bank"
+      },
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.05,
+        "dust": 0.12
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Scene",
+          "depth": "background",
+          "src": "assets/images/gate-1.webp",
+          "parallax": 7,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "gate_open",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "back_twice",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/gate-3.webp"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "gate_open",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "back_once",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/gate-2.webp"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "gate_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/gate-1b.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "keeper-left",
+          "label": "Stone doorkeeper",
+          "polygon": [
+            {
+              "x": 22.66,
+              "y": 73.45
+            },
+            {
+              "x": 23.02,
+              "y": 48.91
+            },
+            {
+              "x": 23.18,
+              "y": 42.71
+            },
+            {
+              "x": 28.51,
+              "y": 35.62
+            },
+            {
+              "x": 28.92,
+              "y": 35.69
+            },
+            {
+              "x": 33.24,
+              "y": 42.63
+            },
+            {
+              "x": 34.21,
+              "y": 49.11
+            },
+            {
+              "x": 30.85,
+              "y": 74.51
+            },
+            {
+              "x": 29.78,
+              "y": 75.98
+            },
+            {
+              "x": 23.83,
+              "y": 76.33
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "back_twice",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It is looking straight at you. You check the neck for a join. There is no join."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "back_once",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Its head was turned towards the lake before. You are certain it was. It is facing the front now."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A doorkeeper, twice your height, leaning on a club. Its head is turned away to look out over the lake."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "keeper-right",
+          "label": "Stone doorkeeper",
+          "polygon": [
+            {
+              "x": 65.82,
+              "y": 49.41
+            },
+            {
+              "x": 66.82,
+              "y": 42.42
+            },
+            {
+              "x": 71.08,
+              "y": 35.66
+            },
+            {
+              "x": 71.5,
+              "y": 35.65
+            },
+            {
+              "x": 76.82,
+              "y": 42.71
+            },
+            {
+              "x": 76.98,
+              "y": 48.87
+            },
+            {
+              "x": 77.31,
+              "y": 72.93
+            },
+            {
+              "x": 76.26,
+              "y": 76.36
+            },
+            {
+              "x": 70.44,
+              "y": 76.02
+            },
+            {
+              "x": 69.15,
+              "y": 74.4
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The other one of the pair. It looks straight ahead, over the top of your head, the way a good guard should."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "carving",
+          "label": "Carving over the door",
+          "polygon": [
+            {
+              "x": 39.11,
+              "y": 28.88
+            },
+            {
+              "x": 39.15,
+              "y": 9.27
+            },
+            {
+              "x": 39.41,
+              "y": 8.1
+            },
+            {
+              "x": 60.59,
+              "y": 8.1
+            },
+            {
+              "x": 60.85,
+              "y": 9.27
+            },
+            {
+              "x": 60.89,
+              "y": 28.88
+            },
+            {
+              "x": 60.82,
+              "y": 29.85
+            },
+            {
+              "x": 60.42,
+              "y": 30.48
+            },
+            {
+              "x": 39.58,
+              "y": 30.48
+            },
+            {
+              "x": 39.18,
+              "y": 29.85
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "serpent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "temple-door",
+          "label": "The temple door",
+          "polygon": [
+            {
+              "x": 42.44,
+              "y": 76.76
+            },
+            {
+              "x": 42.49,
+              "y": 39.31
+            },
+            {
+              "x": 42.63,
+              "y": 39.05
+            },
+            {
+              "x": 57.37,
+              "y": 39.05
+            },
+            {
+              "x": 57.51,
+              "y": 39.31
+            },
+            {
+              "x": 57.56,
+              "y": 76.76
+            },
+            {
+              "x": 57.54,
+              "y": 76.91
+            },
+            {
+              "x": 57.42,
+              "y": 77.02
+            },
+            {
+              "x": 42.58,
+              "y": 77.02
+            },
+            {
+              "x": 42.46,
+              "y": 76.91
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "gate_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "pillars"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "gate-lock"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [
+        {
+          "id": "rule-1",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "gate_open",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "back_once",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "back_twice",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "back_twice",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "rule-2",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "gate_open",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "back_once",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "back_once",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serpent",
+      "name": "The serpent and the hands",
+      "kind": "closeup",
+      "nav": {},
+      "lighting": {
+        "vignette": 0.5,
+        "warmth": 0.05,
+        "dust": 0.12
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Scene",
+          "depth": "background",
+          "src": "assets/images/frieze.webp",
+          "parallax": 7,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "serpent-head",
+          "label": "Head of the serpent",
+          "polygon": [
+            {
+              "x": 83.92,
+              "y": 26.19
+            },
+            {
+              "x": 84.49,
+              "y": 23.81
+            },
+            {
+              "x": 85.48,
+              "y": 22.26
+            },
+            {
+              "x": 89.65,
+              "y": 22.01
+            },
+            {
+              "x": 91.26,
+              "y": 23.28
+            },
+            {
+              "x": 92.29,
+              "y": 26.12
+            },
+            {
+              "x": 90.59,
+              "y": 36.65
+            },
+            {
+              "x": 88.79,
+              "y": 37.8
+            },
+            {
+              "x": 85.7,
+              "y": 35.97
+            },
+            {
+              "x": 84.09,
+              "y": 30.11
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The head of the serpent, worn smooth by hands. People began here."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "serpent-tail",
+          "label": "Tail of the serpent",
+          "polygon": [
+            {
+              "x": 5.83,
+              "y": 63.83
+            },
+            {
+              "x": 7.03,
+              "y": 62.33
+            },
+            {
+              "x": 12.13,
+              "y": 62.12
+            },
+            {
+              "x": 13.48,
+              "y": 63.18
+            },
+            {
+              "x": 14.15,
+              "y": 65.34
+            },
+            {
+              "x": 14.05,
+              "y": 71.29
+            },
+            {
+              "x": 13.19,
+              "y": 73.34
+            },
+            {
+              "x": 7.45,
+              "y": 74.15
+            },
+            {
+              "x": 6.34,
+              "y": 73.5
+            },
+            {
+              "x": 5.46,
+              "y": 71.55
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The tail. This is where it ends."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hand-a",
+          "label": "Stone hand",
+          "polygon": [
+            {
+              "x": 73.64,
+              "y": 30.4
+            },
+            {
+              "x": 73.74,
+              "y": 16.36
+            },
+            {
+              "x": 76.07,
+              "y": 13.21
+            },
+            {
+              "x": 80.02,
+              "y": 14.54
+            },
+            {
+              "x": 81.76,
+              "y": 25.85
+            },
+            {
+              "x": 81.66,
+              "y": 29.66
+            },
+            {
+              "x": 80.79,
+              "y": 45.17
+            },
+            {
+              "x": 80.51,
+              "y": 46.56
+            },
+            {
+              "x": 75.13,
+              "y": 46.62
+            },
+            {
+              "x": 74.81,
+              "y": 45.09
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A stone hand. Three fingers are up."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hand-b",
+          "label": "Stone hand",
+          "polygon": [
+            {
+              "x": 17.91,
+              "y": 30.46
+            },
+            {
+              "x": 18.13,
+              "y": 16.17
+            },
+            {
+              "x": 18.95,
+              "y": 15.25
+            },
+            {
+              "x": 25.4,
+              "y": 23.95
+            },
+            {
+              "x": 26.0,
+              "y": 27.35
+            },
+            {
+              "x": 26.05,
+              "y": 29.66
+            },
+            {
+              "x": 25.18,
+              "y": 45.14
+            },
+            {
+              "x": 24.86,
+              "y": 46.55
+            },
+            {
+              "x": 19.51,
+              "y": 46.47
+            },
+            {
+              "x": 19.24,
+              "y": 45.33
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A stone hand. One finger is up."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hand-c",
+          "label": "Stone hand",
+          "polygon": [
+            {
+              "x": 73.65,
+              "y": 74.4
+            },
+            {
+              "x": 73.78,
+              "y": 58.24
+            },
+            {
+              "x": 75.95,
+              "y": 55.68
+            },
+            {
+              "x": 79.59,
+              "y": 56.27
+            },
+            {
+              "x": 81.75,
+              "y": 59.66
+            },
+            {
+              "x": 81.67,
+              "y": 72.22
+            },
+            {
+              "x": 80.8,
+              "y": 87.85
+            },
+            {
+              "x": 79.28,
+              "y": 89.67
+            },
+            {
+              "x": 75.19,
+              "y": 89.02
+            },
+            {
+              "x": 74.84,
+              "y": 87.48
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A stone hand. All four fingers are up."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hand-d",
+          "label": "Stone hand",
+          "polygon": [
+            {
+              "x": 17.92,
+              "y": 74.73
+            },
+            {
+              "x": 18.15,
+              "y": 58.67
+            },
+            {
+              "x": 20.23,
+              "y": 55.73
+            },
+            {
+              "x": 20.96,
+              "y": 56.11
+            },
+            {
+              "x": 25.57,
+              "y": 66.93
+            },
+            {
+              "x": 26.07,
+              "y": 72.05
+            },
+            {
+              "x": 25.19,
+              "y": 87.43
+            },
+            {
+              "x": 24.74,
+              "y": 89.07
+            },
+            {
+              "x": 19.88,
+              "y": 89.53
+            },
+            {
+              "x": 19.22,
+              "y": 87.8
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A stone hand. Two fingers are up."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [],
+      "parentId": "gate"
+    },
+    {
+      "id": "pillars",
+      "name": "The hall of pillars",
+      "kind": "room",
+      "nav": {
+        "back": "gate"
+      },
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.08,
+        "dust": 0.55
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Scene",
+          "depth": "background",
+          "src": "assets/images/pillars-1.webp",
+          "parallax": 7,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "hall_open",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "hall_again",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/pillars-3.webp"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "hall_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/pillars-2.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "singing-stones",
+          "label": "Five thin pillars",
+          "polygon": [
+            {
+              "x": 3.06,
+              "y": 8.74
+            },
+            {
+              "x": 3.37,
+              "y": 0
+            },
+            {
+              "x": 3.7,
+              "y": 0
+            },
+            {
+              "x": 26.49,
+              "y": 0
+            },
+            {
+              "x": 29.49,
+              "y": 0
+            },
+            {
+              "x": 30.61,
+              "y": 12.89
+            },
+            {
+              "x": 31.81,
+              "y": 69.22
+            },
+            {
+              "x": 28.88,
+              "y": 74.74
+            },
+            {
+              "x": 6.93,
+              "y": 74.74
+            },
+            {
+              "x": 6.58,
+              "y": 74.27
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "stones_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "They are still humming. You can feel it in your teeth."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "mallet"
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "singing"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "mallet"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Five pillars cut from one stone, and five dancers carved above them. You have a mallet. Take it in your hand and strike one, gently."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Five pillars cut from one stone, and five dancers carved above them. You knock with a knuckle and one of them hums. You need something better than a knuckle."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "plan-stone",
+          "label": "Stone slab with dots",
+          "polygon": [
+            {
+              "x": 42.24,
+              "y": 73.32
+            },
+            {
+              "x": 43.09,
+              "y": 67.18
+            },
+            {
+              "x": 43.38,
+              "y": 66.79
+            },
+            {
+              "x": 56.62,
+              "y": 66.79
+            },
+            {
+              "x": 56.91,
+              "y": 67.18
+            },
+            {
+              "x": 57.76,
+              "y": 73.32
+            },
+            {
+              "x": 57.76,
+              "y": 75.5
+            },
+            {
+              "x": 57.41,
+              "y": 76.13
+            },
+            {
+              "x": 42.59,
+              "y": 76.13
+            },
+            {
+              "x": 42.24,
+              "y": 75.5
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "count_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Nine hundred and ninety-nine dots. Where would you put the last one?"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "thousand"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mud-heap",
+          "label": "Heap of mud",
+          "polygon": [
+            {
+              "x": 71.81,
+              "y": 74.56
+            },
+            {
+              "x": 73.46,
+              "y": 69.59
+            },
+            {
+              "x": 80.32,
+              "y": 64.67
+            },
+            {
+              "x": 81.89,
+              "y": 64.41
+            },
+            {
+              "x": 91.33,
+              "y": 68.78
+            },
+            {
+              "x": 95.49,
+              "y": 75.54
+            },
+            {
+              "x": 96.02,
+              "y": 77.2
+            },
+            {
+              "x": 88.53,
+              "y": 79.87
+            },
+            {
+              "x": 80.2,
+              "y": 78.97
+            },
+            {
+              "x": 72.47,
+              "y": 77.03
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "silt_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Nothing left in it but mud. You wash your hands in a puddle, and wish you had not looked at the puddle."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "silt"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "footprints",
+          "label": "Footprints in the mud",
+          "polygon": [
+            {
+              "x": 36,
+              "y": 77
+            },
+            {
+              "x": 68,
+              "y": 77
+            },
+            {
+              "x": 70,
+              "y": 92
+            },
+            {
+              "x": 33,
+              "y": 92
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "prints_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "hall_again",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "There are more of the small ones now. They were not here when you went in."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "prints_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Five people, and somebody small."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "mud"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stone-door",
+          "label": "Door at the far end",
+          "polygon": [
+            {
+              "x": 38.3,
+              "y": 23.96
+            },
+            {
+              "x": 45.43,
+              "y": 22.55
+            },
+            {
+              "x": 55.6,
+              "y": 22.55
+            },
+            {
+              "x": 62.64,
+              "y": 23.79
+            },
+            {
+              "x": 62.73,
+              "y": 23.96
+            },
+            {
+              "x": 62.2,
+              "y": 47.33
+            },
+            {
+              "x": 62.11,
+              "y": 47.48
+            },
+            {
+              "x": 46.72,
+              "y": 47.57
+            },
+            {
+              "x": 38.91,
+              "y": 47.48
+            },
+            {
+              "x": 38.82,
+              "y": 47.33
+            }
+          ],
+          "cursor": "navigate",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "hall_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "corridor"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A door made of one stone, with no handle and no keyhole. When you put your hand on it, it is trembling very slightly, like a drum."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [
+        {
+          "id": "rule-1",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "lamp_lit",
+              "value": true
+            },
+            {
+              "type": "flagEquals",
+              "flag": "hall_again",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "hall_again",
+              "value": true
+            },
+            {
+              "type": "playSound",
+              "src": "assets/audio/splash.mp3",
+              "volume": 0.35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corridor",
+      "name": "The long corridor",
+      "kind": "room",
+      "nav": {
+        "back": "pillars"
+      },
+      "lighting": {
+        "vignette": 0.6,
+        "warmth": 0.08,
+        "dust": 0.55
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Scene",
+          "depth": "background",
+          "src": "assets/images/corridor-1.webp",
+          "parallax": 7,
+          "opacity": 1,
+          "visible": true,
+          "states": [
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "dark",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/corridor-dark.webp"
+            },
+            {
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wall_open",
+                  "value": true
+                }
+              ],
+              "src": "assets/images/corridor-open.webp"
+            }
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "relight",
+          "label": "Your lantern",
+          "polygon": [
+            {
+              "x": 30,
+              "y": 60
+            },
+            {
+              "x": 70,
+              "y": 60
+            },
+            {
+              "x": 74,
+              "y": 96
+            },
+            {
+              "x": 26,
+              "y": 96
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "dark",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "dark",
+                  "value": false
+                },
+                {
+                  "type": "setFlag",
+                  "flag": "lamp_lit",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/match.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The first match breaks. The second goes out. The third one catches."
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "There is nobody there. There are wet footprints, small and bare, coming all the way up the corridor. They stop at your feet."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "far-end",
+          "label": "Something at the far end",
+          "polygon": [
+            {
+              "x": 42,
+              "y": 30
+            },
+            {
+              "x": 58,
+              "y": 30
+            },
+            {
+              "x": 58,
+              "y": 56
+            },
+            {
+              "x": 42,
+              "y": 56
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "dark",
+              "value": true
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You can see it better in the wet floor than you can see it standing there."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "number-wall",
+          "label": "Wall of number stones",
+          "polygon": [
+            {
+              "x": 42.33,
+              "y": 35.58
+            },
+            {
+              "x": 42.55,
+              "y": 35.03
+            },
+            {
+              "x": 42.68,
+              "y": 34.94
+            },
+            {
+              "x": 57.32,
+              "y": 34.94
+            },
+            {
+              "x": 57.45,
+              "y": 35.03
+            },
+            {
+              "x": 57.67,
+              "y": 35.58
+            },
+            {
+              "x": 57.65,
+              "y": 60.64
+            },
+            {
+              "x": 57.3,
+              "y": 61.28
+            },
+            {
+              "x": 42.7,
+              "y": 61.28
+            },
+            {
+              "x": 42.35,
+              "y": 60.64
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "dark",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "wall_open",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "ended",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/dark.mp3",
+                  "volume": 0.5
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "silt_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "prints_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "square"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "silt_done",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Nine squares, four of them empty. The numbers are old Tamil ones, and you cannot read them all. Somebody who studied this place must have written them down. Try the mud in the hall."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Before you open anything else, you would like to know whose footprints those were. Look at the mud in the hall again."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wet-prints",
+          "label": "Wet footprints",
+          "polygon": [
+            {
+              "x": 43,
+              "y": 66
+            },
+            {
+              "x": 57,
+              "y": 66
+            },
+            {
+              "x": 63,
+              "y": 97
+            },
+            {
+              "x": 37,
+              "y": 97
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [
+            {
+              "type": "flagEquals",
+              "flag": "dark",
+              "value": false
+            }
+          ],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Small and bare. You put your own foot beside one. It is half the size."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "onEnter": [
+        {
+          "id": "rule-1",
+          "when": [
+            {
+              "type": "flagEquals",
+              "flag": "lamp_lit",
+              "value": false
+            },
+            {
+              "type": "flagEquals",
+              "flag": "dark",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "type": "setFlag",
+              "flag": "dark",
+              "value": true
+            },
+            {
+              "type": "scare",
+              "sound": "assets/audio/dark.mp3",
+              "seconds": 2.2
+            },
+            {
+              "type": "showDialogue",
+              "text": "Your lantern has gone out."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "lake-full",
+      "title": "The lake should be full",
+      "text": "",
+      "image": "assets/images/cover.webp"
+    },
+    {
+      "id": "nine-nine-nine",
+      "title": "Nine hundred and ninety-nine",
+      "text": "The boat touches stone. A week ago this step was at the bottom of the lake.\n\nTwo doorkeepers stand on either side of a door that nobody has opened since the fourteenth century. That is what the report says, anyway.\n\nThe boy ties up the boat. He does not get out.",
+      "image": "assets/images/chapter-2.webp"
+    }
+  ],
+  "journal": {
+    "people": [
+      {
+        "id": "aachi",
+        "name": "Meenakshi Aachi",
+        "role": "Your client, 66",
+        "about": "Married in 1921 and gone to Penang the same month. Home for the first time in forty-one years. She owns the lake, the temple and the house, and she is the only person here who does not believe in the ghost.",
+        "portrait": "assets/images/people/aachi.webp",
+        "known": true
+      },
+      {
+        "id": "murugan",
+        "name": "Murugan",
+        "role": "Keeper of the lake, 50",
+        "about": "Works the sluices, as his father-in-law did. He looks at the water while he talks to you.",
+        "portrait": "assets/images/people/murugan.webp",
+        "known": true
+      },
+      {
+        "id": "raghavan",
+        "name": "Dr Raghavan",
+        "role": "Archaeologist, 58",
+        "about": "Led the survey of 1953. He carries a flask and would like you to go home.",
+        "portrait": "assets/images/people/raghavan.webp",
+        "known": true
+      },
+      {
+        "id": "hale",
+        "name": "Edwin Hale",
+        "role": "Retired planter, 61",
+        "about": "Collects old things. He has pitched a tent behind the trees, with a great many crates in it.",
+        "portrait": "assets/images/people/hale.webp",
+        "known": true
+      },
+      {
+        "id": "kannappan",
+        "name": "Kannappan",
+        "role": "Bronze maker, 63",
+        "about": "His family has cast bells and lamps for this village for eleven generations.",
+        "portrait": "assets/images/people/kannappan.webp",
+        "known": true
+      },
+      {
+        "id": "thangam",
+        "name": "Thangam",
+        "role": "Schoolteacher, 28",
+        "about": "Has taught in the village school since the day it opened. She goes out at night with a torch and does not say where.",
+        "portrait": "assets/images/people/thangam.webp",
+        "known": true
+      },
+      {
+        "id": "sambandam",
+        "name": "Sambandam",
+        "role": "Priest, 74",
+        "about": "Nearly blind. He knows everybody by their footsteps.",
+        "portrait": "assets/images/people/sambandam.webp",
+        "known": true
+      },
+      {
+        "id": "selvam",
+        "name": "Selvam",
+        "role": "The boat boy, 11",
+        "about": "Good company. He knows the lake better than anyone.",
+        "portrait": "assets/images/people/selvam.webp",
+        "known": false
+      }
+    ],
+    "clues": [
+      {
+        "id": "letter",
+        "title": "The letter that brought you",
+        "text": "They tell me there is a ghost in my lake. I do not believe in ghosts. I believe in people who would like me to stay away. I come home from Penang in January, after forty-one years. Come for Pongal. Bring sensible shoes, and no garlands, please. Jasmine brings my arms up in welts.",
+        "said": true,
+        "personId": "aachi"
+      },
+      {
+        "id": "welcome",
+        "title": "She came out to meet me",
+        "text": "I would have known you anywhere, detective. Nobody else in this village walks as if the ground owed them an answer.",
+        "said": true,
+        "personId": "aachi"
+      },
+      {
+        "id": "trunks",
+        "title": "Two trunks, one traveller",
+        "text": "The labels say two people came from Penang. The nurse who travelled with Aachi went back to Madras a week ago. Her shoes, her needles and her thermometer did not.",
+        "said": false
+      },
+      {
+        "id": "bride",
+        "title": "The bride in the photograph",
+        "text": "A wedding, 1921. Everybody is wearing jasmine except the bride. Hers is a garland of red roses.",
+        "said": false,
+        "personId": "aachi"
+      },
+      {
+        "id": "keeper-book",
+        "title": "The keeper's book",
+        "text": "The lake was full, at 30 steps, when Murugan was told to let it out: three steps every night, after dark. Water has run over the date.",
+        "said": false,
+        "personId": "murugan"
+      },
+      {
+        "id": "nine",
+        "title": "Nine steps of water",
+        "text": "The stone post in the lake is cut like a ruler. The water stands at the ninth cut tonight.",
+        "said": false
+      },
+      {
+        "id": "seven-nights",
+        "title": "Seven nights of falling water",
+        "text": "From 30 steps to 9 is 21 steps, at three a night. Seven nights. Tonight is the 13th, so it began on the 6th, the night after Aachi came home. The lake is not drying up. Somebody is letting it out.",
+        "said": false
+      },
+      {
+        "id": "light-murugan",
+        "title": "Murugan saw a lamp",
+        "text": "Monday, and I do not drink, detective. I was on the wall by the sluice, and it was above me. In the tower, where there is no floor to stand on.",
+        "said": true,
+        "personId": "murugan"
+      },
+      {
+        "id": "light-kannappan",
+        "title": "Kannappan saw a lamp",
+        "text": "Wednesday, walking home with sand for my moulds. In the high window. It went on, and off, and on, as if somebody were passing in front of it.",
+        "said": true,
+        "personId": "kannappan"
+      },
+      {
+        "id": "light-hale",
+        "title": "Hale saw a lamp",
+        "text": "Thursday. I was out in my boat, and I'd rather you didn't ask why. I had to tip my head right back to see it. I lost my hat.",
+        "said": true,
+        "personId": "hale"
+      },
+      {
+        "id": "light-thangam",
+        "title": "Thangam saw a lamp",
+        "text": "The year I began to teach, 1954. It was going along beside the reeds, slowly, the way you go when you are rowing and tired.",
+        "said": true,
+        "personId": "thangam"
+      },
+      {
+        "id": "light-sambandam",
+        "title": "Sambandam saw a lamp",
+        "text": "These eyes see very little. But the year they changed the coins, 1957, a light stopped just in front of my feet. I could hear water dripping from it.",
+        "said": true,
+        "personId": "sambandam"
+      },
+      {
+        "id": "light-raghavan",
+        "title": "Raghavan saw a lamp",
+        "text": "Last January. I came back for one night. It crossed the lake and left no line in the water behind it. I was on the first bus.",
+        "said": true,
+        "personId": "raghavan"
+      },
+      {
+        "id": "light-aachi",
+        "title": "Aachi saw a lamp",
+        "text": "Last night, Saturday, from my bedroom. I looked up and there it was, above the trees. Marsh gas, I am sure. You will find nothing in there but bats.",
+        "said": true,
+        "personId": "aachi"
+      },
+      {
+        "id": "two-ghosts",
+        "title": "Two lights, not one",
+        "text": "One lamp is high in the tower. Nobody saw it before this week. The other is low, on the water, and people have been seeing it for ten years. The village thinks it is one ghost.",
+        "said": false
+      },
+      {
+        "id": "eighth-cup",
+        "title": "The eighth cup",
+        "text": "Seven people have had tea at the fire tonight, and there are eight cups. The eighth is full of lake water, with small wet fingermarks on the rim.",
+        "said": false
+      },
+      {
+        "id": "cap",
+        "title": "A nurse's cap in the fire",
+        "text": "White cotton, starched, with a red cross on the band. It has been folded very neatly for something that was going to be burnt.",
+        "said": false
+      },
+      {
+        "id": "selvam-boat",
+        "title": "The boy with the boat",
+        "text": "Two annas to the tower. You can pay me after. Everybody pays me after.",
+        "said": true,
+        "personId": "selvam"
+      },
+      {
+        "id": "rhyme",
+        "title": "The boy's rhyme",
+        "text": "First the one who carries his house. Then the one who never shuts her eyes. Then the one who smiles before he bites.",
+        "said": true,
+        "personId": "selvam"
+      },
+      {
+        "id": "school",
+        "title": "He asked about the school",
+        "text": "Did they ever build the new school? They said there would be a bell.",
+        "said": true,
+        "personId": "selvam"
+      },
+      {
+        "id": "been-before",
+        "title": "What the priest said",
+        "text": "That lady on the veranda. I know her voice. She has been here before. Nobody listens to an old man, so I tell everybody.",
+        "said": true,
+        "personId": "sambandam"
+      },
+      {
+        "id": "gate-open",
+        "title": "The four hands",
+        "text": "Three, one, four, two, along the serpent from its head to its tail. The hinges had been oiled. Somebody has been through this door this week.",
+        "said": false
+      },
+      {
+        "id": "one-missing",
+        "title": "Nine hundred and ninety-nine",
+        "text": "They call it the hall of a thousand pillars. Twenty-seven rows of thirty-seven is 999. The masons were not careless about anything else.",
+        "said": false
+      },
+      {
+        "id": "survey",
+        "title": "The survey of 1953",
+        "text": "A field notebook from February 1953, ten years under the mud. The names of the party have been torn out. One page of old Tamil numbers is still clear.",
+        "said": false
+      },
+      {
+        "id": "hairpin",
+        "title": "A hairpin that has not rusted",
+        "text": "A gold hairpin with a red stone, on top of the mud and not under it. It has been here for days, not years.",
+        "said": false
+      },
+      {
+        "id": "nurse-print",
+        "title": "The nurse was here yesterday",
+        "text": "Five people have walked in this mud. One wore flat white shoes, the pair I saw in the trunk. The nurse went back to Madras a week ago, and she was standing here yesterday.",
+        "said": false
+      },
+      {
+        "id": "sixth",
+        "title": "The sixth set",
+        "text": "Small, bare and wet. They go in, towards the dark. There are none coming out.",
+        "said": false
+      },
+      {
+        "id": "not-asleep",
+        "title": "Not your writing",
+        "text": "she is not asleep",
+        "said": false,
+        "hand": "child"
+      }
+    ]
+  },
+  "map": {
+    "title": "The lake and the temple",
+    "image": "assets/images/map.svg",
+    "travel": true,
+    "rooms": [
+      {
+        "id": "m-hall",
+        "name": "Hall",
+        "polygon": [
+          {
+            "x": 74,
+            "y": 64
+          },
+          {
+            "x": 92,
+            "y": 64
+          },
+          {
+            "x": 92,
+            "y": 82
+          },
+          {
+            "x": 74,
+            "y": 82
+          }
+        ],
+        "viewIds": [
+          "hall"
+        ]
+      },
+      {
+        "id": "m-veranda",
+        "name": "Veranda",
+        "polygon": [
+          {
+            "x": 56,
+            "y": 64
+          },
+          {
+            "x": 74,
+            "y": 64
+          },
+          {
+            "x": 74,
+            "y": 82
+          },
+          {
+            "x": 56,
+            "y": 82
+          }
+        ],
+        "viewIds": [
+          "veranda"
+        ]
+      },
+      {
+        "id": "m-fire",
+        "name": "Bonfire",
+        "polygon": [
+          {
+            "x": 38,
+            "y": 68
+          },
+          {
+            "x": 54,
+            "y": 68
+          },
+          {
+            "x": 54,
+            "y": 86
+          },
+          {
+            "x": 38,
+            "y": 86
+          }
+        ],
+        "viewIds": [
+          "bonfire"
+        ]
+      },
+      {
+        "id": "m-bank",
+        "name": "Lake bank",
+        "polygon": [
+          {
+            "x": 18,
+            "y": 64
+          },
+          {
+            "x": 36,
+            "y": 64
+          },
+          {
+            "x": 36,
+            "y": 80
+          },
+          {
+            "x": 18,
+            "y": 80
+          }
+        ],
+        "viewIds": [
+          "bank"
+        ]
+      },
+      {
+        "id": "m-gate",
+        "name": "Gate",
+        "polygon": [
+          {
+            "x": 41,
+            "y": 42
+          },
+          {
+            "x": 59,
+            "y": 42
+          },
+          {
+            "x": 59,
+            "y": 52
+          },
+          {
+            "x": 41,
+            "y": 52
+          }
+        ],
+        "viewIds": [
+          "gate"
+        ]
+      },
+      {
+        "id": "m-pillars",
+        "name": "Hall of pillars",
+        "polygon": [
+          {
+            "x": 41,
+            "y": 26
+          },
+          {
+            "x": 59,
+            "y": 26
+          },
+          {
+            "x": 59,
+            "y": 42
+          },
+          {
+            "x": 41,
+            "y": 42
+          }
+        ],
+        "viewIds": [
+          "pillars"
+        ]
+      },
+      {
+        "id": "m-corridor",
+        "name": "Corridor",
+        "polygon": [
+          {
+            "x": 45,
+            "y": 9
+          },
+          {
+            "x": 55,
+            "y": 9
+          },
+          {
+            "x": 55,
+            "y": 26
+          },
+          {
+            "x": 45,
+            "y": 26
+          }
+        ],
+        "viewIds": [
+          "corridor"
+        ]
+      }
+    ],
+    "doors": []
+  },
+  "victory": {
+    "title": "To be continued",
+    "text": "Behind the wall there are steps, going down into the sound of water.\n\nYou open your journal to write that down. There is already something on the page. The letters are big and uneven, and the ink is wet.\n\nshe is not asleep\n\nChapter three: The tank.",
+    "toBeContinued": true
+  },
+  "hints": [
+    {
+      "id": "hint-bag",
+      "requiredFlagNotSet": "bag_open",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "You did not come empty-handed. Your bag is on the veranda floor.",
+      "explicitSolutionText": "On the veranda, click your bag. It has the letter in it."
+    },
+    {
+      "id": "hint-aachi",
+      "requiredFlagNotSet": "heard_aachi",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "You have not said hello to the lady who asked you here.",
+      "explicitSolutionText": "On the veranda, click the chair with the red cloth and the jasmine to talk to Meenakshi Aachi."
+    },
+    {
+      "id": "hint-trunks",
+      "requiredFlagNotSet": "trunks_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "She told you she has nothing to hide. Take her at her word.",
+      "explicitSolutionText": "On the veranda, click the trunks on the right and find all twelve things on the list."
+    },
+    {
+      "id": "hint-book",
+      "requiredFlagNotSet": "book_read",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "Somebody is paid to look after this lake, and he writes everything down.",
+      "explicitSolutionText": "Go right to the hall and click the open book on the desk. Read both pages."
+    },
+    {
+      "id": "hint-lantern",
+      "requiredFlagNotSet": "lantern_taken",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "It will be dark in the temple, and there is a light in the hall.",
+      "explicitSolutionText": "In the hall, click the lantern on the small round table on the right."
+    },
+    {
+      "id": "hint-murugan",
+      "requiredFlagNotSet": "heard_murugan",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "Everybody at the fire has seen something. One of them has not told you yet.",
+      "explicitSolutionText": "From the veranda go left to the fire. Click the stool with a coil of rope on it, on the left, to talk to Murugan."
+    },
+    {
+      "id": "hint-sambandam",
+      "requiredFlagNotSet": "heard_sambandam",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "Everybody at the fire has seen something. One of them has not told you yet.",
+      "explicitSolutionText": "From the veranda go left to the fire. Click the mat with a brass pot on it, at the front on the left, to talk to Sambandam."
+    },
+    {
+      "id": "hint-kannappan",
+      "requiredFlagNotSet": "heard_kannappan",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "Everybody at the fire has seen something. One of them has not told you yet.",
+      "explicitSolutionText": "From the veranda go left to the fire. Click the stool with a mallet on it, behind the fire on the left, to talk to Kannappan."
+    },
+    {
+      "id": "hint-thangam",
+      "requiredFlagNotSet": "heard_thangam",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "Everybody at the fire has seen something. One of them has not told you yet.",
+      "explicitSolutionText": "From the veranda go left to the fire. Click the green mat with books and a torch on it, behind the fire on the right, to talk to Thangam."
+    },
+    {
+      "id": "hint-raghavan",
+      "requiredFlagNotSet": "heard_raghavan",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "Everybody at the fire has seen something. One of them has not told you yet.",
+      "explicitSolutionText": "From the veranda go left to the fire. Click the chair with a hat on it, on the right, to talk to Dr Raghavan."
+    },
+    {
+      "id": "hint-hale",
+      "requiredFlagNotSet": "heard_hale",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "Everybody at the fire has seen something. One of them has not told you yet.",
+      "explicitSolutionText": "From the veranda go left to the fire. Click the wooden crate with binoculars on it, at the front on the right, to talk to Edwin Hale."
+    },
+    {
+      "id": "hint-ghosts",
+      "requiredFlagNotSet": "ghosts_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "You have heard from all seven. Now look at a picture of the lake.",
+      "explicitSolutionText": "In the hall, click the painting. Monday: Murugan. Wednesday: Kannappan. Thursday: Hale. Saturday: Aachi. 1954: Thangam. 1957: Sambandam. January 1962: Raghavan. Then check it."
+    },
+    {
+      "id": "hint-cups",
+      "requiredFlagNotSet": "cups_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "Count the people, then count the cups.",
+      "explicitSolutionText": "At the fire, click the table with the cups. 1 Aachi, 2 Hale, 3 Raghavan, 4 Kannappan, 5 Thangam, 6 Sambandam, 7 Murugan, 8 Nobody you have met. Then check it."
+    },
+    {
+      "id": "hint-fire",
+      "requiredFlagNotSet": "fire_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "People are burning things tonight. Somebody is burning something they should not.",
+      "explicitSolutionText": "At the fire, click the flames and find all twelve things on the list."
+    },
+    {
+      "id": "hint-gauge",
+      "requiredFlagNotSet": "gauge_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "The keeper's book says how full the lake was, and how fast it goes down. The post in the lake says where it is now.",
+      "explicitSolutionText": "From the fire go left to the lake bank and click the stone post. 30 take away 9 is 21, and 21 shared by 3 is 7. Enter 7 and press Enter."
+    },
+    {
+      "id": "hint-rhyme",
+      "requiredFlagNotSet": "rhyme_heard",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "You cannot swim it. Somebody down there has a boat.",
+      "explicitSolutionText": "At the lake bank, click the round boat to talk to the boy."
+    },
+    {
+      "id": "hint-chain",
+      "requiredFlagNotSet": "chain_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "His rhyme is about three animals. Who carries a house? Who has no eyelids? Who has all those teeth?",
+      "explicitSolutionText": "At the lake bank, click the boat again. Set the rings to turtle, fish, crocodile, and pull."
+    },
+    {
+      "id": "hint-cross",
+      "requiredFlagNotSet": "chapter_two",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "You have everything you came for on this side.",
+      "explicitSolutionText": "At the lake bank, click the boat to cross to the tower."
+    },
+    {
+      "id": "hint-gate",
+      "requiredFlagNotSet": "gate_open",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": true
+        }
+      ],
+      "nudgeText": "Look above the door. The serpent goes past four hands. Begin at its head.",
+      "explicitSolutionText": "Click the carving over the door. Follow the serpent from its head, top right: 3, 1, 4, 2 fingers. Step back, click the door, enter 3142 and press Enter."
+    },
+    {
+      "id": "hint-count",
+      "requiredFlagNotSet": "count_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": true
+        }
+      ],
+      "nudgeText": "They say a thousand. The slab in the middle of the hall shows how many rows there really are.",
+      "explicitSolutionText": "In the hall of pillars, click the slab with dots. 27 times 37 is 999. Enter 999 and press Enter."
+    },
+    {
+      "id": "hint-silt",
+      "requiredFlagNotSet": "silt_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": true
+        }
+      ],
+      "nudgeText": "The lake left a heap of mud, and things in it.",
+      "explicitSolutionText": "In the hall of pillars, click the heap of mud on the right and find all twelve things."
+    },
+    {
+      "id": "hint-mud",
+      "requiredFlagNotSet": "prints_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": true
+        }
+      ],
+      "nudgeText": "You have seen five of those shoes before: four on the veranda and one pair in a trunk.",
+      "explicitSolutionText": "In the hall of pillars, click the footprints on the floor. 1 Hale, 2 Murugan, 3 Raghavan, 4 Thangam, 5 The nurse. Then check it."
+    },
+    {
+      "id": "hint-singing",
+      "requiredFlagNotSet": "stones_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": true
+        }
+      ],
+      "nudgeText": "A thick pillar has a low voice. The dancers begin with the heaviest.",
+      "explicitSolutionText": "Click the mallet at the bottom of the screen to hold it, then click the five thin pillars on the left. Strike them from thickest to thinnest: first, third, fifth, second, fourth."
+    },
+    {
+      "id": "hint-enter",
+      "requiredFlagNotSet": "lamp_lit",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": true
+        }
+      ],
+      "nudgeText": "The singing opened something at the far end of the hall.",
+      "explicitSolutionText": "In the hall of pillars, click the door at the far end. When your lantern goes out, click it to light it again."
+    },
+    {
+      "id": "hint-square",
+      "requiredFlagNotSet": "wall_open",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": true
+        }
+      ],
+      "nudgeText": "Every row and every column makes fifteen. You have a page that says which number is which. The one that is not on the page must be nine.",
+      "explicitSolutionText": "In the corridor, click the wall of number stones. Top gap: stone F. Left gap: stone C. Bottom row: stone A in the middle, stone D on the right. Then check it."
+    },
+    {
+      "id": "hint-end",
+      "requiredFlagNotSet": "ended",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": true
+        }
+      ],
+      "nudgeText": "The wall is open.",
+      "explicitSolutionText": "In the corridor, click the opening where the number stones were."
+    }
+  ]
+}

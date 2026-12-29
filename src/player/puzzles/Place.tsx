@@ -34,7 +34,7 @@ export function Place({ puzzle, assets, placed, onPlace, onSolve }: Props) {
       onDragEnd={(e) => { const t = e as PointerEvent; drop(p.id, t.clientX, t.clientY); window.setTimeout(() => (dragged.current = false)); }}
       onClick={(e) => { e.stopPropagation(); if (dragged.current) return; const there = Object.keys(placed).find((k) => placed[k] === p.id); if (held && held !== p.id && there) return move(held, there); audio.ui('click'); setHeld(held === p.id ? null : p.id); }}
       className={`relative flex min-h-10 max-w-36 touch-none items-center phone:!touch-manipulation gap-2 rounded-md border px-2.5 py-1 text-left text-[13px] leading-tight font-medium shadow-[0_4px_10px_-4px_#000a] !cursor-grab !opacity-100 ${held === p.id ? 'border-[#fff0c4] bg-brass text-[#1d1204]' : done ? 'border-verdigris bg-[#24463c] text-ivory' : 'border-[#c79a4b] bg-[#3b2413] text-[#fbeccb]'}`}>
-      {p.image && <img src={assets.resolve(p.image)} alt="" draggable={false} className="-ml-1 size-8 shrink-0 rounded-full object-cover" />}{p.label}
+      {p.image && <img src={assets.resolve(p.image)} alt="" draggable={false} className={`-ml-1 shrink-0 object-cover ${puzzle.bigPictures ? 'size-14 rounded-md phone:size-10' : 'size-8 rounded-full'}`} />}{p.label}
     </motion.button>
   );
   return (
