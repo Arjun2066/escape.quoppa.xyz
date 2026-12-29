@@ -1,0 +1,6138 @@
+{
+  "schemaVersion": 1,
+  "id": "house-of-forty-doors",
+  "title": "The House of Forty Doors",
+  "subtitle": "Four minutes of darkness. One old lady, one necklace, and nobody left the house.",
+  "description": "Karaikudi, November 1962. On the night before a wedding the lights go out, and when they come back the bride's grandmother has vanished with her gold. Search the mansion, listen to the family, and mark every door you find. Chapters one and two of six.",
+  "author": "Quoppa Escape Studio",
+  "difficulty": "medium",
+  "estimatedMinutes": 35,
+  "cover": "assets/images/cover.webp",
+  "startView": "veranda",
+  "intro": "Karaikudi, Wednesday 14 November 1962.\n\nYou are a private detective from Madras, here because of a letter from a woman you had never met. You had shaken her hand, eaten her dinner and admired her necklace on its stand.\n\nAt 8:40 the lights went out. At 8:44 they came back. Her swing was still moving.",
+  "audio": {
+    "music": {
+      "src": "assets/audio/music.mp3",
+      "volume": 0.26
+    },
+    "ambience": [
+      {
+        "src": "assets/audio/rain.mp3",
+        "volume": 0.3
+      },
+      {
+        "src": "assets/audio/swing.mp3",
+        "volume": 0.12
+      }
+    ]
+  },
+  "flags": {
+    "bag_open": false,
+    "clock_done": false,
+    "foot_seen": false,
+    "seats_done": false,
+    "plan_found": false,
+    "chapter_two": false,
+    "fuse_done": false,
+    "ledger_read": false,
+    "leaves_done": false,
+    "tray_seen": false,
+    "kitchen_done": false,
+    "store_done": false,
+    "page_made": false,
+    "chart_read": false,
+    "scales_done": false,
+    "confessed": false,
+    "heard_kasi": false,
+    "heard_somu": false,
+    "heard_nat": false,
+    "heard_alam": false,
+    "heard_mya": false,
+    "heard_valli": false,
+    "heard_muth": false
+  },
+  "items": [
+    {
+      "id": "magnifying-glass",
+      "name": "Magnifying glass",
+      "description": "She asked you to bring it.",
+      "lore": "A good Madras lens in a brass ring. Hold it over anything small.",
+      "icon": "assets/images/items/magnifying-glass.webp",
+      "spin": {
+        "src": "assets/images/items/magnifying-glass-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "pocket-watch",
+      "name": "Pocket watch",
+      "description": "It says 8:50, and it is never wrong.",
+      "lore": "Your father's. You set it by the station clock when you got off the train, and it has not lost a second since.",
+      "icon": "assets/images/items/pocket-watch.webp",
+      "spin": {
+        "src": "assets/images/items/pocket-watch-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "brass-weights",
+      "name": "Box of brass weights",
+      "description": "Six weights, 568 grams in all.",
+      "lore": "500, 50, 10, 5, 2 and 1. They are the everyday kitchen kind, but somebody has polished this set recently.",
+      "icon": "assets/images/items/brass-weights.webp",
+      "spin": {
+        "src": "assets/images/items/brass-weights-spin.webp",
+        "frames": 24,
+        "columns": 6
+      }
+    },
+    {
+      "id": "left-half",
+      "name": "Torn page, left half",
+      "description": "\"October, by...\" and half a sum.",
+      "lore": "Left pan: N. Right pan: 500... The rest is torn away.",
+      "icon": "assets/images/items/left-half.webp"
+    },
+    {
+      "id": "right-half",
+      "name": "Torn page, right half",
+      "description": "The end of a sum: \"...of them\".",
+      "lore": "\"...50, 10, 5, 2, 1.\" The tear is fresh and the ink is not.",
+      "icon": "assets/images/items/right-half.webp"
+    },
+    {
+      "id": "october-page",
+      "name": "October page",
+      "description": "Something called N, weighed at night.",
+      "lore": "Left pan: N. Right pan: 500, 50, 10, 5, 2, 1.\n\nN = 71 of them.\n\nSeventy-one of what?",
+      "icon": "assets/images/items/october-page.webp"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "mend-page",
+      "ingredients": [
+        "left-half",
+        "right-half"
+      ],
+      "result": "october-page",
+      "text": "The two edges fit. It is a page from a kitchen notebook.",
+      "actions": [
+        {
+          "type": "setFlag",
+          "flag": "page_made",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/paper.mp3",
+          "volume": 0.6
+        }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "letter-note",
+      "type": "note",
+      "title": "A letter from Karaikudi",
+      "style": "parchment",
+      "onSolve": [],
+      "pages": [
+        {
+          "heading": "10 November 1962",
+          "body": "To the detective,\n\nCome for my granddaughter's wedding. The food will be good. Bring your magnifying glass.\n\nVisalakshi"
+        }
+      ]
+    },
+    {
+      "id": "slow-clock",
+      "type": "keypad",
+      "title": "The hall clock",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "4",
+      "prompt": "The clock says 8:46. Your watch says 8:50. How many minutes was the power off?",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "clock_done",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/brass.mp3",
+          "volume": 0.4
+        },
+        {
+          "type": "showDialogue",
+          "text": "An electric clock stops when the power stops. Four minutes slow means four minutes dark, to the minute. Faults are never that tidy."
+        },
+        {
+          "type": "addClue",
+          "clueId": "slow-clock"
+        }
+      ]
+    },
+    {
+      "id": "seating",
+      "type": "place",
+      "title": "The hall at 8:40",
+      "prompt": "Put all eight people where they were when the lights went out.",
+      "image": "assets/images/hall-plan.svg",
+      "showScore": true,
+      "notes": [
+        "Kasi: \"By the door to the veranda.\"",
+        "Somu: \"You can hear it hum.\"",
+        "Natarajan: \"I could have touched it.\"",
+        "Alamelu: \"I could see over everyone.\"",
+        "Mya: \"The metal was still warm.\"",
+        "Valli: \"I was holding her hand.\"",
+        "Muthamma: \"With the coffee.\""
+      ],
+      "pieces": [
+        {
+          "id": "somu",
+          "label": "Somu",
+          "image": "assets/images/people/somu.webp"
+        },
+        {
+          "id": "aachi",
+          "label": "Visalakshi Aachi",
+          "image": "assets/images/people/aachi.webp"
+        },
+        {
+          "id": "mya",
+          "label": "Mya",
+          "image": "assets/images/people/mya.webp"
+        },
+        {
+          "id": "kasi",
+          "label": "Kasi",
+          "image": "assets/images/people/kasi.webp"
+        },
+        {
+          "id": "muthamma",
+          "label": "Muthamma",
+          "image": "assets/images/people/muthamma.webp"
+        },
+        {
+          "id": "valli",
+          "label": "Valli",
+          "image": "assets/images/people/valli.webp"
+        },
+        {
+          "id": "alamelu",
+          "label": "Alamelu",
+          "image": "assets/images/people/alamelu.webp"
+        },
+        {
+          "id": "natarajan",
+          "label": "Natarajan",
+          "image": "assets/images/people/natarajan.webp"
+        }
+      ],
+      "places": [
+        {
+          "id": "swing",
+          "label": "On the swing",
+          "x": 49,
+          "y": 33,
+          "answer": "aachi"
+        },
+        {
+          "id": "beside",
+          "label": "Beside the swing",
+          "x": 29,
+          "y": 33,
+          "answer": "valli"
+        },
+        {
+          "id": "behind",
+          "label": "Behind the necklace",
+          "x": 70,
+          "y": 43,
+          "answer": "natarajan"
+        },
+        {
+          "id": "vdoor",
+          "label": "Veranda door",
+          "x": 12,
+          "y": 56,
+          "answer": "kasi"
+        },
+        {
+          "id": "clock",
+          "label": "Under the clock",
+          "x": 86,
+          "y": 17,
+          "answer": "somu"
+        },
+        {
+          "id": "passage",
+          "label": "In the passage",
+          "x": 87,
+          "y": 76,
+          "answer": "muthamma"
+        },
+        {
+          "id": "lamp",
+          "label": "By the brass lamp",
+          "x": 30,
+          "y": 75,
+          "answer": "mya"
+        },
+        {
+          "id": "step",
+          "label": "On the stage step",
+          "x": 57,
+          "y": 83,
+          "answer": "alamelu"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "seats_done",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/paper.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "showDialogue",
+          "speaker": "Natarajan",
+          "text": "That is how it was, detective. All of us facing the necklace, and nobody at all by the portrait wall."
+        },
+        {
+          "type": "addClue",
+          "clueId": "seats"
+        }
+      ]
+    },
+    {
+      "id": "trays",
+      "type": "clutter",
+      "title": "The wedding trays",
+      "image": "assets/images/trays.webp",
+      "prompt": "Everything the bride needs by six in the morning, and a few things she does not.",
+      "targets": [
+        {
+          "id": "plan",
+          "label": "Builder's plan",
+          "polygon": [
+            {
+              "x": 29.45,
+              "y": 24.02
+            },
+            {
+              "x": 36.36,
+              "y": 18.45
+            },
+            {
+              "x": 45.13,
+              "y": 14.39
+            },
+            {
+              "x": 45.49,
+              "y": 15.64
+            },
+            {
+              "x": 45.76,
+              "y": 17.19
+            },
+            {
+              "x": 45.74,
+              "y": 17.71
+            },
+            {
+              "x": 38.45,
+              "y": 23.41
+            },
+            {
+              "x": 30.12,
+              "y": 27.35
+            },
+            {
+              "x": 29.92,
+              "y": 27.02
+            },
+            {
+              "x": 29.56,
+              "y": 25.22
+            }
+          ]
+        },
+        {
+          "id": "conch",
+          "label": "Conch shell",
+          "polygon": [
+            {
+              "x": 71.67,
+              "y": 64.73
+            },
+            {
+              "x": 73.53,
+              "y": 58.19
+            },
+            {
+              "x": 74.8,
+              "y": 56.13
+            },
+            {
+              "x": 78.07,
+              "y": 55.33
+            },
+            {
+              "x": 80.06,
+              "y": 55.75
+            },
+            {
+              "x": 81.71,
+              "y": 57.38
+            },
+            {
+              "x": 82.26,
+              "y": 64.84
+            },
+            {
+              "x": 81.1,
+              "y": 67.89
+            },
+            {
+              "x": 77.69,
+              "y": 71.18
+            },
+            {
+              "x": 70.12,
+              "y": 72.01
+            }
+          ]
+        },
+        {
+          "id": "bangles",
+          "label": "Glass bangles",
+          "polygon": [
+            {
+              "x": 21.5,
+              "y": 60.22
+            },
+            {
+              "x": 23.25,
+              "y": 53.84
+            },
+            {
+              "x": 25.02,
+              "y": 50.78
+            },
+            {
+              "x": 28.85,
+              "y": 50.36
+            },
+            {
+              "x": 30.34,
+              "y": 52.12
+            },
+            {
+              "x": 30.64,
+              "y": 57.74
+            },
+            {
+              "x": 28.07,
+              "y": 65.82
+            },
+            {
+              "x": 24.45,
+              "y": 67.86
+            },
+            {
+              "x": 22.37,
+              "y": 66.96
+            },
+            {
+              "x": 21.57,
+              "y": 65.42
+            }
+          ]
+        },
+        {
+          "id": "pen",
+          "label": "Fountain pen",
+          "polygon": [
+            {
+              "x": 52.65,
+              "y": 45.27
+            },
+            {
+              "x": 53.86,
+              "y": 45.95
+            },
+            {
+              "x": 59.65,
+              "y": 51.74
+            },
+            {
+              "x": 62.0,
+              "y": 56.45
+            },
+            {
+              "x": 62.18,
+              "y": 56.82
+            },
+            {
+              "x": 61.73,
+              "y": 57.93
+            },
+            {
+              "x": 61.49,
+              "y": 58.36
+            },
+            {
+              "x": 61.26,
+              "y": 58.1
+            },
+            {
+              "x": 57.51,
+              "y": 54.77
+            },
+            {
+              "x": 53.3,
+              "y": 47.21
+            }
+          ]
+        },
+        {
+          "id": "spectacles",
+          "label": "Spectacles",
+          "polygon": [
+            {
+              "x": 78.28,
+              "y": 31.99
+            },
+            {
+              "x": 83.19,
+              "y": 23.23
+            },
+            {
+              "x": 86.76,
+              "y": 25.01
+            },
+            {
+              "x": 87.45,
+              "y": 25.83
+            },
+            {
+              "x": 89.56,
+              "y": 29.32
+            },
+            {
+              "x": 89.16,
+              "y": 30.47
+            },
+            {
+              "x": 87.26,
+              "y": 35.15
+            },
+            {
+              "x": 82.89,
+              "y": 39.4
+            },
+            {
+              "x": 82.67,
+              "y": 39.37
+            },
+            {
+              "x": 78.19,
+              "y": 32.3
+            }
+          ]
+        },
+        {
+          "id": "ticket",
+          "label": "Cinema ticket",
+          "polygon": [
+            {
+              "x": 42.35,
+              "y": 75.03
+            },
+            {
+              "x": 50.09,
+              "y": 71.8
+            },
+            {
+              "x": 51.06,
+              "y": 79.27
+            },
+            {
+              "x": 43.27,
+              "y": 82.56
+            }
+          ]
+        },
+        {
+          "id": "horse",
+          "label": "Toy horse",
+          "polygon": [
+            {
+              "x": 6.29,
+              "y": 29.02
+            },
+            {
+              "x": 7.41,
+              "y": 19.01
+            },
+            {
+              "x": 14.68,
+              "y": 21.11
+            },
+            {
+              "x": 15.21,
+              "y": 22.41
+            },
+            {
+              "x": 15.77,
+              "y": 26.11
+            },
+            {
+              "x": 15.49,
+              "y": 30.81
+            },
+            {
+              "x": 13.9,
+              "y": 33.31
+            },
+            {
+              "x": 12.88,
+              "y": 33.74
+            },
+            {
+              "x": 10.53,
+              "y": 33.52
+            },
+            {
+              "x": 6.62,
+              "y": 30.34
+            }
+          ]
+        },
+        {
+          "id": "anklet",
+          "label": "Anklet of bells",
+          "polygon": [
+            {
+              "x": 57.62,
+              "y": 23.22
+            },
+            {
+              "x": 58.83,
+              "y": 18.05
+            },
+            {
+              "x": 60.44,
+              "y": 16.65
+            },
+            {
+              "x": 65.31,
+              "y": 17.19
+            },
+            {
+              "x": 66.58,
+              "y": 19.19
+            },
+            {
+              "x": 66.97,
+              "y": 21.7
+            },
+            {
+              "x": 66.4,
+              "y": 25.83
+            },
+            {
+              "x": 64.17,
+              "y": 28.35
+            },
+            {
+              "x": 60.07,
+              "y": 28.35
+            },
+            {
+              "x": 57.99,
+              "y": 25.75
+            }
+          ]
+        },
+        {
+          "id": "matches",
+          "label": "Matchbox",
+          "polygon": [
+            {
+              "x": 30.77,
+              "y": 43.06
+            },
+            {
+              "x": 32.4,
+              "y": 38.49
+            },
+            {
+              "x": 37.67,
+              "y": 42.11
+            },
+            {
+              "x": 38.61,
+              "y": 43.52
+            },
+            {
+              "x": 38.7,
+              "y": 43.89
+            },
+            {
+              "x": 38.69,
+              "y": 44.04
+            },
+            {
+              "x": 37.4,
+              "y": 49.16
+            },
+            {
+              "x": 37.3,
+              "y": 49.24
+            },
+            {
+              "x": 34.71,
+              "y": 48.58
+            },
+            {
+              "x": 31.04,
+              "y": 43.7
+            }
+          ]
+        },
+        {
+          "id": "key",
+          "label": "Key on a ring",
+          "polygon": [
+            {
+              "x": 73.15,
+              "y": 17.39
+            },
+            {
+              "x": 73.35,
+              "y": 16.09
+            },
+            {
+              "x": 74.19,
+              "y": 14.43
+            },
+            {
+              "x": 77.36,
+              "y": 13.66
+            },
+            {
+              "x": 78.43,
+              "y": 14.12
+            },
+            {
+              "x": 79.67,
+              "y": 15.89
+            },
+            {
+              "x": 80.15,
+              "y": 18.88
+            },
+            {
+              "x": 79.72,
+              "y": 33.01
+            },
+            {
+              "x": 78.29,
+              "y": 33.63
+            },
+            {
+              "x": 73.34,
+              "y": 20.95
+            }
+          ]
+        },
+        {
+          "id": "coconut",
+          "label": "Coconut",
+          "polygon": [
+            {
+              "x": 7.87,
+              "y": 69.12
+            },
+            {
+              "x": 10.99,
+              "y": 64.03
+            },
+            {
+              "x": 14.11,
+              "y": 63.68
+            },
+            {
+              "x": 17.13,
+              "y": 65.79
+            },
+            {
+              "x": 18.99,
+              "y": 72.47
+            },
+            {
+              "x": 18.38,
+              "y": 78.3
+            },
+            {
+              "x": 14.91,
+              "y": 82.72
+            },
+            {
+              "x": 10.8,
+              "y": 82.18
+            },
+            {
+              "x": 8.57,
+              "y": 79.18
+            },
+            {
+              "x": 7.63,
+              "y": 74.89
+            }
+          ]
+        },
+        {
+          "id": "case",
+          "label": "Cigarette case",
+          "polygon": [
+            {
+              "x": 59.09,
+              "y": 71.13
+            },
+            {
+              "x": 66.45,
+              "y": 67.84
+            },
+            {
+              "x": 66.52,
+              "y": 67.9
+            },
+            {
+              "x": 68.07,
+              "y": 76.9
+            },
+            {
+              "x": 68.06,
+              "y": 76.99
+            },
+            {
+              "x": 68.04,
+              "y": 77.01
+            },
+            {
+              "x": 60.61,
+              "y": 80.4
+            },
+            {
+              "x": 60.58,
+              "y": 80.4
+            },
+            {
+              "x": 60.55,
+              "y": 80.33
+            },
+            {
+              "x": 59.07,
+              "y": 71.25
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "plan_found",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/paper.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "showDialogue",
+          "text": "You unroll the builder's plan, dated 1907, and count the doors. Then you count again. Thirty-nine."
+        },
+        {
+          "type": "showDialogue",
+          "speaker": "Natarajan",
+          "text": "Forty, detective. The house of forty doors. Ask any rickshaw man in Karaikudi."
+        },
+        {
+          "type": "addClue",
+          "clueId": "thirty-nine"
+        }
+      ]
+    },
+    {
+      "id": "fuse-box",
+      "type": "place",
+      "title": "The fuse box",
+      "prompt": "The labels have fallen off. Which fuse feeds which room?",
+      "image": "assets/images/fuses.webp",
+      "showScore": true,
+      "notes": [
+        "The kitchen fuse is at the far right.",
+        "The veranda fuse is next to the kitchen.",
+        "The hall fuse is in the middle.",
+        "The office fuse is somewhere to the left of the dining fuse.",
+        "The passage has no fuse of its own. It shares with the dining room."
+      ],
+      "pieces": [
+        {
+          "id": "hall",
+          "label": "Great hall"
+        },
+        {
+          "id": "kitchen",
+          "label": "Kitchen"
+        },
+        {
+          "id": "office",
+          "label": "Office"
+        },
+        {
+          "id": "veranda",
+          "label": "Veranda"
+        },
+        {
+          "id": "dining",
+          "label": "Dining and passage"
+        }
+      ],
+      "places": [
+        {
+          "id": "fuse-1",
+          "label": "",
+          "x": 16.5,
+          "y": 80,
+          "answer": "office"
+        },
+        {
+          "id": "fuse-2",
+          "label": "",
+          "x": 33.2,
+          "y": 80,
+          "answer": "dining"
+        },
+        {
+          "id": "fuse-3",
+          "label": "",
+          "x": 50,
+          "y": 80,
+          "answer": "hall"
+        },
+        {
+          "id": "fuse-4",
+          "label": "",
+          "x": 66.8,
+          "y": 80,
+          "answer": "veranda"
+        },
+        {
+          "id": "fuse-5",
+          "label": "",
+          "x": 83.5,
+          "y": 80,
+          "answer": "kitchen"
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "fuse_done",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/clunk.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "showDialogue",
+          "text": "Four fuses wear a year of dust. The hall fuse has none, and it is not burnt. Somebody pulled it out and pushed it back, and left a thumbprint, bright yellow. Turmeric."
+        },
+        {
+          "type": "addClue",
+          "clueId": "fuse"
+        },
+        {
+          "type": "showDialogue",
+          "text": "And the passage shares the dining room fuse, which nobody touched. The passage was lit the whole time."
+        },
+        {
+          "type": "addClue",
+          "clueId": "passage-lit"
+        }
+      ]
+    },
+    {
+      "id": "kitchen-ledger",
+      "type": "note",
+      "title": "The kitchen ledger",
+      "style": "parchment",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "ledger_read",
+          "value": true
+        }
+      ],
+      "pages": [
+        {
+          "heading": "Wednesday",
+          "body": "Banana leaves, cut fresh this morning: 40\n\nLunch, before the rain: 14 sat down\n\nDinner, at half past seven: 9 sat down\n\nOne leaf for each person. The rest are in the brass pot, tied, for the wedding."
+        },
+        {
+          "heading": "Remember",
+          "body": "Written up at half past eight and nobody to eat again tonight.\n\nTomorrow: 200 leaves from the garden at four in the morning, rain or no rain.\n\nKasi to have less salt. He will complain.\n\nM."
+        }
+      ]
+    },
+    {
+      "id": "leaf-count",
+      "type": "keypad",
+      "title": "The bundle of leaves",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "17",
+      "prompt": "Going by the ledger, how many leaves should be left in the bundle?",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "leaves_done",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/paper.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "showDialogue",
+          "text": "Seventeen. You untie the bundle and count. Sixteen. Somebody was served dinner after half past eight."
+        },
+        {
+          "type": "addClue",
+          "clueId": "leaves"
+        },
+        {
+          "type": "showDialogue",
+          "speaker": "Somu",
+          "text": "Counting leaves, detective? Marvellous. All this fuss over some gilded copper."
+        },
+        {
+          "type": "addClue",
+          "clueId": "somu-slip",
+          "quiet": true
+        }
+      ]
+    },
+    {
+      "id": "counter-search",
+      "type": "clutter",
+      "title": "Muthamma's table",
+      "image": "assets/images/counter.webp",
+      "prompt": "She would like it all put back where it was.",
+      "targets": [
+        {
+          "id": "page",
+          "label": "Torn paper",
+          "polygon": [
+            {
+              "x": 65.08,
+              "y": 66.1
+            },
+            {
+              "x": 72.45,
+              "y": 60.21
+            },
+            {
+              "x": 77.28,
+              "y": 75.25
+            },
+            {
+              "x": 69.83,
+              "y": 81.4
+            }
+          ]
+        },
+        {
+          "id": "weights",
+          "label": "Brass weights",
+          "polygon": [
+            {
+              "x": 7.07,
+              "y": 23.36
+            },
+            {
+              "x": 8.59,
+              "y": 21.51
+            },
+            {
+              "x": 21.08,
+              "y": 17.76
+            },
+            {
+              "x": 21.48,
+              "y": 18.03
+            },
+            {
+              "x": 22.93,
+              "y": 21.78
+            },
+            {
+              "x": 23.27,
+              "y": 29.9
+            },
+            {
+              "x": 23.04,
+              "y": 30.56
+            },
+            {
+              "x": 9.74,
+              "y": 36.41
+            },
+            {
+              "x": 8.47,
+              "y": 34.61
+            },
+            {
+              "x": 6.94,
+              "y": 26.98
+            }
+          ]
+        },
+        {
+          "id": "filter",
+          "label": "Coffee filter",
+          "polygon": [
+            {
+              "x": 79.23,
+              "y": 27.97
+            },
+            {
+              "x": 81.58,
+              "y": 20.32
+            },
+            {
+              "x": 82.59,
+              "y": 19.02
+            },
+            {
+              "x": 85.85,
+              "y": 18.88
+            },
+            {
+              "x": 87.6,
+              "y": 20.98
+            },
+            {
+              "x": 88.1,
+              "y": 23.55
+            },
+            {
+              "x": 87.65,
+              "y": 27.4
+            },
+            {
+              "x": 84.67,
+              "y": 32.96
+            },
+            {
+              "x": 81.08,
+              "y": 33.61
+            },
+            {
+              "x": 79.27,
+              "y": 30.92
+            }
+          ]
+        },
+        {
+          "id": "chillies",
+          "label": "Three green chillies",
+          "polygon": [
+            {
+              "x": 39.13,
+              "y": 71.0
+            },
+            {
+              "x": 46.4,
+              "y": 67.77
+            },
+            {
+              "x": 47.16,
+              "y": 69.42
+            },
+            {
+              "x": 46.33,
+              "y": 72.5
+            },
+            {
+              "x": 45.31,
+              "y": 76.36
+            },
+            {
+              "x": 44.13,
+              "y": 78.17
+            },
+            {
+              "x": 42.11,
+              "y": 78.62
+            },
+            {
+              "x": 40.55,
+              "y": 79.38
+            },
+            {
+              "x": 39.96,
+              "y": 78.79
+            },
+            {
+              "x": 38.83,
+              "y": 72.26
+            }
+          ]
+        },
+        {
+          "id": "garlic",
+          "label": "Garlic",
+          "polygon": [
+            {
+              "x": 55.51,
+              "y": 38.58
+            },
+            {
+              "x": 56.43,
+              "y": 37.12
+            },
+            {
+              "x": 59.24,
+              "y": 37.15
+            },
+            {
+              "x": 59.77,
+              "y": 37.85
+            },
+            {
+              "x": 60.26,
+              "y": 39.84
+            },
+            {
+              "x": 59.83,
+              "y": 43.31
+            },
+            {
+              "x": 59.21,
+              "y": 44.19
+            },
+            {
+              "x": 57.05,
+              "y": 44.48
+            },
+            {
+              "x": 55.78,
+              "y": 43.41
+            },
+            {
+              "x": 55.42,
+              "y": 42.17
+            }
+          ]
+        },
+        {
+          "id": "pin",
+          "label": "Rolling pin",
+          "polygon": [
+            {
+              "x": 16.35,
+              "y": 66.95
+            },
+            {
+              "x": 17.09,
+              "y": 66.23
+            },
+            {
+              "x": 19.53,
+              "y": 66.88
+            },
+            {
+              "x": 30.21,
+              "y": 74.45
+            },
+            {
+              "x": 32.6,
+              "y": 77.03
+            },
+            {
+              "x": 32.88,
+              "y": 78.18
+            },
+            {
+              "x": 32.11,
+              "y": 79.2
+            },
+            {
+              "x": 29.31,
+              "y": 78.22
+            },
+            {
+              "x": 18.61,
+              "y": 70.6
+            },
+            {
+              "x": 16.56,
+              "y": 68.36
+            }
+          ]
+        },
+        {
+          "id": "ladle",
+          "label": "Steel ladle",
+          "polygon": [
+            {
+              "x": 57.63,
+              "y": 22.21
+            },
+            {
+              "x": 57.81,
+              "y": 19.53
+            },
+            {
+              "x": 58.28,
+              "y": 18.45
+            },
+            {
+              "x": 59.57,
+              "y": 17.58
+            },
+            {
+              "x": 72.34,
+              "y": 17.11
+            },
+            {
+              "x": 72.44,
+              "y": 18.12
+            },
+            {
+              "x": 60.51,
+              "y": 25.58
+            },
+            {
+              "x": 59.68,
+              "y": 25.87
+            },
+            {
+              "x": 58.94,
+              "y": 25.6
+            },
+            {
+              "x": 57.98,
+              "y": 24.15
+            }
+          ]
+        },
+        {
+          "id": "pliers",
+          "label": "Pliers",
+          "polygon": [
+            {
+              "x": 29.34,
+              "y": 43.68
+            },
+            {
+              "x": 29.5,
+              "y": 43.36
+            },
+            {
+              "x": 32.48,
+              "y": 45.34
+            },
+            {
+              "x": 36.31,
+              "y": 48.21
+            },
+            {
+              "x": 37.58,
+              "y": 51.55
+            },
+            {
+              "x": 38.08,
+              "y": 53.11
+            },
+            {
+              "x": 36.86,
+              "y": 55.61
+            },
+            {
+              "x": 36.46,
+              "y": 55.66
+            },
+            {
+              "x": 35.17,
+              "y": 54.21
+            },
+            {
+              "x": 31.0,
+              "y": 48.35
+            }
+          ]
+        },
+        {
+          "id": "candle",
+          "label": "Candle stub",
+          "polygon": [
+            {
+              "x": 88.11,
+              "y": 57.89
+            },
+            {
+              "x": 89.22,
+              "y": 56.5
+            },
+            {
+              "x": 92.53,
+              "y": 56.81
+            },
+            {
+              "x": 93.92,
+              "y": 59.34
+            },
+            {
+              "x": 93.99,
+              "y": 64.01
+            },
+            {
+              "x": 93.48,
+              "y": 65.32
+            },
+            {
+              "x": 91.96,
+              "y": 66.34
+            },
+            {
+              "x": 89.55,
+              "y": 66.01
+            },
+            {
+              "x": 88.67,
+              "y": 65.07
+            },
+            {
+              "x": 87.73,
+              "y": 60.63
+            }
+          ]
+        },
+        {
+          "id": "spoon",
+          "label": "Wooden spoon",
+          "polygon": [
+            {
+              "x": 45.01,
+              "y": 50.81
+            },
+            {
+              "x": 45.38,
+              "y": 49.87
+            },
+            {
+              "x": 46.36,
+              "y": 49.54
+            },
+            {
+              "x": 47.13,
+              "y": 50.1
+            },
+            {
+              "x": 49.21,
+              "y": 51.19
+            },
+            {
+              "x": 55.95,
+              "y": 70.31
+            },
+            {
+              "x": 55.36,
+              "y": 71.17
+            },
+            {
+              "x": 45.86,
+              "y": 54.86
+            },
+            {
+              "x": 45.28,
+              "y": 53.58
+            },
+            {
+              "x": 44.98,
+              "y": 52.13
+            }
+          ]
+        },
+        {
+          "id": "cup",
+          "label": "Broken cup",
+          "polygon": [
+            {
+              "x": 6.21,
+              "y": 58.35
+            },
+            {
+              "x": 6.45,
+              "y": 55.22
+            },
+            {
+              "x": 7.03,
+              "y": 53.69
+            },
+            {
+              "x": 7.89,
+              "y": 52.59
+            },
+            {
+              "x": 8.89,
+              "y": 52.08
+            },
+            {
+              "x": 13.68,
+              "y": 51.58
+            },
+            {
+              "x": 14.61,
+              "y": 52.69
+            },
+            {
+              "x": 15.45,
+              "y": 67.04
+            },
+            {
+              "x": 14.36,
+              "y": 70.04
+            },
+            {
+              "x": 6.75,
+              "y": 61.08
+            }
+          ]
+        },
+        {
+          "id": "cat",
+          "label": "Stone cat",
+          "polygon": [
+            {
+              "x": 73.9,
+              "y": 44.53
+            },
+            {
+              "x": 74.61,
+              "y": 42.6
+            },
+            {
+              "x": 78.11,
+              "y": 42.72
+            },
+            {
+              "x": 79.72,
+              "y": 45.06
+            },
+            {
+              "x": 81.68,
+              "y": 50.38
+            },
+            {
+              "x": 81.19,
+              "y": 51.92
+            },
+            {
+              "x": 79.18,
+              "y": 55.38
+            },
+            {
+              "x": 76.08,
+              "y": 55.63
+            },
+            {
+              "x": 75.21,
+              "y": 53.65
+            },
+            {
+              "x": 73.67,
+              "y": 46.83
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "left-half"
+        },
+        {
+          "type": "giveItem",
+          "itemId": "brass-weights"
+        },
+        {
+          "type": "setFlag",
+          "flag": "kitchen_done",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/brass.mp3",
+          "volume": 0.5
+        },
+        {
+          "type": "showDialogue",
+          "text": "Half a page from a notebook, torn down the middle, and a box of weights with nothing to weigh."
+        }
+      ]
+    },
+    {
+      "id": "shelf-search",
+      "type": "clutter",
+      "title": "The store room shelves",
+      "image": "assets/images/shelves.webp",
+      "prompt": "Thirty years of things that might be useful one day.",
+      "targets": [
+        {
+          "id": "page",
+          "label": "Torn paper",
+          "polygon": [
+            {
+              "x": 37.21,
+              "y": 27.47
+            },
+            {
+              "x": 40.59,
+              "y": 14.1
+            },
+            {
+              "x": 47.86,
+              "y": 18.1
+            },
+            {
+              "x": 44.58,
+              "y": 31.64
+            }
+          ]
+        },
+        {
+          "id": "thread",
+          "label": "Red thread",
+          "polygon": [
+            {
+              "x": 59.02,
+              "y": 75.2
+            },
+            {
+              "x": 62.38,
+              "y": 71.86
+            },
+            {
+              "x": 69.53,
+              "y": 73.9
+            },
+            {
+              "x": 70.45,
+              "y": 74.61
+            },
+            {
+              "x": 71.98,
+              "y": 76.2
+            },
+            {
+              "x": 71.9,
+              "y": 77.92
+            },
+            {
+              "x": 67.03,
+              "y": 80.27
+            },
+            {
+              "x": 60.64,
+              "y": 81.82
+            },
+            {
+              "x": 59.97,
+              "y": 80.52
+            },
+            {
+              "x": 59.18,
+              "y": 77.94
+            }
+          ]
+        },
+        {
+          "id": "trap",
+          "label": "Mousetrap",
+          "polygon": [
+            {
+              "x": 5.76,
+              "y": 69.31
+            },
+            {
+              "x": 12.51,
+              "y": 62.78
+            },
+            {
+              "x": 12.86,
+              "y": 62.49
+            },
+            {
+              "x": 14.4,
+              "y": 61.42
+            },
+            {
+              "x": 14.77,
+              "y": 61.73
+            },
+            {
+              "x": 16.19,
+              "y": 68.84
+            },
+            {
+              "x": 16.12,
+              "y": 69.11
+            },
+            {
+              "x": 7.45,
+              "y": 75.69
+            },
+            {
+              "x": 7.05,
+              "y": 75.45
+            },
+            {
+              "x": 5.68,
+              "y": 69.59
+            }
+          ]
+        },
+        {
+          "id": "binoculars",
+          "label": "Binoculars",
+          "polygon": [
+            {
+              "x": 81.37,
+              "y": 69.55
+            },
+            {
+              "x": 87.9,
+              "y": 61.6
+            },
+            {
+              "x": 92.24,
+              "y": 59.78
+            },
+            {
+              "x": 93.88,
+              "y": 60.24
+            },
+            {
+              "x": 94.66,
+              "y": 61.79
+            },
+            {
+              "x": 94.84,
+              "y": 63.53
+            },
+            {
+              "x": 94.1,
+              "y": 65.63
+            },
+            {
+              "x": 86.0,
+              "y": 73.95
+            },
+            {
+              "x": 82.25,
+              "y": 75.53
+            },
+            {
+              "x": 80.96,
+              "y": 73.92
+            }
+          ]
+        },
+        {
+          "id": "card",
+          "label": "Playing card",
+          "polygon": [
+            {
+              "x": 24.96,
+              "y": 77.05
+            },
+            {
+              "x": 27.34,
+              "y": 66.07
+            },
+            {
+              "x": 32.45,
+              "y": 68.53
+            },
+            {
+              "x": 30.14,
+              "y": 79.57
+            }
+          ]
+        },
+        {
+          "id": "oilcan",
+          "label": "Oil can",
+          "polygon": [
+            {
+              "x": 83.02,
+              "y": 34.2
+            },
+            {
+              "x": 83.3,
+              "y": 31.47
+            },
+            {
+              "x": 83.58,
+              "y": 30.52
+            },
+            {
+              "x": 85.11,
+              "y": 25.85
+            },
+            {
+              "x": 94.59,
+              "y": 17.09
+            },
+            {
+              "x": 94.85,
+              "y": 17.43
+            },
+            {
+              "x": 89.65,
+              "y": 31.92
+            },
+            {
+              "x": 86.39,
+              "y": 35.0
+            },
+            {
+              "x": 85.4,
+              "y": 35.58
+            },
+            {
+              "x": 83.81,
+              "y": 35.56
+            }
+          ]
+        },
+        {
+          "id": "hammer",
+          "label": "Hammer",
+          "polygon": [
+            {
+              "x": 57.75,
+              "y": 41.02
+            },
+            {
+              "x": 58.5,
+              "y": 36.53
+            },
+            {
+              "x": 59.17,
+              "y": 34.61
+            },
+            {
+              "x": 59.79,
+              "y": 33.64
+            },
+            {
+              "x": 60.32,
+              "y": 33.31
+            },
+            {
+              "x": 61.63,
+              "y": 32.86
+            },
+            {
+              "x": 63.54,
+              "y": 32.86
+            },
+            {
+              "x": 73.11,
+              "y": 46.41
+            },
+            {
+              "x": 72.51,
+              "y": 48.63
+            },
+            {
+              "x": 58.42,
+              "y": 41.99
+            }
+          ]
+        },
+        {
+          "id": "marble",
+          "label": "Glass marble",
+          "polygon": [
+            {
+              "x": 47.31,
+              "y": 54.77
+            },
+            {
+              "x": 47.44,
+              "y": 53.78
+            },
+            {
+              "x": 47.77,
+              "y": 53.08
+            },
+            {
+              "x": 50.18,
+              "y": 52.66
+            },
+            {
+              "x": 51.0,
+              "y": 53.78
+            },
+            {
+              "x": 51.1,
+              "y": 56.63
+            },
+            {
+              "x": 50.66,
+              "y": 57.86
+            },
+            {
+              "x": 48.26,
+              "y": 58.26
+            },
+            {
+              "x": 47.77,
+              "y": 57.86
+            },
+            {
+              "x": 47.44,
+              "y": 57.14
+            }
+          ]
+        },
+        {
+          "id": "padlock",
+          "label": "Padlock",
+          "polygon": [
+            {
+              "x": 22.69,
+              "y": 48.07
+            },
+            {
+              "x": 23.34,
+              "y": 46.05
+            },
+            {
+              "x": 26.42,
+              "y": 46.12
+            },
+            {
+              "x": 27.12,
+              "y": 47.24
+            },
+            {
+              "x": 27.96,
+              "y": 50.16
+            },
+            {
+              "x": 28.75,
+              "y": 55.31
+            },
+            {
+              "x": 28.48,
+              "y": 56.42
+            },
+            {
+              "x": 24.57,
+              "y": 58.19
+            },
+            {
+              "x": 23.84,
+              "y": 57.61
+            },
+            {
+              "x": 23.04,
+              "y": 53.74
+            }
+          ]
+        },
+        {
+          "id": "knight",
+          "label": "Chess knight",
+          "polygon": [
+            {
+              "x": 11.69,
+              "y": 33.61
+            },
+            {
+              "x": 12.89,
+              "y": 32.17
+            },
+            {
+              "x": 13.71,
+              "y": 31.61
+            },
+            {
+              "x": 18.12,
+              "y": 35.48
+            },
+            {
+              "x": 18.98,
+              "y": 38.98
+            },
+            {
+              "x": 18.96,
+              "y": 40.3
+            },
+            {
+              "x": 18.02,
+              "y": 42.51
+            },
+            {
+              "x": 16.45,
+              "y": 42.96
+            },
+            {
+              "x": 13.83,
+              "y": 41.4
+            },
+            {
+              "x": 11.8,
+              "y": 34.24
+            }
+          ]
+        },
+        {
+          "id": "postcard",
+          "label": "Postcard",
+          "polygon": [
+            {
+              "x": 70.61,
+              "y": 52.13
+            },
+            {
+              "x": 71.81,
+              "y": 42.21
+            },
+            {
+              "x": 81.07,
+              "y": 46.19
+            },
+            {
+              "x": 79.98,
+              "y": 56.24
+            }
+          ]
+        },
+        {
+          "id": "feather",
+          "label": "Peacock feather",
+          "polygon": [
+            {
+              "x": 47.99,
+              "y": 43.75
+            },
+            {
+              "x": 50.62,
+              "y": 36.67
+            },
+            {
+              "x": 52.39,
+              "y": 31.94
+            },
+            {
+              "x": 57.98,
+              "y": 26.93
+            },
+            {
+              "x": 59.5,
+              "y": 28.14
+            },
+            {
+              "x": 60.01,
+              "y": 30.75
+            },
+            {
+              "x": 56.4,
+              "y": 38.38
+            },
+            {
+              "x": 55.55,
+              "y": 39.5
+            },
+            {
+              "x": 52.7,
+              "y": 40.73
+            },
+            {
+              "x": 48.09,
+              "y": 43.99
+            }
+          ]
+        }
+      ],
+      "onSolve": [
+        {
+          "type": "giveItem",
+          "itemId": "right-half"
+        },
+        {
+          "type": "setFlag",
+          "flag": "store_done",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/paper.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "showDialogue",
+          "text": "The other half was between two pickle jars. Nobody hides a shopping list."
+        }
+      ]
+    },
+    {
+      "id": "scale-sum",
+      "type": "keypad",
+      "title": "The brass scales",
+      "mode": "numeric",
+      "finish": "brass",
+      "solution": "8",
+      "prompt": "All six weights come to 568 grams, and the page says N is 71 of something. What does one of them weigh, in grams?",
+      "onSolve": [
+        {
+          "type": "setFlag",
+          "flag": "scales_done",
+          "value": true
+        },
+        {
+          "type": "playSound",
+          "src": "assets/audio/brass.mp3",
+          "volume": 0.6
+        },
+        {
+          "type": "showDialogue",
+          "text": "Eight grams. That is what one gold sovereign weighs. In October somebody carried a thing called N down to the kitchen, at night, and weighed it in gold."
+        },
+        {
+          "type": "addClue",
+          "clueId": "sovereigns"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "veranda",
+      "name": "Entrance veranda",
+      "kind": "room",
+      "nav": {
+        "right": "hall"
+      },
+      "lighting": {
+        "vignette": 0.42,
+        "warmth": 0.12,
+        "dust": 0.4
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Entrance veranda",
+          "depth": "background",
+          "src": "assets/images/veranda-bg.webp",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "things",
+          "name": "Furniture",
+          "depth": "midground",
+          "src": "assets/images/veranda-mid.webp",
+          "parallax": 14,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "near",
+          "name": "Pillars",
+          "depth": "foreground",
+          "src": "assets/images/veranda-fg.webp",
+          "parallax": 34,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "window-left",
+          "label": "Window",
+          "polygon": [
+            {
+              "x": 12.6,
+              "y": 26
+            },
+            {
+              "x": 28.4,
+              "y": 26
+            },
+            {
+              "x": 28.4,
+              "y": 60
+            },
+            {
+              "x": 12.6,
+              "y": 60
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The road is a river. A bullock cart has been abandoned in the middle of it, by both parties."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "window-right",
+          "label": "Window",
+          "polygon": [
+            {
+              "x": 71.8,
+              "y": 26
+            },
+            {
+              "x": 87.2,
+              "y": 26
+            },
+            {
+              "x": 87.2,
+              "y": 60
+            },
+            {
+              "x": 71.8,
+              "y": 60
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Rain, palms, more rain. No lamp on the road, and no footprints in the mud below the sill."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "front-door",
+          "label": "Front door",
+          "polygon": [
+            {
+              "x": 35.77,
+              "y": 23.7
+            },
+            {
+              "x": 49.87,
+              "y": 20.27
+            },
+            {
+              "x": 50.13,
+              "y": 20.27
+            },
+            {
+              "x": 64.23,
+              "y": 23.7
+            },
+            {
+              "x": 64.56,
+              "y": 24.69
+            },
+            {
+              "x": 62.69,
+              "y": 81.42
+            },
+            {
+              "x": 60.79,
+              "y": 82.18
+            },
+            {
+              "x": 39.21,
+              "y": 82.18
+            },
+            {
+              "x": 37.31,
+              "y": 81.42
+            },
+            {
+              "x": 35.44,
+              "y": 24.69
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/locked.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "markDoor",
+                  "doorId": "d1"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Barred on the inside, and dry behind the bar. Nobody has gone out this way tonight."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "bolted"
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "slippers",
+          "label": "Row of slippers",
+          "polygon": [
+            {
+              "x": 30.92,
+              "y": 86.0
+            },
+            {
+              "x": 32.02,
+              "y": 82.75
+            },
+            {
+              "x": 63.99,
+              "y": 82.75
+            },
+            {
+              "x": 65.75,
+              "y": 82.85
+            },
+            {
+              "x": 66.2,
+              "y": 83.93
+            },
+            {
+              "x": 66.23,
+              "y": 85.95
+            },
+            {
+              "x": 65.85,
+              "y": 86.37
+            },
+            {
+              "x": 61.41,
+              "y": 86.74
+            },
+            {
+              "x": 38.3,
+              "y": 86.74
+            },
+            {
+              "x": 31.24,
+              "y": 86.29
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Seven pairs. The smallest, worn down at the heel, are Aachi's. Wherever she went, she went barefoot."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "slippers"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "telephone",
+          "label": "Telephone",
+          "polygon": [
+            {
+              "x": 77.01,
+              "y": 63.61
+            },
+            {
+              "x": 78.89,
+              "y": 62.26
+            },
+            {
+              "x": 81.64,
+              "y": 62.36
+            },
+            {
+              "x": 83.22,
+              "y": 63.71
+            },
+            {
+              "x": 84.05,
+              "y": 69.43
+            },
+            {
+              "x": 83.11,
+              "y": 88.17
+            },
+            {
+              "x": 81.41,
+              "y": 88.96
+            },
+            {
+              "x": 78.69,
+              "y": 88.58
+            },
+            {
+              "x": 77.15,
+              "y": 87.39
+            },
+            {
+              "x": 76.29,
+              "y": 68.87
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You lift the receiver. Not even a crackle. The storm has taken the line."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "phone"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "suitcase",
+          "label": "Your suitcase",
+          "polygon": [
+            {
+              "x": 10.47,
+              "y": 70.58
+            },
+            {
+              "x": 11.07,
+              "y": 69.8
+            },
+            {
+              "x": 12.99,
+              "y": 69.4
+            },
+            {
+              "x": 19.22,
+              "y": 69.23
+            },
+            {
+              "x": 21.25,
+              "y": 69.67
+            },
+            {
+              "x": 25.21,
+              "y": 75.1
+            },
+            {
+              "x": 25.46,
+              "y": 76.61
+            },
+            {
+              "x": 22.77,
+              "y": 76.95
+            },
+            {
+              "x": 11.05,
+              "y": 76.31
+            },
+            {
+              "x": 10.48,
+              "y": 75.83
+            }
+          ],
+          "cursor": "grab",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "bag_open",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "bag_open",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/unlock.mp3",
+                  "volume": 0.5
+                },
+                {
+                  "type": "giveItem",
+                  "itemId": "magnifying-glass"
+                },
+                {
+                  "type": "giveItem",
+                  "itemId": "pocket-watch"
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "letter",
+                  "quiet": true
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "letter-note"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "letter-note"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        }
+      ]
+    },
+    {
+      "id": "hall",
+      "name": "Great hall",
+      "kind": "room",
+      "nav": {
+        "left": "veranda",
+        "right": "stage"
+      },
+      "lighting": {
+        "vignette": 0.42,
+        "warmth": 0.12,
+        "dust": 0.4
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Great hall",
+          "depth": "background",
+          "src": "assets/images/hall-bg.webp",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "things",
+          "name": "Furniture",
+          "depth": "midground",
+          "src": "assets/images/hall-mid.webp",
+          "parallax": 14,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "near",
+          "name": "Pillars",
+          "depth": "foreground",
+          "src": "assets/images/hall-fg.webp",
+          "parallax": 34,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hall-door",
+          "label": "Door to the veranda",
+          "polygon": [
+            {
+              "x": 7.78,
+              "y": 26.97
+            },
+            {
+              "x": 20.29,
+              "y": 23.61
+            },
+            {
+              "x": 32.31,
+              "y": 26.98
+            },
+            {
+              "x": 33.25,
+              "y": 28.84
+            },
+            {
+              "x": 31.57,
+              "y": 80.69
+            },
+            {
+              "x": 30.8,
+              "y": 82.07
+            },
+            {
+              "x": 29.08,
+              "y": 82.26
+            },
+            {
+              "x": 11.27,
+              "y": 82.26
+            },
+            {
+              "x": 9.55,
+              "y": 81.55
+            },
+            {
+              "x": 7.46,
+              "y": 27.91
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "markDoor",
+                  "doorId": "d2"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You came in this way. Kasi stood here in the dark with his back against it, and he is not a small man."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "portraits",
+          "label": "Wedding portraits",
+          "polygon": [
+            {
+              "x": 45.54,
+              "y": 26.3
+            },
+            {
+              "x": 45.87,
+              "y": 25.69
+            },
+            {
+              "x": 56.63,
+              "y": 25.69
+            },
+            {
+              "x": 78.36,
+              "y": 26.11
+            },
+            {
+              "x": 78.72,
+              "y": 26.7
+            },
+            {
+              "x": 78.53,
+              "y": 44.62
+            },
+            {
+              "x": 78.18,
+              "y": 45.23
+            },
+            {
+              "x": 56.58,
+              "y": 45.63
+            },
+            {
+              "x": 45.9,
+              "y": 45.63
+            },
+            {
+              "x": 45.57,
+              "y": 45.03
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Three generations, all trying not to blink. The garland on the middle one is swaying a little. Somebody must have left a window open."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "clock",
+          "label": "Electric clock",
+          "polygon": [
+            {
+              "x": 87.89,
+              "y": 29.05
+            },
+            {
+              "x": 88.69,
+              "y": 27.43
+            },
+            {
+              "x": 91.61,
+              "y": 25.79
+            },
+            {
+              "x": 94.04,
+              "y": 27.07
+            },
+            {
+              "x": 95.17,
+              "y": 30.4
+            },
+            {
+              "x": 94.98,
+              "y": 34.54
+            },
+            {
+              "x": 93.18,
+              "y": 37.71
+            },
+            {
+              "x": 90.17,
+              "y": 38.05
+            },
+            {
+              "x": 88.39,
+              "y": 36.48
+            },
+            {
+              "x": 87.59,
+              "y": 34.01
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "clock_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Four minutes slow. Four minutes dark."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "pocket-watch"
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "slow-clock"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "pocket-watch"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It says 8:46. You have something in your pocket that you trust more. Hold it up and compare."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It says 8:46. It is a mains clock, so it is only as good as the electricity. You left your watch in your suitcase."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "swing",
+          "label": "Aachi's swing",
+          "polygon": [
+            {
+              "x": 34,
+              "y": 74.5
+            },
+            {
+              "x": 66,
+              "y": 74.5
+            },
+            {
+              "x": 66,
+              "y": 85.5
+            },
+            {
+              "x": 34,
+              "y": 85.5
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "foot_seen",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "One small bare foot, pointing into the house."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "itemEquipped",
+                  "itemId": "magnifying-glass"
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "foot_seen",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Under the lens, beside the swing: rice flour from the floor drawing, and in it one small bare footprint. It is dry. It points into the house, towards the portraits, not towards any door."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "footprint"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "magnifying-glass"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It was still moving when the lights came on. There is something pale on the tiles beside it, too fine to see. She did tell you to bring a magnifying glass."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "It was still moving when the lights came on. There is something pale on the tiles beside it, too fine to see with your eyes alone."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "stand",
+          "label": "Empty stand",
+          "polygon": [
+            {
+              "x": 71.5,
+              "y": 59
+            },
+            {
+              "x": 81.2,
+              "y": 59
+            },
+            {
+              "x": 81.2,
+              "y": 86
+            },
+            {
+              "x": 71.5,
+              "y": 86
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "No torn velvet, no scratches. The pin that held the clasp has been pushed back into its place. Whoever took the necklace was not in a hurry."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "stand"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "name": "Wedding stage",
+      "kind": "room",
+      "nav": {
+        "left": "hall"
+      },
+      "lighting": {
+        "vignette": 0.42,
+        "warmth": 0.12,
+        "dust": 0.4
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Wedding stage",
+          "depth": "background",
+          "src": "assets/images/stage-bg.webp",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "things",
+          "name": "Furniture",
+          "depth": "midground",
+          "src": "assets/images/stage-mid.webp",
+          "parallax": 14,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "passage",
+          "label": "Passage door",
+          "polygon": [
+            {
+              "x": 73.17,
+              "y": 26.8
+            },
+            {
+              "x": 74.28,
+              "y": 25.05
+            },
+            {
+              "x": 84.63,
+              "y": 21.55
+            },
+            {
+              "x": 95.45,
+              "y": 25.05
+            },
+            {
+              "x": 95.67,
+              "y": 25.98
+            },
+            {
+              "x": 92.95,
+              "y": 79.02
+            },
+            {
+              "x": 91.23,
+              "y": 79.74
+            },
+            {
+              "x": 77.28,
+              "y": 79.74
+            },
+            {
+              "x": 75.53,
+              "y": 79.54
+            },
+            {
+              "x": 74.6,
+              "y": 78.11
+            }
+          ],
+          "cursor": "navigate",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_muth",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "heard_muth",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Muthamma",
+                  "text": "In the passage, with the coffee. I never left that doorway!"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Muthamma",
+                  "text": "It was as black as the inside of a pot in there. I could not see my own hands. Ask anyone. Ask the coffee."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "muth-where"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "chapter_two",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "navigateToView",
+                  "viewId": "dining"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "seats_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "clock_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "foot_seen",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "plan_found",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "chapter_two",
+                  "value": true
+                },
+                {
+                  "type": "markDoor",
+                  "doorId": "d3"
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/door-open.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "dining"
+                },
+                {
+                  "type": "startChapter",
+                  "chapterId": "kitchen-knows"
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [],
+              "then": [
+                {
+                  "type": "markDoor",
+                  "doorId": "d3"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Muthamma",
+                  "text": "Finish with the family first. The kitchen is not going anywhere."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "valli",
+          "label": "Valli, the bride",
+          "polygon": [
+            {
+              "x": 39.6,
+              "y": 71
+            },
+            {
+              "x": 49.5,
+              "y": 71
+            },
+            {
+              "x": 49.5,
+              "y": 80.5
+            },
+            {
+              "x": 39.6,
+              "y": 80.5
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_valli",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "heard_valli",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Valli",
+                  "text": "I was standing beside the swing, holding Aachi's hand. She squeezed mine. Then she let go."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Valli",
+                  "text": "She let go first. When the lights came back I ran to the swing. Everyone else ran to the stand."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "valli-where"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Valli",
+                  "text": "I do not care about the necklace. Please find my grandmother."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "kasi",
+          "label": "Kasi",
+          "polygon": [
+            {
+              "x": 1.14,
+              "y": 79.31
+            },
+            {
+              "x": 2.44,
+              "y": 63.07
+            },
+            {
+              "x": 3.67,
+              "y": 60.27
+            },
+            {
+              "x": 9.64,
+              "y": 59.94
+            },
+            {
+              "x": 10.93,
+              "y": 62.49
+            },
+            {
+              "x": 11.1,
+              "y": 76.31
+            },
+            {
+              "x": 11.07,
+              "y": 86.46
+            },
+            {
+              "x": 10.14,
+              "y": 89.77
+            },
+            {
+              "x": 1.57,
+              "y": 91.15
+            },
+            {
+              "x": 1.47,
+              "y": 91.02
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_kasi",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "heard_kasi",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Kasi",
+                  "text": "By the door to the veranda. I wanted to see if the groom's people would get through. Nobody passed me."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Kasi",
+                  "text": "When the lights came back I ran straight to the stand. Empty! My mother gone, and the gold with her!"
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "kasi-where"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Kasi",
+                  "text": "And before you ask, yes, I know what this wedding costs. I am the one paying for it."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "alamelu",
+          "label": "Alamelu",
+          "polygon": [
+            {
+              "x": 14.31,
+              "y": 78.67
+            },
+            {
+              "x": 15.95,
+              "y": 62.6
+            },
+            {
+              "x": 16.26,
+              "y": 62.15
+            },
+            {
+              "x": 23.55,
+              "y": 61.94
+            },
+            {
+              "x": 23.77,
+              "y": 62.44
+            },
+            {
+              "x": 23.9,
+              "y": 75.63
+            },
+            {
+              "x": 23.85,
+              "y": 86.35
+            },
+            {
+              "x": 22.59,
+              "y": 89.81
+            },
+            {
+              "x": 14.67,
+              "y": 90.41
+            },
+            {
+              "x": 14.58,
+              "y": 90.27
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_alam",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "heard_alam",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Alamelu",
+                  "text": "On the step of the stage, just there. I could see over everyone."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Alamelu",
+                  "text": "I was counting heads for breakfast. I got to eight. Then it was dark."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "alam-where"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Alamelu",
+                  "text": "All the keys are here. Every one. Except for the wing at the back. Aachi keeps that key herself."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "mya",
+          "label": "Mya",
+          "polygon": [
+            {
+              "x": 24.56,
+              "y": 78.31
+            },
+            {
+              "x": 27.65,
+              "y": 62.8
+            },
+            {
+              "x": 27.94,
+              "y": 62.35
+            },
+            {
+              "x": 35.05,
+              "y": 62.35
+            },
+            {
+              "x": 35.27,
+              "y": 62.86
+            },
+            {
+              "x": 35.36,
+              "y": 76.96
+            },
+            {
+              "x": 35.28,
+              "y": 87.31
+            },
+            {
+              "x": 33.96,
+              "y": 90.98
+            },
+            {
+              "x": 26.25,
+              "y": 90.98
+            },
+            {
+              "x": 26.17,
+              "y": 90.88
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_mya",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "heard_mya",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Mya",
+                  "text": "Next to the tall brass lamp. A gust had blown it out, but the metal was still warm."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Mya",
+                  "text": "I kept my hand on it in the dark. It was the only thing in the room I was sure of."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "mya-where"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Mya",
+                  "text": "Valli and I are friends from college. That is all. May I ask who is in that photograph?"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "somu",
+          "label": "Somu",
+          "polygon": [
+            {
+              "x": 81.91,
+              "y": 78.22
+            },
+            {
+              "x": 82.05,
+              "y": 63.58
+            },
+            {
+              "x": 84.94,
+              "y": 60.64
+            },
+            {
+              "x": 87.85,
+              "y": 60.86
+            },
+            {
+              "x": 90.75,
+              "y": 64.16
+            },
+            {
+              "x": 91.98,
+              "y": 81.54
+            },
+            {
+              "x": 91.67,
+              "y": 94.0
+            },
+            {
+              "x": 91.56,
+              "y": 94.14
+            },
+            {
+              "x": 82.74,
+              "y": 92.78
+            },
+            {
+              "x": 81.96,
+              "y": 88.99
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_somu",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "heard_somu",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Somu",
+                  "text": "Under the clock. You can hear it hum when the room is quiet. The hum stopped, then the lights went. Good line for a film, no?"
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "somu-where"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Somu",
+                  "text": "Some friendly advice. When that telephone wakes up, don't call anyone. And send that goldsmith away. We have had enough fuss for one wedding."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "somu-advice",
+                  "quiet": true
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Somu",
+                  "text": "Anything you need, ask me. Lamp, coffee, umbrella. I am the useful one."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "trays",
+          "label": "Wedding trays",
+          "polygon": [
+            {
+              "x": 42.09,
+              "y": 76.36
+            },
+            {
+              "x": 43.35,
+              "y": 73.64
+            },
+            {
+              "x": 51.71,
+              "y": 69.04
+            },
+            {
+              "x": 55.01,
+              "y": 67.75
+            },
+            {
+              "x": 60.2,
+              "y": 73.42
+            },
+            {
+              "x": 61.85,
+              "y": 76.36
+            },
+            {
+              "x": 61.8,
+              "y": 85.76
+            },
+            {
+              "x": 60.46,
+              "y": 95.06
+            },
+            {
+              "x": 43.41,
+              "y": 95.06
+            },
+            {
+              "x": 42.12,
+              "y": 85.76
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "plan_found",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Flowers, fruit, bangles. The plan is in your pocket."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "trays"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "natarajan",
+          "label": "Natarajan",
+          "polygon": [
+            {
+              "x": 67.16,
+              "y": 71.39
+            },
+            {
+              "x": 68.43,
+              "y": 62.38
+            },
+            {
+              "x": 77.08,
+              "y": 68.73
+            },
+            {
+              "x": 78.34,
+              "y": 71.36
+            },
+            {
+              "x": 78.35,
+              "y": 72.53
+            },
+            {
+              "x": 76.86,
+              "y": 91.12
+            },
+            {
+              "x": 76.17,
+              "y": 92.07
+            },
+            {
+              "x": 74.03,
+              "y": 92.56
+            },
+            {
+              "x": 70.29,
+              "y": 91.87
+            },
+            {
+              "x": 68.37,
+              "y": 89.72
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_nat",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "heard_nat",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Natarajan",
+                  "text": "Directly behind the stand. I could have touched it. I heard one footstep, and I thought nothing of it."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "nat-where"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "seats_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Natarajan",
+                  "text": "Your drawing is correct, detective. I have initialled it."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_kasi",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_somu",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_nat",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_alam",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_mya",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_valli",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "heard_muth",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Natarajan",
+                  "text": "You have heard all of us now. Here is a clean page. Shall we draw it?"
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "seating"
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Natarajan",
+                  "text": "When you have heard from everyone, come back to me. We will draw it on a clean page."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        }
+      ]
+    },
+    {
+      "id": "dining",
+      "name": "Dining hall",
+      "kind": "room",
+      "nav": {
+        "left": "stage",
+        "right": "kitchen"
+      },
+      "lighting": {
+        "vignette": 0.42,
+        "warmth": 0.12,
+        "dust": 0.4
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Dining hall",
+          "depth": "background",
+          "src": "assets/images/dining-bg.webp",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "things",
+          "name": "Furniture",
+          "depth": "midground",
+          "src": "assets/images/dining-mid.webp",
+          "parallax": 14,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "courtyard-door",
+          "label": "Courtyard door",
+          "polygon": [
+            {
+              "x": 70.86,
+              "y": 24.76
+            },
+            {
+              "x": 71.9,
+              "y": 23.06
+            },
+            {
+              "x": 83.21,
+              "y": 19.51
+            },
+            {
+              "x": 94.44,
+              "y": 23.07
+            },
+            {
+              "x": 94.65,
+              "y": 24.02
+            },
+            {
+              "x": 91.37,
+              "y": 77.14
+            },
+            {
+              "x": 89.65,
+              "y": 77.86
+            },
+            {
+              "x": 74.64,
+              "y": 77.86
+            },
+            {
+              "x": 72.92,
+              "y": 77.65
+            },
+            {
+              "x": 72.06,
+              "y": 76.16
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/locked.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "markDoor",
+                  "doorId": "d5"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Bolted on this side. Rain is running in under it from the courtyard, and the puddle has no footprints."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "dining-window",
+          "label": "Window",
+          "polygon": [
+            {
+              "x": 46.5,
+              "y": 19
+            },
+            {
+              "x": 60.5,
+              "y": 19
+            },
+            {
+              "x": 60.5,
+              "y": 48
+            },
+            {
+              "x": 46.5,
+              "y": 48
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The courtyard, silver with rain. For a moment you think there is a light on the far side, where the locked wing is. Then there is not."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "fuses",
+          "label": "Fuse box",
+          "polygon": [
+            {
+              "x": 11.36,
+              "y": 31.35
+            },
+            {
+              "x": 11.52,
+              "y": 31.07
+            },
+            {
+              "x": 25.09,
+              "y": 31.07
+            },
+            {
+              "x": 25.26,
+              "y": 31.18
+            },
+            {
+              "x": 25.31,
+              "y": 31.37
+            },
+            {
+              "x": 25.45,
+              "y": 43.91
+            },
+            {
+              "x": 25.43,
+              "y": 44.06
+            },
+            {
+              "x": 25.25,
+              "y": 44.2
+            },
+            {
+              "x": 11.75,
+              "y": 44.2
+            },
+            {
+              "x": 11.57,
+              "y": 43.92
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fuse_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The middle fuse, wiped clean, with a yellow thumbprint."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "fuse-box"
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "ledger",
+          "label": "Kitchen ledger",
+          "polygon": [
+            {
+              "x": 65.7,
+              "y": 59.61
+            },
+            {
+              "x": 72.36,
+              "y": 59.61
+            },
+            {
+              "x": 73.54,
+              "y": 62.02
+            },
+            {
+              "x": 73.58,
+              "y": 62.98
+            },
+            {
+              "x": 72.43,
+              "y": 82.87
+            },
+            {
+              "x": 72.07,
+              "y": 83.51
+            },
+            {
+              "x": 70.37,
+              "y": 83.94
+            },
+            {
+              "x": 67.58,
+              "y": 83.64
+            },
+            {
+              "x": 66.0,
+              "y": 82.32
+            },
+            {
+              "x": 65.27,
+              "y": 62.57
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "kitchen-ledger"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "leaves",
+          "label": "Bundle of banana leaves",
+          "polygon": [
+            {
+              "x": 5.15,
+              "y": 78.36
+            },
+            {
+              "x": 6.21,
+              "y": 61.5
+            },
+            {
+              "x": 7.44,
+              "y": 54.08
+            },
+            {
+              "x": 10.62,
+              "y": 53.35
+            },
+            {
+              "x": 12.01,
+              "y": 56.39
+            },
+            {
+              "x": 13.66,
+              "y": 76.15
+            },
+            {
+              "x": 13.53,
+              "y": 82.89
+            },
+            {
+              "x": 11.88,
+              "y": 85.38
+            },
+            {
+              "x": 7.93,
+              "y": 86.25
+            },
+            {
+              "x": 6.0,
+              "y": 85.22
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "leaves_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Sixteen, however often you count them."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "ledger_read",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "leaf-count"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Fresh banana leaves, tied in a bundle for the wedding. Somebody in this house will have written down how many."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "somu-dining",
+          "label": "Somu's place",
+          "polygon": [
+            {
+              "x": 69.23,
+              "y": 72.05
+            },
+            {
+              "x": 70.53,
+              "y": 68.72
+            },
+            {
+              "x": 71.18,
+              "y": 68.25
+            },
+            {
+              "x": 77.07,
+              "y": 66.78
+            },
+            {
+              "x": 79.08,
+              "y": 67.24
+            },
+            {
+              "x": 78.8,
+              "y": 72.19
+            },
+            {
+              "x": 78.48,
+              "y": 72.84
+            },
+            {
+              "x": 75.27,
+              "y": 73.89
+            },
+            {
+              "x": 72.94,
+              "y": 74.06
+            },
+            {
+              "x": 69.57,
+              "y": 73.18
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "leaves_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Somu",
+                  "text": "Did I say something funny? You look like somebody writing things down."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Somu",
+                  "text": "Sit, sit. Nobody ever solved anything standing up. There is still rasam."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "kind": "room",
+      "nav": {
+        "left": "dining",
+        "right": "store"
+      },
+      "lighting": {
+        "vignette": 0.42,
+        "warmth": 0.12,
+        "dust": 0.4
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Kitchen",
+          "depth": "background",
+          "src": "assets/images/kitchen-bg.webp",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "things",
+          "name": "Furniture",
+          "depth": "midground",
+          "src": "assets/images/kitchen-mid.webp",
+          "parallax": 14,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "yard-door",
+          "label": "Yard door",
+          "polygon": [
+            {
+              "x": 72.52,
+              "y": 25.91
+            },
+            {
+              "x": 73.62,
+              "y": 24.19
+            },
+            {
+              "x": 84.32,
+              "y": 20.66
+            },
+            {
+              "x": 94.96,
+              "y": 24.19
+            },
+            {
+              "x": 95.18,
+              "y": 25.13
+            },
+            {
+              "x": 92.16,
+              "y": 77.35
+            },
+            {
+              "x": 90.44,
+              "y": 78.07
+            },
+            {
+              "x": 76.48,
+              "y": 78.07
+            },
+            {
+              "x": 74.74,
+              "y": 77.86
+            },
+            {
+              "x": 73.82,
+              "y": 76.42
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/locked.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "markDoor",
+                  "doorId": "d6"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Bolted, with a sack of rice pushed against it. It has not been opened since the rain began."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "stove",
+          "label": "Stove",
+          "polygon": [
+            {
+              "x": 19.5,
+              "y": 53
+            },
+            {
+              "x": 60,
+              "y": 53
+            },
+            {
+              "x": 60,
+              "y": 83
+            },
+            {
+              "x": 19.5,
+              "y": 83
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Three fires, banked for the night. The rice pot is still warm, and somebody has taken a good helping from the middle."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "tray-rack",
+          "label": "Brass trays",
+          "polygon": [
+            {
+              "x": 31.18,
+              "y": 37.63
+            },
+            {
+              "x": 54.72,
+              "y": 37.63
+            },
+            {
+              "x": 54.83,
+              "y": 38.55
+            },
+            {
+              "x": 54.38,
+              "y": 43.38
+            },
+            {
+              "x": 53.64,
+              "y": 45.34
+            },
+            {
+              "x": 52.68,
+              "y": 45.86
+            },
+            {
+              "x": 33.07,
+              "y": 45.86
+            },
+            {
+              "x": 31.73,
+              "y": 44.72
+            },
+            {
+              "x": 31.37,
+              "y": 43.38
+            },
+            {
+              "x": 31.07,
+              "y": 38.49
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tray_seen",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Five trays, six hooks."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "tray_seen",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "Six hooks and five trays. A dinner has gone somewhere on the sixth."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "tray"
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "counter",
+          "label": "Muthamma's table",
+          "polygon": [
+            {
+              "x": 58.19,
+              "y": 68.07
+            },
+            {
+              "x": 58.32,
+              "y": 63.45
+            },
+            {
+              "x": 60.05,
+              "y": 60.66
+            },
+            {
+              "x": 62.65,
+              "y": 60.54
+            },
+            {
+              "x": 78.63,
+              "y": 60.8
+            },
+            {
+              "x": 85.4,
+              "y": 70.34
+            },
+            {
+              "x": 85.46,
+              "y": 71.84
+            },
+            {
+              "x": 83.87,
+              "y": 94.48
+            },
+            {
+              "x": 60.32,
+              "y": 94.48
+            },
+            {
+              "x": 58.99,
+              "y": 88.5
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "kitchen_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You have everything you need from here, and she has noticed."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "counter-search"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        },
+        {
+          "id": "muthamma",
+          "label": "Muthamma",
+          "polygon": [
+            {
+              "x": 20.06,
+              "y": 77.16
+            },
+            {
+              "x": 23.4,
+              "y": 73.07
+            },
+            {
+              "x": 26.25,
+              "y": 72.96
+            },
+            {
+              "x": 27.09,
+              "y": 76.67
+            },
+            {
+              "x": 27.11,
+              "y": 77.79
+            },
+            {
+              "x": 26.61,
+              "y": 89.93
+            },
+            {
+              "x": 25.63,
+              "y": 91.89
+            },
+            {
+              "x": 25.2,
+              "y": 92.09
+            },
+            {
+              "x": 20.56,
+              "y": 91.97
+            },
+            {
+              "x": 19.87,
+              "y": 78.65
+            }
+          ],
+          "cursor": "talk",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fuse_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "leaves_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "scales_done",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "tray_seen",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "confessed",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/knock.mp3",
+                  "volume": 0.5
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "You put it all in front of her: the yellow thumbprint, the lit passage, the seventeenth leaf, the missing tray, the weighing in October."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Muthamma",
+                  "text": "Yes. It was my thumb. I pulled it, I counted four minutes, and I put it back."
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Muthamma",
+                  "text": "I will not tell you why. I gave my word. But eat something. She said you would be hungry."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "confession",
+                  "quiet": true
+                },
+                {
+                  "type": "winGame"
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "fuse_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Muthamma",
+                  "text": "Turmeric? Everybody has turmeric. It is a kitchen. Go and find something better than turmeric."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "speaker": "Muthamma",
+                  "text": "I was in the passage, with the coffee. I have said so. Why would I say it twice if it was not true?"
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "name": "Store room",
+      "kind": "room",
+      "nav": {
+        "left": "kitchen"
+      },
+      "lighting": {
+        "vignette": 0.42,
+        "warmth": 0.12,
+        "dust": 0.4
+      },
+      "layers": [
+        {
+          "id": "room",
+          "name": "Store room",
+          "depth": "background",
+          "src": "assets/images/store-bg.webp",
+          "parallax": 6,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        },
+        {
+          "id": "things",
+          "name": "Furniture",
+          "depth": "midground",
+          "src": "assets/images/store-mid.webp",
+          "parallax": 14,
+          "opacity": 1,
+          "visible": true,
+          "states": []
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "hatch",
+          "label": "Grain hatch",
+          "polygon": [
+            {
+              "x": 74.77,
+              "y": 35.83
+            },
+            {
+              "x": 75.02,
+              "y": 34.85
+            },
+            {
+              "x": 85.53,
+              "y": 30.91
+            },
+            {
+              "x": 95.82,
+              "y": 34.47
+            },
+            {
+              "x": 96.04,
+              "y": 35.43
+            },
+            {
+              "x": 93.23,
+              "y": 78.12
+            },
+            {
+              "x": 91.48,
+              "y": 78.85
+            },
+            {
+              "x": 78.99,
+              "y": 78.85
+            },
+            {
+              "x": 77.19,
+              "y": 78.65
+            },
+            {
+              "x": 76.2,
+              "y": 77.19
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/locked.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "markDoor",
+                  "doorId": "d7"
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "For the rice carts, once a year after harvest. The bolt has rusted into its bracket."
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "chart",
+          "label": "Card on the wall",
+          "polygon": [
+            {
+              "x": 61.66,
+              "y": 41.95
+            },
+            {
+              "x": 61.7,
+              "y": 31.06
+            },
+            {
+              "x": 70.36,
+              "y": 31.06
+            },
+            {
+              "x": 70.3,
+              "y": 41.95
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "chart_read",
+                  "value": true
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "A card of brass weights, all in grams. Under it, in pencil: \"Silver rupee, about 12. Gold sovereign, 8.\""
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "shelves",
+          "label": "Shelves",
+          "polygon": [
+            {
+              "x": 16.3,
+              "y": 28.45
+            },
+            {
+              "x": 23.34,
+              "y": 27.68
+            },
+            {
+              "x": 39.01,
+              "y": 27.68
+            },
+            {
+              "x": 49.28,
+              "y": 28.45
+            },
+            {
+              "x": 49.42,
+              "y": 29.62
+            },
+            {
+              "x": 49.42,
+              "y": 78.67
+            },
+            {
+              "x": 49.28,
+              "y": 81.14
+            },
+            {
+              "x": 16.86,
+              "y": 81.14
+            },
+            {
+              "x": 16.64,
+              "y": 76.13
+            },
+            {
+              "x": 16.19,
+              "y": 35.9
+            }
+          ],
+          "cursor": "inspect",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "store_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Pickles, coconuts, pickles. You have what was hidden here."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [],
+              "then": [
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "shelf-search"
+                }
+              ]
+            }
+          ],
+          "layerId": "room"
+        },
+        {
+          "id": "scales",
+          "label": "Brass scales",
+          "polygon": [
+            {
+              "x": 57.57,
+              "y": 63.56
+            },
+            {
+              "x": 62.28,
+              "y": 47.14
+            },
+            {
+              "x": 68.14,
+              "y": 44.92
+            },
+            {
+              "x": 74.6,
+              "y": 47.15
+            },
+            {
+              "x": 80.24,
+              "y": 65.82
+            },
+            {
+              "x": 80.26,
+              "y": 67.06
+            },
+            {
+              "x": 79.14,
+              "y": 87.24
+            },
+            {
+              "x": 79.05,
+              "y": 87.38
+            },
+            {
+              "x": 59.14,
+              "y": 87.38
+            },
+            {
+              "x": 58.2,
+              "y": 83.45
+            }
+          ],
+          "cursor": "gear",
+          "visibleWhen": [],
+          "rules": [
+            {
+              "id": "rule-1",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "scales_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "568 grams. Seventy-one sovereigns."
+                }
+              ]
+            },
+            {
+              "id": "rule-2",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "october-page"
+                },
+                {
+                  "type": "hasItem",
+                  "itemId": "brass-weights"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "You set out the six weights, just as the page says."
+                },
+                {
+                  "type": "openPuzzle",
+                  "puzzleId": "scale-sum"
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
+              "when": [
+                {
+                  "type": "hasItem",
+                  "itemId": "october-page"
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "The page lists the weights, but the box beside the scales is gone."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Good brass scales, recently polished. They would weigh something small very exactly, if you knew what."
+                }
+              ]
+            }
+          ],
+          "layerId": "things"
+        }
+      ]
+    }
+  ],
+  "journal": {
+    "people": [
+      {
+        "id": "aachi",
+        "name": "Visalakshi Aachi",
+        "role": "The lady of the house, 72",
+        "about": "Runs the family, the house and most of the street. She announced this week that a goldsmith would weigh her wedding necklace at six in the morning.\n\nLast seen on her swing at 8:40.",
+        "portrait": "assets/images/people/aachi.webp",
+        "known": true
+      },
+      {
+        "id": "kasi",
+        "name": "Kasi",
+        "role": "Her elder son, 50",
+        "about": "Proud, loud and short of sleep. He has paid for this wedding and would like people to stop asking how.",
+        "portrait": "assets/images/people/kasi.webp",
+        "known": true
+      },
+      {
+        "id": "alamelu",
+        "name": "Alamelu",
+        "role": "Kasi's wife, 44",
+        "about": "Carries every key in the house on one ring. She answers questions politely and looks at the floor while she does it.",
+        "portrait": "assets/images/people/alamelu.webp",
+        "known": true
+      },
+      {
+        "id": "somu",
+        "name": "Somu",
+        "role": "Her younger son, 45",
+        "about": "Made a film once. Knows everyone's name, everyone's favourite sweet, and a story for every silence.",
+        "portrait": "assets/images/people/somu.webp",
+        "known": true
+      },
+      {
+        "id": "natarajan",
+        "name": "Natarajan",
+        "role": "The accountant, 60",
+        "about": "Thirty-five years with the family. He keeps the ledgers, and he keeps them close.",
+        "portrait": "assets/images/people/natarajan.webp",
+        "known": true
+      },
+      {
+        "id": "mya",
+        "name": "Mya",
+        "role": "A college friend of the bride, 22",
+        "about": "Arrived from Madras with one trunk and a paper umbrella. She sits a little apart and watches the old photographs.",
+        "portrait": "assets/images/people/mya.webp",
+        "known": true
+      },
+      {
+        "id": "valli",
+        "name": "Valli",
+        "role": "The bride, 22",
+        "about": "To be married in the morning. She has not asked about the necklace once.",
+        "portrait": "assets/images/people/valli.webp",
+        "known": true
+      },
+      {
+        "id": "muthamma",
+        "name": "Muthamma",
+        "role": "The cook, 56",
+        "about": "Has fed this family for thirty years. She cannot keep her hands still, and they are always yellow with turmeric.",
+        "portrait": "assets/images/people/muthamma.webp",
+        "known": true
+      }
+    ],
+    "clues": [
+      {
+        "id": "letter",
+        "title": "The letter that brought you",
+        "text": "Come for my granddaughter's wedding. The food will be good. Bring your magnifying glass.",
+        "said": true,
+        "personId": "aachi"
+      },
+      {
+        "id": "bolted",
+        "title": "Bolted from the inside",
+        "text": "The front door is barred on the inside, with a dry floor behind it. Nobody went out this way and shut it after them.",
+        "said": false
+      },
+      {
+        "id": "slippers",
+        "title": "Her slippers are still here",
+        "text": "Seven pairs in a row by the door. The smallest, worn down at the heel, are Aachi's. Outside is a flooded road.",
+        "said": false,
+        "personId": "aachi"
+      },
+      {
+        "id": "phone",
+        "title": "The telephone is dead",
+        "text": "The line went with the storm. Nobody can call for help and nobody can come before dawn.",
+        "said": false
+      },
+      {
+        "id": "slow-clock",
+        "title": "Dark for exactly four minutes",
+        "text": "The hall clock runs off the mains and is four minutes behind my watch. The power went at 8:40 and came back at 8:44.",
+        "said": false
+      },
+      {
+        "id": "footprint",
+        "title": "A footprint, pointing in",
+        "text": "One small bare footprint in rice flour beside the swing. It is dry, it is not smudged, and it points into the house, not towards the door.",
+        "said": false,
+        "personId": "aachi"
+      },
+      {
+        "id": "stand",
+        "title": "The necklace was lifted with care",
+        "text": "The velvet is not torn. The pin that held the clasp has been pushed neatly back into its place. That takes time, or practice.",
+        "said": false
+      },
+      {
+        "id": "kasi-where",
+        "title": "Kasi was at the veranda door",
+        "text": "I was by the door to the veranda, wondering if the groom's people would get through. Nobody passed me. When the lights came back I ran to the stand. Empty!",
+        "said": true,
+        "personId": "kasi"
+      },
+      {
+        "id": "somu-where",
+        "title": "Somu was under the clock",
+        "text": "Under the clock. You can hear it hum when the room is quiet. The hum stopped, then the lights went. Good line for a film, no?",
+        "said": true,
+        "personId": "somu"
+      },
+      {
+        "id": "somu-advice",
+        "title": "Somu would rather not have visitors",
+        "text": "When that telephone wakes up, don't call anyone. And send that goldsmith away. We have had enough fuss for one wedding.",
+        "said": true,
+        "personId": "somu"
+      },
+      {
+        "id": "nat-where",
+        "title": "Natarajan was behind the necklace",
+        "text": "I stood directly behind the stand. I could have touched it. I heard no footstep but one, and I thought nothing of it.",
+        "said": true,
+        "personId": "natarajan"
+      },
+      {
+        "id": "alam-where",
+        "title": "Alamelu was on the stage step",
+        "text": "I was sitting on the step of the wedding stage. I could see over everyone from there. I was counting heads for breakfast. I got to eight.",
+        "said": true,
+        "personId": "alamelu"
+      },
+      {
+        "id": "mya-where",
+        "title": "Mya was by the brass lamp",
+        "text": "Next to the tall brass lamp. A gust had blown it out, but the metal was still warm. I kept my hand on it in the dark.",
+        "said": true,
+        "personId": "mya"
+      },
+      {
+        "id": "valli-where",
+        "title": "Valli was beside the swing",
+        "text": "I was standing beside the swing, holding Aachi's hand. She squeezed mine. Then she let go. She let go first.",
+        "said": true,
+        "personId": "valli"
+      },
+      {
+        "id": "muth-where",
+        "title": "Muthamma was in the passage",
+        "text": "In the passage, with the coffee. I never left that doorway! It was as black as the inside of a pot in there. I could not see my own hands.",
+        "said": true,
+        "personId": "muthamma"
+      },
+      {
+        "id": "seats",
+        "title": "Where everyone was at 8:40",
+        "text": "Aachi on the swing, Valli beside her. Natarajan behind the necklace, Kasi at the veranda door, Somu under the clock, Mya by the lamp, Alamelu on the stage step, Muthamma in the passage. Nobody was near the portrait wall.",
+        "said": false
+      },
+      {
+        "id": "thirty-nine",
+        "title": "Forty doors, or thirty-nine",
+        "text": "The builder's plan of 1907 shows thirty-nine doors. Everyone who has ever lived here says forty.",
+        "said": false
+      },
+      {
+        "id": "fuse",
+        "title": "Somebody pulled the hall fuse",
+        "text": "The fuse is not burnt. It was pulled out and pushed back, by a thumb yellow with turmeric.",
+        "said": false
+      },
+      {
+        "id": "passage-lit",
+        "title": "The passage never went dark",
+        "text": "The passage is on the dining room fuse, and nobody touched that one. So when Muthamma says it was black in there, it was not.",
+        "said": false,
+        "personId": "muthamma"
+      },
+      {
+        "id": "leaves",
+        "title": "One dinner too many",
+        "text": "Forty leaves cut, fourteen for lunch, nine for dinner. Seventeen should be left, and there are sixteen. Somebody was served a meal after the lights went out.",
+        "said": false
+      },
+      {
+        "id": "somu-slip",
+        "title": "Somu on the necklace",
+        "text": "All this fuss over some gilded copper.",
+        "said": true,
+        "personId": "somu"
+      },
+      {
+        "id": "tray",
+        "title": "A tray has gone from the kitchen",
+        "text": "Six hooks, five brass trays. The rice pot is warm and there is a clean spoon missing from the row.",
+        "said": false
+      },
+      {
+        "id": "sovereigns",
+        "title": "N weighs 71 sovereigns",
+        "text": "The October page weighs something called N against 568 grams of brass. A gold sovereign is 8 grams. N is 71 sovereigns.",
+        "said": false
+      },
+      {
+        "id": "confession",
+        "title": "Muthamma pulled the fuse",
+        "text": "Yes. It was my thumb. I pulled it and I counted to four minutes and I put it back. I will not tell you why. I gave my word.",
+        "said": true,
+        "personId": "muthamma"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "four-minutes",
+      "title": "The four minutes",
+      "text": "How does an old lady leave a house that is bolted from the inside?"
+    },
+    {
+      "id": "kitchen-knows",
+      "title": "The kitchen knows",
+      "text": "Nobody left. That much you are sure of.\n\nThe family says the power failed. But a power cut does not last exactly four minutes, and it does not choose one room.",
+      "image": "assets/images/chapter-2.webp"
+    }
+  ],
+  "map": {
+    "title": "The house, as far as you know",
+    "doorTotal": 40,
+    "rooms": [
+      {
+        "id": "m-veranda",
+        "name": "Veranda",
+        "polygon": [
+          {
+            "x": 4,
+            "y": 30
+          },
+          {
+            "x": 16,
+            "y": 30
+          },
+          {
+            "x": 16,
+            "y": 70
+          },
+          {
+            "x": 4,
+            "y": 70
+          }
+        ],
+        "viewIds": [
+          "veranda"
+        ]
+      },
+      {
+        "id": "m-hall",
+        "name": "Great hall",
+        "polygon": [
+          {
+            "x": 16,
+            "y": 22
+          },
+          {
+            "x": 44,
+            "y": 22
+          },
+          {
+            "x": 44,
+            "y": 78
+          },
+          {
+            "x": 16,
+            "y": 78
+          }
+        ],
+        "viewIds": [
+          "hall"
+        ]
+      },
+      {
+        "id": "m-stage",
+        "name": "Wedding stage",
+        "polygon": [
+          {
+            "x": 44,
+            "y": 22
+          },
+          {
+            "x": 60,
+            "y": 22
+          },
+          {
+            "x": 60,
+            "y": 78
+          },
+          {
+            "x": 44,
+            "y": 78
+          }
+        ],
+        "viewIds": [
+          "stage"
+        ]
+      },
+      {
+        "id": "m-dining",
+        "name": "Dining hall",
+        "polygon": [
+          {
+            "x": 60,
+            "y": 22
+          },
+          {
+            "x": 78,
+            "y": 22
+          },
+          {
+            "x": 78,
+            "y": 50
+          },
+          {
+            "x": 60,
+            "y": 50
+          }
+        ],
+        "viewIds": [
+          "dining"
+        ]
+      },
+      {
+        "id": "m-kitchen",
+        "name": "Kitchen",
+        "polygon": [
+          {
+            "x": 78,
+            "y": 22
+          },
+          {
+            "x": 96,
+            "y": 22
+          },
+          {
+            "x": 96,
+            "y": 50
+          },
+          {
+            "x": 78,
+            "y": 50
+          }
+        ],
+        "viewIds": [
+          "kitchen"
+        ]
+      },
+      {
+        "id": "m-store",
+        "name": "Store room",
+        "polygon": [
+          {
+            "x": 78,
+            "y": 50
+          },
+          {
+            "x": 96,
+            "y": 50
+          },
+          {
+            "x": 96,
+            "y": 78
+          },
+          {
+            "x": 78,
+            "y": 78
+          }
+        ],
+        "viewIds": [
+          "store"
+        ]
+      },
+      {
+        "id": "m-court",
+        "name": "Courtyard",
+        "polygon": [
+          {
+            "x": 60,
+            "y": 50
+          },
+          {
+            "x": 78,
+            "y": 50
+          },
+          {
+            "x": 78,
+            "y": 78
+          },
+          {
+            "x": 60,
+            "y": 78
+          }
+        ],
+        "viewIds": []
+      },
+      {
+        "id": "m-wing",
+        "name": "Locked wing",
+        "polygon": [
+          {
+            "x": 16,
+            "y": 4
+          },
+          {
+            "x": 60,
+            "y": 4
+          },
+          {
+            "x": 60,
+            "y": 22
+          },
+          {
+            "x": 16,
+            "y": 22
+          }
+        ],
+        "viewIds": []
+      },
+      {
+        "id": "m-office",
+        "name": "Office",
+        "polygon": [
+          {
+            "x": 16,
+            "y": 78
+          },
+          {
+            "x": 44,
+            "y": 78
+          },
+          {
+            "x": 44,
+            "y": 96
+          },
+          {
+            "x": 16,
+            "y": 96
+          }
+        ],
+        "viewIds": []
+      },
+      {
+        "id": "m-guest",
+        "name": "Guest rooms",
+        "polygon": [
+          {
+            "x": 44,
+            "y": 78
+          },
+          {
+            "x": 78,
+            "y": 78
+          },
+          {
+            "x": 78,
+            "y": 96
+          },
+          {
+            "x": 44,
+            "y": 96
+          }
+        ],
+        "viewIds": []
+      },
+      {
+        "id": "m-well",
+        "name": "Well yard",
+        "polygon": [
+          {
+            "x": 78,
+            "y": 78
+          },
+          {
+            "x": 96,
+            "y": 78
+          },
+          {
+            "x": 96,
+            "y": 96
+          },
+          {
+            "x": 78,
+            "y": 96
+          }
+        ],
+        "viewIds": []
+      }
+    ],
+    "doors": [
+      {
+        "id": "d1",
+        "name": "Front door",
+        "x": 4,
+        "y": 50
+      },
+      {
+        "id": "d2",
+        "name": "Veranda to hall",
+        "x": 16,
+        "y": 50
+      },
+      {
+        "id": "d3",
+        "name": "Passage to the dining hall",
+        "x": 60,
+        "y": 36
+      },
+      {
+        "id": "d4",
+        "name": "The locked wing",
+        "x": 52,
+        "y": 22
+      },
+      {
+        "id": "d5",
+        "name": "Dining hall to courtyard",
+        "x": 69,
+        "y": 50
+      },
+      {
+        "id": "d6",
+        "name": "Kitchen to yard",
+        "x": 96,
+        "y": 36
+      },
+      {
+        "id": "d7",
+        "name": "Grain hatch",
+        "x": 96,
+        "y": 64
+      },
+      {
+        "id": "d8",
+        "name": "Office, outer door",
+        "x": 18,
+        "y": 9
+      },
+      {
+        "id": "d9",
+        "name": "Office, inner door",
+        "x": 23,
+        "y": 9
+      },
+      {
+        "id": "d10",
+        "name": "Office, window door",
+        "x": 28,
+        "y": 9
+      },
+      {
+        "id": "d11",
+        "name": "Office, side door",
+        "x": 33,
+        "y": 9
+      },
+      {
+        "id": "d12",
+        "name": "Guest room, outer door",
+        "x": 38,
+        "y": 9
+      },
+      {
+        "id": "d13",
+        "name": "Guest room, inner door",
+        "x": 43,
+        "y": 9
+      },
+      {
+        "id": "d14",
+        "name": "Guest room, window door",
+        "x": 48,
+        "y": 9
+      },
+      {
+        "id": "d15",
+        "name": "Guest room, side door",
+        "x": 53,
+        "y": 9
+      },
+      {
+        "id": "d16",
+        "name": "East bedroom, outer door",
+        "x": 58,
+        "y": 9
+      },
+      {
+        "id": "d17",
+        "name": "East bedroom, inner door",
+        "x": 63,
+        "y": 9
+      },
+      {
+        "id": "d18",
+        "name": "East bedroom, window door",
+        "x": 68,
+        "y": 9
+      },
+      {
+        "id": "d19",
+        "name": "East bedroom, side door",
+        "x": 73,
+        "y": 9
+      },
+      {
+        "id": "d20",
+        "name": "West bedroom, outer door",
+        "x": 78,
+        "y": 9
+      },
+      {
+        "id": "d21",
+        "name": "West bedroom, inner door",
+        "x": 83,
+        "y": 9
+      },
+      {
+        "id": "d22",
+        "name": "West bedroom, window door",
+        "x": 88,
+        "y": 9
+      },
+      {
+        "id": "d23",
+        "name": "West bedroom, side door",
+        "x": 93,
+        "y": 9
+      },
+      {
+        "id": "d24",
+        "name": "Prayer room, outer door",
+        "x": 18,
+        "y": 88
+      },
+      {
+        "id": "d25",
+        "name": "Prayer room, inner door",
+        "x": 23,
+        "y": 88
+      },
+      {
+        "id": "d26",
+        "name": "Prayer room, window door",
+        "x": 28,
+        "y": 88
+      },
+      {
+        "id": "d27",
+        "name": "Prayer room, side door",
+        "x": 33,
+        "y": 88
+      },
+      {
+        "id": "d28",
+        "name": "Linen room, outer door",
+        "x": 38,
+        "y": 88
+      },
+      {
+        "id": "d29",
+        "name": "Linen room, inner door",
+        "x": 43,
+        "y": 88
+      },
+      {
+        "id": "d30",
+        "name": "Linen room, window door",
+        "x": 48,
+        "y": 88
+      },
+      {
+        "id": "d31",
+        "name": "Linen room, side door",
+        "x": 53,
+        "y": 88
+      },
+      {
+        "id": "d32",
+        "name": "Upper landing, outer door",
+        "x": 58,
+        "y": 88
+      },
+      {
+        "id": "d33",
+        "name": "Upper landing, inner door",
+        "x": 63,
+        "y": 88
+      },
+      {
+        "id": "d34",
+        "name": "Upper landing, window door",
+        "x": 68,
+        "y": 88
+      },
+      {
+        "id": "d35",
+        "name": "Upper landing, side door",
+        "x": 73,
+        "y": 88
+      },
+      {
+        "id": "d36",
+        "name": "Bath house, outer door",
+        "x": 78,
+        "y": 88
+      },
+      {
+        "id": "d37",
+        "name": "Bath house, inner door",
+        "x": 83,
+        "y": 88
+      },
+      {
+        "id": "d38",
+        "name": "Bath house, window door",
+        "x": 88,
+        "y": 88
+      },
+      {
+        "id": "d39",
+        "name": "Bath house, side door",
+        "x": 93,
+        "y": 88
+      }
+    ]
+  },
+  "hints": [
+    {
+      "id": "hint-bag",
+      "requiredFlagNotSet": "bag_open",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "You did not come empty-handed. You left your bag by the front door.",
+      "explicitSolutionText": "On the veranda, click your suitcase on the bench. It holds a magnifying glass and a pocket watch."
+    },
+    {
+      "id": "hint-kasi",
+      "requiredFlagNotSet": "heard_kasi",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "Somebody has not told you yet where they were when the lights went out. The family is waiting by the wedding stage.",
+      "explicitSolutionText": "From the great hall go right to the wedding stage, then click the chair on the far left, with a white shawl over it, to talk to Kasi."
+    },
+    {
+      "id": "hint-alamelu",
+      "requiredFlagNotSet": "heard_alam",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "Somebody has not told you yet where they were when the lights went out. The family is waiting by the wedding stage.",
+      "explicitSolutionText": "From the great hall go right to the wedding stage, then click the second chair from the left, with a ring of keys on it, to talk to Alamelu."
+    },
+    {
+      "id": "hint-mya",
+      "requiredFlagNotSet": "heard_mya",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "Somebody has not told you yet where they were when the lights went out. The family is waiting by the wedding stage.",
+      "explicitSolutionText": "From the great hall go right to the wedding stage, then click the third chair, with a paper umbrella on it, to talk to Mya."
+    },
+    {
+      "id": "hint-valli",
+      "requiredFlagNotSet": "heard_valli",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "Somebody has not told you yet where they were when the lights went out. The family is waiting by the wedding stage.",
+      "explicitSolutionText": "From the great hall go right to the wedding stage, then click the cushioned seats under the garlands to talk to Valli, the bride."
+    },
+    {
+      "id": "hint-somu",
+      "requiredFlagNotSet": "heard_somu",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "Somebody has not told you yet where they were when the lights went out. The family is waiting by the wedding stage.",
+      "explicitSolutionText": "From the great hall go right to the wedding stage, then click the chair on the right, with a hat on it, to talk to Somu."
+    },
+    {
+      "id": "hint-muthamma",
+      "requiredFlagNotSet": "heard_muth",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "Somebody has not told you yet where they were when the lights went out. The family is waiting by the wedding stage.",
+      "explicitSolutionText": "From the great hall go right to the wedding stage, then click the passage door on the right. Muthamma is behind it."
+    },
+    {
+      "id": "hint-natarajan",
+      "requiredFlagNotSet": "heard_nat",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "Somebody has not told you yet where they were when the lights went out. The family is waiting by the wedding stage.",
+      "explicitSolutionText": "From the great hall go right to the wedding stage, then click the round table with the open ledger to talk to Natarajan."
+    },
+    {
+      "id": "hint-seats",
+      "requiredFlagNotSet": "seats_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "You have heard from everyone. Natarajan offered you a clean page.",
+      "explicitSolutionText": "On the wedding stage, click the table with the ledger. Aachi: on the swing. Valli: beside it. Natarajan: behind the necklace. Kasi: veranda door. Somu: under the clock. Mya: brass lamp. Alamelu: stage step. Muthamma: passage. Then check it."
+    },
+    {
+      "id": "hint-clock",
+      "requiredFlagNotSet": "clock_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "One clock in the hall depends on electricity. You carry one that does not.",
+      "explicitSolutionText": "In the great hall, click the pocket watch at the bottom of the screen to hold it, then click the wall clock. The answer is 4. Press Enter."
+    },
+    {
+      "id": "hint-foot",
+      "requiredFlagNotSet": "foot_seen",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "Her swing was the last place she was seen. Look at it more closely than your eyes allow.",
+      "explicitSolutionText": "In the great hall, click the magnifying glass at the bottom of the screen to hold it, then click the swing."
+    },
+    {
+      "id": "hint-plan",
+      "requiredFlagNotSet": "plan_found",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": false
+        }
+      ],
+      "nudgeText": "The trays in front of the stage hold more than wedding things.",
+      "explicitSolutionText": "On the wedding stage, click the table in the middle and find all twelve things on the list."
+    },
+    {
+      "id": "hint-passage",
+      "requiredFlagNotSet": "chapter_two",
+      "when": [],
+      "nudgeText": "You have what the hall can tell you. Somebody else was carrying coffee.",
+      "explicitSolutionText": "On the wedding stage, click the passage door on the right to go through to the dining hall."
+    },
+    {
+      "id": "hint-fuses",
+      "requiredFlagNotSet": "fuse_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": true
+        }
+      ],
+      "nudgeText": "A power cut does not choose one room. Something in the dining hall does.",
+      "explicitSolutionText": "In the dining hall, click the fuse box on the left wall. From left to right: Office, Dining and passage, Great hall, Veranda, Kitchen. Then check it."
+    },
+    {
+      "id": "hint-ledger",
+      "requiredFlagNotSet": "ledger_read",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": true
+        }
+      ],
+      "nudgeText": "The cook writes everything down. Her book is open.",
+      "explicitSolutionText": "In the dining hall, click the open book on the small table near the door and read both pages."
+    },
+    {
+      "id": "hint-leaves",
+      "requiredFlagNotSet": "leaves_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": true
+        }
+      ],
+      "nudgeText": "The ledger says how many leaves were cut and how many were used. Is that how many are left?",
+      "explicitSolutionText": "In the dining hall, click the bundle of banana leaves on the left. 40 take away 14 take away 9 is 17. Enter 17 and press Enter."
+    },
+    {
+      "id": "hint-tray",
+      "requiredFlagNotSet": "tray_seen",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": true
+        }
+      ],
+      "nudgeText": "If somebody was served a meal, they were served it on something.",
+      "explicitSolutionText": "Go right to the kitchen and click the row of brass trays on the wall."
+    },
+    {
+      "id": "hint-counter",
+      "requiredFlagNotSet": "kitchen_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": true
+        }
+      ],
+      "nudgeText": "Muthamma's table is very full for the end of the day.",
+      "explicitSolutionText": "In the kitchen, click the table on the right and find all twelve things. The torn paper is near the bottom, right of the middle."
+    },
+    {
+      "id": "hint-shelves",
+      "requiredFlagNotSet": "store_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": true
+        }
+      ],
+      "nudgeText": "Half a page means there is another half.",
+      "explicitSolutionText": "Go right from the kitchen to the store room, click the shelves and find all twelve things. The torn paper is near the top, left of the middle."
+    },
+    {
+      "id": "hint-page",
+      "requiredFlagNotSet": "page_made",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": true
+        }
+      ],
+      "nudgeText": "Two halves, one tear.",
+      "explicitSolutionText": "At the bottom of the screen, drag one half of the torn page onto the other. You can also click one, then the other."
+    },
+    {
+      "id": "hint-scales",
+      "requiredFlagNotSet": "scales_done",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": true
+        }
+      ],
+      "nudgeText": "You have a page of weights, a box of weights, and there are scales in the store room.",
+      "explicitSolutionText": "In the store room, click the brass scales. 568 divided by 71 is 8, the weight of one gold sovereign. Enter 8 and press Enter."
+    },
+    {
+      "id": "hint-cook",
+      "requiredFlagNotSet": "confessed",
+      "when": [
+        {
+          "type": "flagEquals",
+          "flag": "chapter_two",
+          "value": true
+        }
+      ],
+      "nudgeText": "A yellow thumb, a lit passage, a missing tray. One person belongs to all three.",
+      "explicitSolutionText": "Go to the kitchen and click the stool on the left to talk to Muthamma."
+    }
+  ],
+  "victory": {
+    "title": "To be continued",
+    "text": "The fuse, the leaf, the tray: somebody in this house is being fed, and the cook would sooner lose her job than say who.\n\nUpstairs a trunk is dragged across a floor. It is Mya's, and nobody at the college has ever heard of her.\n\nChapter three: The Rangoon trunk."
+  }
+}

@@ -1,0 +1,23 @@
+The House of Forty Doors, by Quoppa Escape Studio
+
+Story, puzzles, scenes, portraits, music and most sounds were made for this project with an AI
+tool: Claude Code, by Anthropic. The rooms were modelled and path traced from original geometry
+and CC0 models. Everything is released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Karaikudi, the mansions of Chettinad and the National Defence Fund are real. The house, the family
+and everything that happens in it are invented.
+
+Images made for this room: everything in assets/images
+
+Models and textures used in the renders, all CC0, from Poly Haven (https://polyhaven.com):
+  small props such as brass vessels, the suitcase, the horse, the cat, the binoculars, the hammer,
+  the pliers, the oil can, the chess knight, and the wood and brick textures
+
+Sounds made for this room, computed from sine waves and noise:
+  assets/audio/music.mp3, swing.mp3, brass.mp3, clunk.mp3, knock.mp3, paper.mp3
+
+Sounds from other people, all CC0:
+  assets/audio/rain.mp3         https://opengameart.org/content/amb-rain-loop-1
+  assets/audio/door-open.mp3, locked.mp3, unlock.mp3
+                                the same files as in The Clockmaker's Study, listed in public/credits.txt
