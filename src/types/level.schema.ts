@@ -32,6 +32,8 @@ export const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('addClue'), clueId: id, quiet: z.boolean().optional() }),
   /** Marks a door on the map. */
   z.object({ type: z.literal('markDoor'), doorId: id }),
+  /** Shows the card that opens a chapter. */
+  z.object({ type: z.literal('startChapter'), chapterId: id }),
   z.object({ type: z.literal('winGame') }),
 ]);
 
@@ -127,7 +129,21 @@ export const clutterSchema = z.object({
   prompt: z.string().max(200).default(''),
   targets: z.array(z.object({ id, label: z.string().min(1).max(60), polygon: z.array(pointSchema).min(3) })).min(1).max(20),
 });
-export const puzzleSchema = z.discriminatedUnion('type', [keypadSchema, dialSchema, noteSchema, clutterSchema]);
+export const placeSchema = z.object({
+  ...puzzleBase,
+  type: z.literal('place'),
+  prompt: z.string().max(200).default(''),
+  /** The table, timeline or shelf. Plain paper without one. */
+  image: asset.optional(),
+  /** Things to go on, listed beside the board. */
+  notes: z.array(z.string().min(1).max(240)).max(12).default([]),
+  /** Tell the player how many are right after a wrong check. */
+  showScore: z.boolean().default(true),
+  /** There may be more pieces than places. */
+  pieces: z.array(z.object({ id, label: z.string().min(1).max(40), image: asset.optional() })).min(2).max(16),
+  places: z.array(z.object({ id, label: z.string().max(40).default(''), x: z.number().min(0).max(100), y: z.number().min(0).max(100), answer: id })).min(2).max(16),
+});
+export const puzzleSchema = z.discriminatedUnion('type', [keypadSchema, dialSchema, noteSchema, clutterSchema, placeSchema]);
 
 export const itemSchema = z.object({
   id,
@@ -211,6 +227,8 @@ const levelShape = z.object({
   hints: z.array(hintSchema).default([]),
   /** The player's notebook. It is only shown in rooms that use it. */
   journal: z.object({ people: z.array(personSchema).max(30).default([]), clues: z.array(clueSchema).max(200).default([]) }).default({ people: [], clues: [] }),
+  /** Long rooms can be split up. The first one is where the room begins. */
+  chapters: z.array(z.object({ id, title: z.string().min(1).max(80), text: z.string().max(1200).default(''), image: asset.optional() })).max(20).default([]),
   /** A plan the player can open. It is only offered in rooms that have one. */
   map: mapSchema.optional(),
   victory: z.object({ title: z.string().max(100).default('You escaped'), text: z.string().max(800).default('') }).default({ title: 'You escaped', text: '' }),
@@ -221,7 +239,7 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
   const views = new Set(level.views.map((v) => v.id));
   const items = new Set(level.items.map((i) => i.id));
   const puzzles = new Set(level.puzzles.map((p) => p.id));
-  const clues = new Set(level.journal.clues.map((c) => c.id)), people = new Set(level.journal.people.map((p) => p.id)), doors = new Set(level.map?.doors.map((d) => d.id));
+  const clues = new Set(level.journal.clues.map((c) => c.id)), people = new Set(level.journal.people.map((p) => p.id)), doors = new Set(level.map?.doors.map((d) => d.id)), chapters = new Set(level.chapters.map((c) => c.id));
   const bad = (path: (string | number)[], message: string) => ctx.addIssue({ code: 'custom', path, message });
   const unique = (list: { id: string }[], path: (string | number)[], what: string) => {
     const seen = new Set<string>();
@@ -240,6 +258,7 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
       if ('puzzleId' in a && !puzzles.has(a.puzzleId)) bad([...path, i, 'puzzleId'], `No puzzle called "${a.puzzleId}"`);
       if ('doorId' in a && !doors.has(a.doorId)) bad([...path, i, 'doorId'], `No door called "${a.doorId}"`);
       if ('clueId' in a && !clues.has(a.clueId)) bad([...path, i, 'clueId'], `No clue called "${a.clueId}"`);
+      if ('chapterId' in a && !chapters.has(a.chapterId)) bad([...path, i, 'chapterId'], `No chapter called "${a.chapterId}"`);
       if ('viewId' in a && !views.has(a.viewId)) bad([...path, i, 'viewId'], `No view called "${a.viewId}"`);
     });
 
@@ -252,6 +271,7 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
   unique(level.map?.doors ?? [], ['map', 'doors'], 'door');
   unique(level.map?.rooms ?? [], ['map', 'rooms'], 'map room');
   level.map?.rooms.forEach((r, i) => r.viewIds.forEach((v, k) => !views.has(v) && bad(['map', 'rooms', i, 'viewIds', k], `No view called "${v}"`)));
+  unique(level.chapters, ['chapters'], 'chapter');
   unique(level.views, ['views'], 'view');
   unique(level.items, ['items'], 'item');
   unique(level.puzzles, ['puzzles'], 'puzzle');
@@ -278,6 +298,14 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
   });
   level.puzzles.forEach((p, pi) => {
     acts(p.onSolve, ['puzzles', pi, 'onSolve']);
+    if (p.type === 'place') {
+      unique(p.pieces, ['puzzles', pi, 'pieces'], 'piece');
+      unique(p.places, ['puzzles', pi, 'places'], 'place');
+      p.places.forEach((s, i) => {
+        if (!p.pieces.some((x) => x.id === s.answer)) bad(['puzzles', pi, 'places', i, 'answer'], `No piece called "${s.answer}"`);
+        else if (p.places.findIndex((x) => x.answer === s.answer) !== i) bad(['puzzles', pi, 'places', i, 'answer'], 'Two places need the same piece');
+      });
+    }
     if (p.type === 'dial') {
       if (p.solution.length !== p.rings.length) bad(['puzzles', pi, 'solution'], 'The solution needs one symbol per ring');
       else p.solution.forEach((s, i) => !p.rings[i].includes(s) && bad(['puzzles', pi, 'solution', i], `Ring ${i + 1} has no symbol "${s}"`));
@@ -311,6 +339,8 @@ export type Clue = z.infer<typeof clueSchema>;
 export type HousePlan = z.infer<typeof mapSchema>;
 export type MapRoom = HousePlan['rooms'][number];
 export type Door = HousePlan['doors'][number];
+export type PlacePuzzle = z.infer<typeof placeSchema>;
+export type Chapter = LevelDefinition['chapters'][number];
 export type Hint = z.infer<typeof hintSchema>;
 export type LevelDefinition = z.infer<typeof levelSchema>;
 

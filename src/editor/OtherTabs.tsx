@@ -1,7 +1,8 @@
-import { Combine, Crosshair, KeyRound, LockKeyhole, ScanSearch, ScrollText } from 'lucide-react';
-import type { Hint, Item, LevelDefinition, Puzzle } from '../types/level.schema';
+import { Combine, Crosshair, KeyRound, LayoutGrid, LockKeyhole, ScanSearch, ScrollText, X } from 'lucide-react';
+import type { Chapter, Hint, Item, LevelDefinition, PlacePuzzle, Puzzle } from '../types/level.schema';
 import { allFlags, uniqueId } from '../engine/edit';
 import { itemIconSvg } from '../engine/placeholders';
+import { Board } from '../player/puzzles/Place';
 import { ask, tell } from '../ui/Ask';
 import { useEditorStore } from '../store/useEditorStore';
 import { useGameStore } from '../store/useGameStore';
@@ -77,7 +78,7 @@ export function ItemsInspector() {
 }
 
 /* Puzzles */
-const KINDS = { keypad: ['Keypad', KeyRound], dial: ['Dial', LockKeyhole], note: ['Note', ScrollText], clutter: ['Hidden objects', ScanSearch] } as const;
+const KINDS = { keypad: ['Keypad', KeyRound], dial: ['Dial', LockKeyhole], note: ['Note', ScrollText], clutter: ['Hidden objects', ScanSearch], place: ['Placing', LayoutGrid] } as const;
 export function PuzzlesList() {
   const level = useLevel(), { puzzleId, setPuzzle, edit } = useEditorStore();
   const add = (type: Puzzle['type']) => {
@@ -86,6 +87,7 @@ export function PuzzlesList() {
     const p: Puzzle = type === 'keypad' ? { ...base, type, title: 'New keypad', mode: 'numeric', finish: 'brass', solution: '1234', prompt: '' }
       : type === 'dial' ? { ...base, type, title: 'New dial', rings: [0, 1, 2].map(() => ['sun', 'moon', 'star', 'key', 'eye', 'gear']), solution: ['sun', 'moon', 'star'], prompt: '' }
       : type === 'note' ? { ...base, type, title: 'New note', style: 'parchment', pages: [{ heading: 'A note', body: 'Write something worth finding.' }] }
+      : type === 'place' ? { ...base, type, title: 'New placing puzzle', prompt: '', notes: ['The first one goes on the left.'], showScore: true, pieces: [1, 2, 3].map((n) => ({ id: `piece-${n}`, label: `Piece ${n}` })), places: [1, 2, 3].map((n) => ({ id: `place-${n}`, label: '', x: n * 25, y: 50, answer: `piece-${n}` })) }
       : { ...base, type, title: 'New search', image: view.layers[0].src, prompt: '', targets: [{ id: 'target-1', label: 'First object', polygon: [{ x: 44, y: 42 }, { x: 56, y: 42 }, { x: 56, y: 60 }, { x: 44, y: 60 }] }] };
     edit((l) => { l.puzzles.push(p); });
     setPuzzle(id);
@@ -133,6 +135,7 @@ export function PuzzlesInspector() {
               </div>); })}
             <button className="btn-line w-full" disabled={p.pages.length >= 20} onClick={() => set((d) => { if (d.type === 'note') d.pages.push({ heading: '', body: '' }); })}>Add page</button>
           </>}
+          {p.type === 'place' && <PlaceFields p={p} set={(fn, k) => set((d) => { if (d.type === 'place') fn(d); }, k)} />}
           {p.type === 'clutter' && <>
             <ImageField label="Scene" src={p.image} onChange={(s) => set((d) => { if (d.type === 'clutter') d.image = s; })} />
             <div><span className="mb-1.5 block text-xs font-medium text-mist">Objects to find</span>
@@ -145,6 +148,36 @@ export function PuzzlesInspector() {
       <div className="p-4"><DeleteButton label="Delete puzzle" onClick={async () => { if (!(await ask({ title: `Delete "${p.title}"?`, body: 'Actions that open it are removed too. You can undo this.', confirm: 'Delete puzzle', danger: true }))) return; edit((l) => { l.puzzles = l.puzzles.filter((x) => x.id !== p.id); }); setPuzzle(null); }} /></div>
     </>
   );
+}
+function PlaceFields({ p, set }: { p: PlacePuzzle; set: (fn: (d: PlacePuzzle) => void, k?: string) => void }) {
+  const { selection, select } = useEditorStore();
+  const names = p.pieces.map((x) => [x.id, x.label] as const);
+  const free = p.pieces.find((x) => !p.places.some((s) => s.answer === x.id));
+  return (
+    <>
+      <div><span className="mb-1.5 block text-xs font-medium text-mist">Pieces</span>
+        <ul className="space-y-1.5">{p.pieces.map((x, i) => { const used = p.places.some((s) => s.answer === x.id); return <li key={x.id} className="flex items-center gap-1"><Text aria-label="Piece name" value={x.label} maxLength={40} onChange={(v) => set((d) => { d.pieces[i].label = v; }, `piece-${x.id}`)} /><button className="icon-btn !size-8" aria-label={`Remove ${x.label}`} title={used ? 'This is the answer to a place' : 'Remove'} disabled={used || p.pieces.length <= 2} onClick={() => set((d) => { d.pieces.splice(i, 1); })}><X size={15} /></button></li>; })}</ul>
+        <button className="btn-line mt-2 w-full" disabled={p.pieces.length >= 16} onClick={() => set((d) => { d.pieces.push({ id: uniqueId('piece', d.pieces.map((x) => x.id)), label: 'New piece' }); })}>Add piece</button></div>
+      <div><span className="mb-1.5 block text-xs font-medium text-mist">Places and what belongs there</span>
+        <ul className="space-y-2">{p.places.map((s, i) => <li key={s.id} className="flex items-center gap-1"><button className={`icon-btn !size-8 ${selection?.kind === 'place' && selection.id === s.id ? '!text-brass-lit' : ''}`} aria-label={`Move place ${i + 1}`} onClick={() => select({ kind: 'place', id: s.id })}><Crosshair size={15} /></button><div className="flex-1 space-y-1"><Text aria-label="Place name" placeholder="No name" value={s.label} maxLength={40} onChange={(v) => set((d) => { d.places[i].label = v; }, `place-${s.id}`)} /><Select aria-label="Belongs here" value={s.answer} options={names} onChange={(v) => set((d) => { const other = d.places.find((x) => x.answer === v); if (other) other.answer = d.places[i].answer; d.places[i].answer = v; })} /></div><button className="icon-btn !size-8" aria-label={`Remove place ${i + 1}`} disabled={p.places.length <= 2} onClick={() => set((d) => { d.places.splice(i, 1); })}><X size={15} /></button></li>)}</ul>
+        <button className="btn-line mt-2 w-full" disabled={!free || p.places.length >= 16} title={free ? '' : 'Add another piece first'} onClick={() => set((d) => { if (free) d.places.push({ id: uniqueId('place', d.places.map((x) => x.id)), label: '', x: 50, y: 80, answer: free.id }); })}>Add place</button></div>
+      <Field label="Things to go on, one per line"><LinesInput key={p.id} lines={p.notes} onCommit={(n) => set((d) => { d.notes = n; })} /></Field>
+      <Field label="After a wrong check"><Select value={p.showScore ? 'score' : 'plain'} options={[['score', 'Say how many are right'], ['plain', 'Only say it is wrong']]} onChange={(v) => set((d) => { d.showScore = v === 'score'; })} /></Field>
+      {p.image ? <ImageField label="Board" src={p.image} onChange={(s) => set((d) => { d.image = s; })} /> : <UploadButton kind="image" label="Use a picture as the board" onUploaded={(s) => set((d) => { d.image = s; })} />}
+    </>
+  );
+}
+function LinesInput({ lines, onCommit }: { lines: string[]; onCommit: (l: string[]) => void }) {
+  return <textarea className="field resize-y" rows={5} defaultValue={lines.join('\n')} onBlur={(e) => { const next = e.target.value.split('\n').map((s) => s.trim().slice(0, 240)).filter(Boolean).slice(0, 12); if (next.join('\n') !== lines.join('\n')) onCommit(next); }} />;
+}
+/** The board on the stage: choose a place, then click where it goes. */
+export function PlaceCanvas({ puzzle }: { puzzle: PlacePuzzle }) {
+  const { selection, select, edit } = useEditorStore(), { assets } = useGameStore(), id = selection?.kind === 'place' ? selection.id : null;
+  const move = (e: React.MouseEvent) => {
+    const r = e.currentTarget.getBoundingClientRect(), x = Math.round(((e.clientX - r.left) / r.width) * 1000) / 10, y = Math.round(((e.clientY - r.top) / r.height) * 1000) / 10;
+    if (id) edit((l) => { const p = l.puzzles.find((q) => q.id === puzzle.id), s = p?.type === 'place' && p.places.find((q) => q.id === id); if (s) { s.x = x; s.y = y; } });
+  };
+  return <div className={`w-full ${id ? 'cursor-crosshair' : ''}`} onClick={move}><Board puzzle={puzzle} assets={assets} render={(s) => <button data-edit-place={s.id} className={`rounded-md border px-2.5 py-1.5 text-xs text-[#fbeccb] ${id === s.id ? 'border-white bg-oxblood' : 'border-[#c79a4b] bg-[#3b2413]'}`} onClick={(e) => { e.stopPropagation(); select({ kind: 'place', id: s.id }); }}>{puzzle.pieces.find((p) => p.id === s.answer)?.label}</button>} /></div>;
 }
 function RingInput({ ring, onCommit }: { ring: string[]; onCommit: (r: string[]) => void }) {
   return <input className="field" defaultValue={ring.join(', ')} onBlur={(e) => { const next = e.target.value.split(',').map((s) => s.trim().slice(0, 24)).filter(Boolean).slice(0, 16); if (next.length > 1 && next.join() !== ring.join()) onCommit(next); else e.target.value = ring.join(', '); }} />;
@@ -200,6 +233,15 @@ export function RoomInspector() {
             <div className="flex justify-between text-xs text-mist"><button className="hover:text-ivory" disabled={i === 0} onClick={() => edit((l) => { [l.hints[i - 1], l.hints[i]] = [l.hints[i], l.hints[i - 1]]; })}>Move earlier</button><button className="hover:text-oxblood" onClick={() => edit((l) => { l.hints.splice(i, 1); })}>Remove hint</button></div>
           </div>
         ))}</div>
+      </Section>
+      <Section title="Chapters" action={<AddButton label="Chapter" onClick={() => edit((l) => { l.chapters.push({ id: uniqueId('chapter', l.chapters.map((c) => c.id)), title: 'New chapter', text: '' }); })} />}>
+        <p className="mb-2 text-[13px] text-mist">For long rooms. The first is where the room begins. Open the others with the action "Start chapter".</p>
+        <div className="space-y-3">{level.chapters.map((c, i) => { const set = (fn: (x: Chapter) => void, k: string) => edit((l) => fn(l.chapters[i]), `chapter-${i}-${k}`); return (
+          <div key={c.id} className="space-y-2 rounded-lg border border-line bg-raised/60 p-2.5">
+            <Field label={`Chapter ${i + 1}`}><Text value={c.title} maxLength={80} onChange={(v) => set((x) => { x.title = v; }, 't')} /></Field>
+            <Field label="Text on the card"><Text area rows={3} value={c.text} maxLength={1200} onChange={(v) => set((x) => { x.text = v; }, 'x')} /></Field>
+            <button className="text-xs text-mist hover:text-oxblood" onClick={() => edit((l) => { l.chapters.splice(i, 1); })}>Remove chapter</button>
+          </div>); })}</div>
       </Section>
       <Section title="Ending"><div className="space-y-3"><Field label="Headline"><Text value={level.victory.title} maxLength={100} onChange={(v) => edit((l) => { l.victory.title = v; }, 'vt')} /></Field><Field label="Text"><Text area value={level.victory.text} maxLength={800} onChange={(v) => edit((l) => { l.victory.text = v; }, 'vx')} /></Field></div></Section>
     </>

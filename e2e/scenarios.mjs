@@ -333,4 +333,49 @@ export async function houseMap({ page, shot, expect }) {
   await hot(page, 'cellar'); await page.getByText('3 of 4 found').waitFor(); await page.waitForTimeout(600); await hot(page, 'chest');
   await page.getByTestId('victory').waitFor(); await page.getByText('3 of 4', { exact: true }).waitFor(); await shot('won', 1200);
 }
+
+/** Eight guests, eight seats: place by click and by drag, leave half way, get it wrong, get it right, turn the chapter. Then a twelve-object search. */
+export async function placing({ page, shot, expect }) {
+  const box = (x, y, w, h) => [{ x, y }, { x: x + w, y }, { x: x + w, y: y + h }, { x, y: y + h }];
+  const guests = ['Aunt Beatrix', 'Colonel Marsh', 'Delia', 'Mr Ferrow', 'Hattie', 'Ivor the elder', 'Mrs Oakes', 'Young Peter'];
+  const things = ['Silver thimble', 'Opera glasses', 'Bent spoon', 'Paper boat', 'Glass marble', 'Tin whistle', 'Wax seal', 'Ivory comb', 'Copper bell', 'Loose button', 'Torn ticket', 'Dried rose'];
+  const room = {
+    schemaVersion: 1, id: 'supper', title: 'The Supper', startView: 'hall', chapters: [{ id: 'c1', title: 'Supper' }, { id: 'c2', title: 'After supper', text: 'The candles are out.' }],
+    puzzles: [
+      { id: 'seats', type: 'place', title: 'Who sat where', prompt: 'Put everyone in their seat at nine.', notes: guests.map((g, i) => `${g} sat in seat ${i + 1}, or so they all say.`), pieces: guests.map((label, i) => ({ id: `g${i}`, label })), places: guests.map((_, i) => ({ id: `s${i}`, label: `Seat ${i + 1}`, x: 14 + (i % 4) * 24, y: i < 4 ? 28 : 72, answer: `g${i}` })), onSolve: [{ type: 'startChapter', chapterId: 'c2' }] },
+      { id: 'find', type: 'clutter', title: 'The table', image: 'assets/images/table.svg', targets: things.map((label, i) => ({ id: `t${i}`, label, polygon: box(4 + (i % 6) * 16, i < 6 ? 15 : 55, 10, 20) })), onSolve: [{ type: 'winGame' }] }],
+    views: [{ id: 'hall', name: 'Hall', layers: [{ id: 'bg', name: 'bg', depth: 'background', src: 'assets/images/hall.svg' }], hotspots: [
+      { id: 'table', label: 'Table', polygon: box(20, 40, 14, 22), rules: [{ id: 'r', then: [{ type: 'openPuzzle', puzzleId: 'seats' }] }] }, { id: 'chest', label: 'Chest', polygon: box(60, 40, 14, 22), rules: [{ id: 'r', then: [{ type: 'openPuzzle', puzzleId: 'find' }] }] }] }],
+  };
+  await home(page); await page.getByText('AI Level Architect').click();
+  await page.getByLabel('Level JSON').fill(JSON.stringify(room)); await page.getByText('Build this room').click();
+  await page.getByRole('heading', { name: 'The Supper' }).waitFor(); await page.getByRole('button', { name: 'Play', exact: true }).click();
+  const puzzle = page.getByTestId('place-puzzle'), piece = (i) => page.locator(`[data-piece="g${i}"]`), seat = (i) => page.locator(`[data-place="s${i}"]`), check = page.getByRole('button', { name: 'Check' });
+  const holds = (i) => seat(i).getAttribute('data-holds'), size = page.viewportSize();
+  const fits = async (l, what) => { const b = await l.boundingBox(); expect(b.x >= 0 && b.y >= 0 && b.x + b.width <= size.width && b.y + b.height <= size.height, `${what} fits the screen (${JSON.stringify(b)})`); };
+  await hot(page, 'table'); await puzzle.waitFor(); await page.waitForTimeout(500); await fits(puzzle, 'the board'); await shot('empty');
+  expect(await check.isDisabled(), 'nothing to check yet');
+  await piece(0).click(); await seat(0).click(); await piece(1).click(); await seat(2).click(); await page.waitForTimeout(500);
+  const drag = async (i, to) => { const a = await piece(i).boundingBox(), b = await seat(to).boundingBox(); await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2); await page.mouse.down(); await page.mouse.move(a.x + 30, a.y - 10, { steps: 4 }); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(450); };
+  await drag(2, 1); expect((await holds(1)) === 'g2' && (await holds(2)) === 'g1' && (await holds(0)) === 'g0', 'clicking and dragging both place a piece');
+  await page.keyboard.press('Escape'); await puzzle.waitFor({ state: 'detached' });
+  await page.reload(); await page.getByRole('button', { name: 'The Supper', exact: true }).click(); await page.getByText(/Chapter 1, .* played so far/).waitFor(); await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await hot(page, 'table'); await puzzle.waitFor(); await page.waitForTimeout(500); expect((await holds(1)) === 'g2', 'the board is as we left it');
+  for (let i = 3; i < 8; i++) { await piece(i).click(); await seat(i).click(); }
+  await check.click(); await page.getByText('6 of 8 are right.').waitFor(); await page.waitForTimeout(500); await shot('wrong');
+  await drag(2, 2); expect((await holds(1)) === 'g1' && (await holds(2)) === 'g2', 'dropping on a taken seat swaps the two');
+  await check.click(); await page.getByText('Everything fits.').waitFor();
+  const card = page.getByTestId('chapter'); await card.getByText('After supper').waitFor(); await shot('chapter', 1700); await card.getByText('Go on').click(); await card.waitFor({ state: 'detached' });
+  await hot(page, 'chest'); await page.waitForTimeout(500); await fits(page.getByRole('dialog'), 'a search with twelve objects'); await shot('twelve');
+
+  await page.keyboard.press('Escape'); await page.waitForTimeout(400); await page.getByRole('tab', { name: 'Edit' }).click(); await page.getByRole('tab', { name: 'Puzzles' }).click();
+  await page.getByRole('button', { name: 'Placing', exact: true }).click(); await page.getByLabel('Move place 1', { exact: true }).click();
+  const b = await page.getByTestId('board').boundingBox(); await page.mouse.click(b.x + b.width * 0.5, b.y + b.height * 0.25);
+  const moved = await page.locator('[data-edit-place="place-1"]').boundingBox(); expect(Math.abs(moved.x + moved.width / 2 - b.x - b.width * 0.5) < 6, 'the place moves to the click');
+  await page.getByLabel('Belongs here').first().selectOption({ label: 'Piece 2' });
+  expect((await page.getByLabel('Belongs here').nth(1).inputValue()) === 'piece-1' && (await page.getByTestId('issues').textContent()).includes('No problems'), 'answers swap and stay valid'); await shot('edit', 300);
+  await page.getByRole('tab', { name: 'Play' }).click(); await hot(page, 'chest'); await page.waitForTimeout(500);
+  for (let i = 0; i < 12; i++) await clickShape(page, `[data-target="t${i}"]`);
+  await page.getByTestId('victory').waitFor();
+}
 export { clickShape };

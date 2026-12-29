@@ -12,6 +12,9 @@ export interface PlayState {
   journal: string[];
   /** Doors marked on the map. */
   doors: string[];
+  /** Which piece sits in which place, for each placing puzzle. */
+  placed: Record<string, Record<string, string>>;
+  chapter: string | null;
 }
 
 export interface Effects {
@@ -20,12 +23,13 @@ export interface Effects {
   gained: string[];
   clues: { id: string; quiet: boolean }[];
   doors: string[];
+  chapter: string | null;
   openPuzzle: string | null;
   won: boolean;
 }
 
 export const initialPlay = (level: LevelDefinition): PlayState => ({
-  viewId: level.startView, inventory: [], equipped: null, flags: { ...level.flags }, solved: [], found: {}, journal: [], doors: [],
+  viewId: level.startView, inventory: [], equipped: null, flags: { ...level.flags }, solved: [], found: {}, journal: [], doors: [], placed: {}, chapter: null,
 });
 
 export function check(c: Condition, s: PlayState): boolean {
@@ -52,7 +56,7 @@ export function resolveLayer(layer: Layer, s: PlayState) {
 
 export function applyActions(actions: Action[], state: PlayState): { state: PlayState; effects: Effects } {
   const s: PlayState = { ...state, inventory: [...state.inventory], flags: { ...state.flags }, journal: [...state.journal], doors: [...state.doors] };
-  const effects: Effects = { dialogue: [], sounds: [], gained: [], clues: [], doors: [], openPuzzle: null, won: false };
+  const effects: Effects = { dialogue: [], sounds: [], gained: [], clues: [], doors: [], chapter: null, openPuzzle: null, won: false };
   for (const a of actions) {
     switch (a.type) {
       case 'giveItem':
@@ -73,10 +77,19 @@ export function applyActions(actions: Action[], state: PlayState): { state: Play
       case 'markDoor':
         if (!s.doors.includes(a.doorId)) { s.doors.push(a.doorId); effects.doors.push(a.doorId); }
         break;
+      case 'startChapter': s.chapter = a.chapterId; effects.chapter = a.chapterId; break;
       case 'winGame': effects.won = true; break;
     }
   }
   return { state: s, effects };
+}
+
+/** Moves a piece. If it was already on the board and the new place is taken, the two swap. */
+export function placePiece(board: Record<string, string>, piece: string, place: string | null): Record<string, string> {
+  const next = { ...board }, from = Object.keys(next).find((k) => next[k] === piece);
+  if (from) delete next[from];
+  if (place) { const other = board[place]; if (from && from !== place && other) next[from] = other; next[place] = piece; }
+  return next;
 }
 
 export const findCombination = (level: LevelDefinition, a: string, b: string) =>

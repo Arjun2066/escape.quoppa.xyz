@@ -14,11 +14,13 @@ export function mapAssets(level: LevelDefinition, visit: Visit): LevelDefinition
   l.items.forEach((i) => { i.icon = img(i.icon); if (i.spin) i.spin.src = img(i.spin.src); });
   l.journal.people.forEach((p) => { if (p.portrait) p.portrait = img(p.portrait); });
   l.journal.clues.forEach((c) => { if (c.image) c.image = img(c.image); });
+  l.chapters.forEach((c) => { if (c.image) c.image = img(c.image); });
   if (l.map?.image) l.map.image = img(l.map.image);
   l.combinations.forEach((c) => acts(c.actions));
   l.puzzles.forEach((p) => {
     acts(p.onSolve);
     if (p.type === 'clutter') p.image = img(p.image);
+    if (p.type === 'place') { if (p.image) p.image = img(p.image); p.pieces.forEach((x) => { if (x.image) x.image = img(x.image); }); }
     if (p.type === 'note') p.pages.forEach((g) => { if (g.image) g.image = img(g.image); });
   });
   l.views.forEach((v) => {

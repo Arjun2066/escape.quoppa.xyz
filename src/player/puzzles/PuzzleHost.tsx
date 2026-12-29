@@ -5,9 +5,10 @@ import { Clutter } from './Clutter';
 import { Dial } from './Dial';
 import { Keypad } from './Keypad';
 import { Note } from './Note';
+import { Place } from './Place';
 
 export function PuzzleHost() {
-  const { level, activePuzzle, assets, play, solvePuzzle, closePuzzle, markFound } = useGameStore();
+  const { level, activePuzzle, assets, play, solvePuzzle, closePuzzle, markFound, place } = useGameStore();
   const p = level?.puzzles.find((x) => x.id === activePuzzle);
   const solve = () => p && solvePuzzle(p.id);
   return (
@@ -18,6 +19,7 @@ export function PuzzleHost() {
           {p.type === 'keypad' && <Keypad puzzle={p} onSolve={solve} />}
           {p.type === 'dial' && <Dial puzzle={p} onSolve={solve} />}
           {p.type === 'note' && <Note puzzle={p} assets={assets} onDone={solve} />}
+          {p.type === 'place' && <Place puzzle={p} assets={assets} placed={play.placed[p.id] ?? {}} onPlace={(piece, to) => place(p.id, piece, to)} onSolve={solve} />}
           {p.type === 'clutter' && <Clutter puzzle={p} assets={assets} found={play.found[p.id] ?? []} onFind={(t) => markFound(p.id, t)} onSolve={solve} />}
         </Modal>
       )}

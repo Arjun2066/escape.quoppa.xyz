@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { Action, LevelDefinition } from '../types/level.schema';
-import { applyActions, currentHint, findCombination, initialPlay, matchRule, type PlayState } from '../engine/logic';
+import { applyActions, currentHint, findCombination, placePiece, initialPlay, matchRule, type PlayState } from '../engine/logic';
 import { AssetStore } from '../engine/assets';
 import { clearProgress, hasStarted, writeProgress, type Progress } from '../engine/progress';
 import { audio } from '../audio/AudioManager';
@@ -32,6 +32,8 @@ interface GameStore {
   toasts: Toast[];
   journalOpen: boolean;
   mapOpen: boolean;
+  /** The chapter whose opening card is showing. */
+  chapterOpen: string | null;
   /** Clues the player has not looked at yet. */
   unread: string[];
   lantern: boolean;
@@ -55,6 +57,8 @@ interface GameStore {
   markFound: (puzzleId: string, targetId: string) => void;
   dismissDialogue: () => void;
   dismissToast: (id: number) => void;
+  place: (puzzleId: string, pieceId: string, placeId: string | null) => void;
+  closeChapter: () => void;
   openMap: () => void;
   closeMap: () => void;
   openJournal: () => void;
@@ -69,9 +73,9 @@ interface GameStore {
 
 const session = {
   elapsed: 0, hintsUsed: {}, hintOpen: false, won: false, activePuzzle: null, inspecting: null,
-  dialogue: [], toasts: [], journalOpen: false, mapOpen: false, unread: [], zoom: { x: 50, y: 50, dir: 'turn' as const },
+  dialogue: [], toasts: [], journalOpen: false, mapOpen: false, chapterOpen: null, unread: [], zoom: { x: 50, y: 50, dir: 'turn' as const },
 };
-const emptyPlay: PlayState = { viewId: '', inventory: [], equipped: null, flags: {}, solved: [], found: {}, journal: [], doors: [] };
+const emptyPlay: PlayState = { viewId: '', inventory: [], equipped: null, flags: {}, solved: [], found: {}, journal: [], doors: [], placed: {}, chapter: null };
 let toastId = 0;
 let winTimer = 0;
 
@@ -90,7 +94,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const known = new Set(level.items.map((i) => i.id));
     set({ level, play: { ...play, viewId, flags: { ...level.flags, ...play.flags }, inventory: play.inventory.filter((i) => known.has(i)), journal: play.journal.filter((id) => level.journal.clues.some((c) => c.id === id)), doors: play.doors.filter((id) => level.map?.doors.some((d) => d.id === id)) } });
   },
-  setMode: (mode) => set({ mode, activePuzzle: null, journalOpen: false, mapOpen: false, inspecting: null, hintOpen: false, dialogue: [], introOpen: false }),
+  setMode: (mode) => set({ mode, activePuzzle: null, journalOpen: false, mapOpen: false, chapterOpen: null, inspecting: null, hintOpen: false, dialogue: [], introOpen: false }),
   exitToHub: () => {
     get().saveProgress();
     clearTimeout(winTimer); audio.stopLoops(); set({ mode: 'hub', ...session });
@@ -122,6 +126,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       dialogue: effects.dialogue.length ? effects.dialogue : moved ? [] : g.dialogue,
       toasts: [...g.toasts, ...effects.gained.map((of) => ({ id: ++toastId, kind: 'item' as const, of })), ...told.map((c) => ({ id: ++toastId, kind: 'clue' as const, of: c.id })), ...effects.doors.map((of) => ({ id: ++toastId, kind: 'door' as const, of }))],
       unread: [...g.unread, ...effects.clues.map((c) => c.id)],
+      chapterOpen: effects.chapter ?? g.chapterOpen,
       activePuzzle: effects.openPuzzle ?? g.activePuzzle,
       zoom: moved ? { ...(origin ?? { x: 50, y: 50 }), dir: target?.kind === 'closeup' ? 'in' : 'turn' } : g.zoom,
     }));
@@ -171,6 +176,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
   markFound: (puzzleId, targetId) => set((g) => ({
     play: { ...g.play, found: { ...g.play.found, [puzzleId]: [...new Set([...(g.play.found[puzzleId] ?? []), targetId])] } },
   })),
+  place: (puzzleId, piece, to) => set((g) => ({ play: { ...g.play, placed: { ...g.play.placed, [puzzleId]: placePiece(g.play.placed[puzzleId] ?? {}, piece, to) } } })),
+  closeChapter: () => set({ chapterOpen: null }),
   dismissDialogue: () => set((g) => ({ dialogue: g.dialogue.slice(1) })),
   dismissToast: (id) => set((g) => ({ toasts: g.toasts.filter((t) => t.id !== id) })),
   openMap: () => { audio.ui('page', 0.4); set({ mapOpen: true, hintOpen: false, toasts: [] }); },
@@ -191,7 +198,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   },
   tick: (ms) => {
     const g = get();
-    if (g.mode === 'play' && !g.won && !g.introOpen && !g.activePuzzle && !g.inspecting && !g.hintOpen && !g.journalOpen && !g.mapOpen) set({ elapsed: g.elapsed + ms });
+    if (g.mode === 'play' && !g.won && !g.introOpen && !g.activePuzzle && !g.inspecting && !g.hintOpen && !g.journalOpen && !g.mapOpen && !g.chapterOpen) set({ elapsed: g.elapsed + ms });
   },
   toggleTimer: () => set((g) => ({ showTimer: !g.showTimer })),
   toggleLantern: () => { audio.ui('click'); set((g) => ({ lantern: !g.lantern })); },

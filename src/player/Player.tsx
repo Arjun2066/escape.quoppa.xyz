@@ -6,6 +6,7 @@ import { doorTotal, hasJournal } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import { Modal } from '../ui/Modal';
 import { TopBar } from '../ui/TopBar';
+import { ChapterCard } from './ChapterCard';
 import { HintPanel } from './HintPanel';
 import { HouseMap } from './HouseMap';
 import { InspectModal } from './InspectModal';
@@ -25,7 +26,7 @@ export function Player() {
   useEffect(() => {
     if (!level) return;
     const srcs = new Set(level.views.flatMap((v) => v.layers.flatMap((l) => [l.src, ...l.states.map((s) => s.src ?? '')])));
-    level.puzzles.forEach((p) => p.type === 'clutter' && srcs.add(p.image));
+    level.puzzles.forEach((p) => (p.type === 'clutter' || p.type === 'place') && srcs.add(p.image ?? ''));
     level.items.forEach((i) => { srcs.add(i.icon); if (i.spin) srcs.add(i.spin.src); });
     level.journal.people.forEach((p) => srcs.add(p.portrait ?? ''));
     srcs.add(level.map?.image ?? '');
@@ -52,7 +53,7 @@ export function Player() {
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       const s = useGameStore.getState();
-      if (s.activePuzzle || s.inspecting || s.journalOpen || s.mapOpen || s.won || s.introOpen || (e.target as HTMLElement).closest?.('input,textarea,select')) return;
+      if (s.activePuzzle || s.inspecting || s.journalOpen || s.mapOpen || s.chapterOpen || s.won || s.introOpen || (e.target as HTMLElement).closest?.('input,textarea,select')) return;
       if (e.key === 'ArrowLeft' && view?.nav.left) s.navigate(view.nav.left, 'pan-left');
       if (e.key === 'ArrowRight' && view?.nav.right) s.navigate(view.nav.right, 'pan-right');
       if (e.key === 'Escape') { if (s.dialogue.length) s.dismissDialogue(); else if (back) s.navigate(back, 'out'); }
@@ -103,6 +104,7 @@ export function Player() {
       <InspectModal />
       <Journal />
       <HouseMap />
+      <ChapterCard />
       <Scorecard />
       <AnimatePresence>
         {g.introOpen && (

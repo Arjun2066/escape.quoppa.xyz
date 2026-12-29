@@ -25,6 +25,10 @@ export function restore(raw: unknown, level: LevelDefinition): Progress | null {
     const z = puzzles.get(id);
     return z?.type === 'clutter' ? [[id, list(ids).filter((t) => z.targets.some((x) => x.id === t))] as const] : [];
   });
+  const placed = Object.entries(obj(p.placed)).flatMap(([id, board]) => {
+    const z = puzzles.get(id);
+    return z?.type === 'place' ? [[id, Object.fromEntries(Object.entries(obj(board)).filter(([s, x]) => z.places.some((y) => y.id === s) && z.pieces.some((y) => y.id === x)))] as const] : [];
+  });
   const journal = list(p.journal).filter((id) => level.journal.clues.some((c) => c.id === id));
   return {
     play: {
@@ -33,6 +37,7 @@ export function restore(raw: unknown, level: LevelDefinition): Progress | null {
       equipped: typeof p.equipped === 'string' && inventory.includes(p.equipped) ? p.equipped : null,
       solved: list(p.solved).filter((id) => puzzles.has(id)), found: Object.fromEntries(found),
       journal, doors: list(p.doors).filter((id) => level.map?.doors.some((d) => d.id === id)),
+      placed: Object.fromEntries(placed) as PlayState['placed'], chapter: level.chapters.some((c) => c.id === p.chapter) ? (p.chapter as string) : null,
     },
     elapsed: typeof saved.elapsed === 'number' && saved.elapsed >= 0 ? saved.elapsed : 0,
     hintsUsed: Object.fromEntries(Object.entries(obj(saved.hintsUsed)).filter(([, v]) => v === 1 || v === 2)) as Progress['hintsUsed'],
@@ -43,7 +48,7 @@ export function restore(raw: unknown, level: LevelDefinition): Progress | null {
 /** Turning around or picking something up to hold it is not progress worth keeping. */
 export function hasStarted(play: PlayState, level: LevelDefinition): boolean {
   const from = initialPlay(level);
-  return play.inventory.length > 0 || play.solved.length > 0 || play.journal.length > 0 || play.doors.length > 0 || Object.values(play.found).some((f) => f.length > 0)
+  return play.inventory.length > 0 || play.solved.length > 0 || play.journal.length > 0 || play.doors.length > 0 || !!play.chapter || Object.values(play.placed).some((b) => Object.keys(b).length > 0) || Object.values(play.found).some((f) => f.length > 0)
     || Object.entries(play.flags).some(([k, v]) => v !== (from.flags[k] ?? false));
 }
 

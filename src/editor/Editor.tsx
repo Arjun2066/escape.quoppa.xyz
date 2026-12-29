@@ -15,7 +15,7 @@ import { Modal } from '../ui/Modal';
 import { TopBar } from '../ui/TopBar';
 import { JournalInspector, JournalList } from './JournalTab';
 import { MapCanvas, MapInspector, MapList } from './MapTab';
-import { ItemsInspector, ItemsList, PuzzlesInspector, PuzzlesList, RoomInspector, RoomList } from './OtherTabs';
+import { ItemsInspector, PlaceCanvas, ItemsList, PuzzlesInspector, PuzzlesList, RoomInspector, RoomList } from './OtherTabs';
 import { PolygonCanvas } from './PolygonCanvas';
 import { SceneInspector, SceneList } from './SceneTab';
 
@@ -88,7 +88,7 @@ export function Editor() {
         </aside>
         <section className="relative min-w-0 bg-[#07080b]">
           <div className="absolute inset-x-4 top-4 bottom-14">
-            {e.tab === 'map' ? <MapCanvas /> : puzzle?.type === 'clutter' ? (
+            {e.tab === 'map' ? <MapCanvas /> : puzzle?.type === 'place' ? <div className="grid h-full place-items-center"><PlaceCanvas puzzle={puzzle} /></div> : puzzle?.type === 'clutter' ? (
               <SceneCanvas src={assets.resolve(puzzle.image)}>
                 <PolygonCanvas shapes={puzzle.targets} selected={sel?.kind === 'target' ? sel.id : null} drawing={e.drawing}
                   onSelect={(id) => e.select(id ? { kind: 'target', id } : null)} onCancel={() => e.setDrawing(false)}
@@ -110,6 +110,7 @@ export function Editor() {
           <p className="absolute inset-x-4 bottom-4 text-center text-[13px] text-mist" data-testid="editor-help">
             {e.drawing ? 'Click around the object. Close the shape by double-clicking or clicking the first point. Escape cancels.'
               : sel?.kind === 'hotspot' || sel?.kind === 'target' || sel?.kind === 'map-room' ? 'Drag the shape or its points. Click a small dot to add a point, double-click a point to remove it.'
+              : puzzle?.type === 'place' ? (sel?.kind === 'place' ? 'Click the board to move this place.' : 'Choose a place, then click where it goes.')
               : e.tab === 'map' ? (sel?.kind === 'door' ? 'Click the plan to place this door.' : level.map ? 'Every door is shown here. Players only see the ones they have found.' : '')
               : e.tab === 'scene' ? `Editing "${view.name}". Dashed shapes are not active at this point in the playtest.` : `Showing "${puzzle?.type === 'clutter' ? puzzle.title : view.name}".`}
           </p>

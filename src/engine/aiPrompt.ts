@@ -27,11 +27,12 @@ PUZZLES
 - keypad: solution has up to 10 characters. mode is "numeric" or "alphanumeric".
 - dial: 3 to 5 rings. Built-in engravings: sun, moon, star, hourglass, eye, key, gear, crown, anchor, feather. Any other text is shown as letters.
 - note: 1 to 5 pages of in-world writing. Its onSolve runs when the player puts it down.
+- place: pieces go into places, such as guests into seats or letters into order. Each place names its answer. Put what the player needs to work it out in notes.
 - clutter: 5 to 8 targets, each a polygon inside the puzzle image.
 
 DESIGN RULES
 - Build one chain of 6 to 10 steps that can always be finished. Every code or symbol order must be discoverable inside the room.
-- Include at least one combination of two items and at least three of the four puzzle types.
+- Include at least one combination of two items and at least three of the five puzzle types.
 - One hotspot must end the game with {"type":"winGame"}.
 - Write one hint per step, in order. requiredFlagNotSet names the flag that step sets. The nudge points at an idea. The explicit text gives the exact action.
 - Leave out audio unless you were given files.

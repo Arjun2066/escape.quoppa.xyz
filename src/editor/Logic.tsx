@@ -7,7 +7,7 @@ import { useGameStore } from '../store/useGameStore';
 import { AddButton, FlagInput, Num, Select, Slider, Text, UploadButton } from './controls';
 
 const CONDITIONS = [['hasItem', 'Player has'], ['notHasItem', 'Player does not have'], ['itemEquipped', 'Player is holding'], ['flagEquals', 'Flag is'], ['puzzleSolved', 'Puzzle is solved'], ['clueFound', 'Clue is in the journal'], ['doorFound', 'Door is on the map'], ['doorsFound', 'Number of doors found']] as const;
-const ACTIONS = [['showDialogue', 'Show dialogue'], ['giveItem', 'Give item'], ['consumeItem', 'Take item away'], ['setFlag', 'Set flag'], ['navigateToView', 'Go to view'], ['openPuzzle', 'Open puzzle'], ['addClue', 'Add to journal'], ['markDoor', 'Mark door on the map'], ['playSound', 'Play sound'], ['winGame', 'Win the game']] as const;
+const ACTIONS = [['showDialogue', 'Show dialogue'], ['giveItem', 'Give item'], ['consumeItem', 'Take item away'], ['setFlag', 'Set flag'], ['navigateToView', 'Go to view'], ['openPuzzle', 'Open puzzle'], ['addClue', 'Add to journal'], ['markDoor', 'Mark door on the map'], ['playSound', 'Play sound'], ['startChapter', 'Start chapter'], ['winGame', 'Win the game']] as const;
 
 const opts = (l: { id: string; name?: string; title?: string }[]) => l.map((x) => [x.id, x.name ?? x.title ?? x.id] as const);
 const firstOr = (l: { id: string }[]) => l[0]?.id;
@@ -28,13 +28,14 @@ function newAction(type: Action['type'], l: LevelDefinition): Action | null {
     case 'setFlag': return { type, flag: allFlags(l)[0] ?? 'new_flag', value: true };
     case 'navigateToView': return { type, viewId: l.views[0].id };
     case 'openPuzzle': { const p = firstOr(l.puzzles); return p ? { type, puzzleId: p } : null; }
+    case 'startChapter': { const c = firstOr(l.chapters); return c ? { type, chapterId: c } : null; }
     case 'markDoor': { const d = firstOr(l.map?.doors ?? []); return d ? { type, doorId: d } : null; }
     case 'addClue': { const c = firstOr(l.journal.clues); return c ? { type, clueId: c } : null; }
     case 'playSound': return { type, src: '/audio/success.mp3', volume: 0.6 };
     case 'winGame': return { type };
   }
 }
-const needs = (t: string) => { const [what, tab] = /puzzle/i.test(t) ? ['puzzles', 'Puzzles'] : /door/i.test(t) ? ['doors', 'Map'] : /clue/i.test(t) ? ['clues', 'Journal'] : ['items', 'Items']; tell(`There are no ${what} yet`, `Add one in the ${tab} tab first.`); };
+const needs = (t: string) => { const [what, tab] = /puzzle/i.test(t) ? ['puzzles', 'Puzzles'] : /chapter/i.test(t) ? ['chapters', 'Room'] : /door/i.test(t) ? ['doors', 'Map'] : /clue/i.test(t) ? ['clues', 'Journal'] : ['items', 'Items']; tell(`There are no ${what} yet`, `Add one in the ${tab} tab first.`); };
 
 function FlagValueInput({ value, onChange }: { value: FlagValue; onChange: (v: FlagValue) => void }) {
   const kind = typeof value === 'boolean' ? String(value) : 'other';
@@ -87,6 +88,7 @@ export function ActionList({ value, onChange }: { value: Action[]; onChange: (v:
             {'itemId' in a && <Select aria-label="Item" value={a.itemId} options={opts(level.items)} onChange={(itemId) => set(i, { ...a, itemId })} />}
             {a.type === 'navigateToView' && <Select aria-label="View" value={a.viewId} options={opts(level.views)} onChange={(viewId) => set(i, { ...a, viewId })} />}
             {a.type === 'openPuzzle' && <Select aria-label="Puzzle" value={a.puzzleId} options={opts(level.puzzles)} onChange={(puzzleId) => set(i, { ...a, puzzleId })} />}
+            {a.type === 'startChapter' && <Select aria-label="Chapter" value={a.chapterId} options={opts(level.chapters)} onChange={(chapterId) => set(i, { ...a, chapterId })} />}
             {a.type === 'markDoor' && <Select aria-label="Door" value={a.doorId} options={opts(level.map?.doors ?? [])} onChange={(doorId) => set(i, { ...a, doorId })} />}
             {a.type === 'addClue' && <><Select aria-label="Clue" value={a.clueId} options={opts(level.journal.clues)} onChange={(clueId) => set(i, { ...a, clueId })} /><label className="flex items-center gap-2 px-1 text-xs text-mist"><input type="checkbox" className="accent-brass" checked={!!a.quiet} onChange={(e) => set(i, { ...a, quiet: e.target.checked })} />Do not announce it</label></>}
             {a.type === 'setFlag' && <><FlagInput flags={flags} value={a.flag} onChange={(flag) => set(i, { ...a, flag })} /><FlagValueInput value={a.value} onChange={(v) => set(i, { ...a, value: v })} /></>}

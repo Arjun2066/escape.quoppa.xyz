@@ -12,8 +12,9 @@ export function pruneReferences(level: LevelDefinition): LevelDefinition {
   const views = new Set(level.views.map((v) => v.id)), items = new Set(level.items.map((i) => i.id)), puzzles = new Set(level.puzzles.map((p) => p.id));
   const clues = new Set(level.journal.clues.map((c) => c.id)), people = new Set(level.journal.people.map((p) => p.id));
   const doors = new Set(level.map?.doors.map((d) => d.id));
+  const chapters = new Set(level.chapters.map((c) => c.id));
   const alive = (x: Condition | Action) =>
-    !('itemId' in x && !items.has(x.itemId)) && !('puzzleId' in x && !puzzles.has(x.puzzleId)) && !('viewId' in x && !views.has(x.viewId)) && !('clueId' in x && !clues.has(x.clueId)) && !('doorId' in x && !doors.has(x.doorId)) && !(x.type === 'doorsFound' && !doors.size);
+    !('itemId' in x && !items.has(x.itemId)) && !('puzzleId' in x && !puzzles.has(x.puzzleId)) && !('viewId' in x && !views.has(x.viewId)) && !('clueId' in x && !clues.has(x.clueId)) && !('doorId' in x && !doors.has(x.doorId)) && !('chapterId' in x && !chapters.has(x.chapterId)) && !(x.type === 'doorsFound' && !doors.size);
   // Removing one condition would make a rule fire more often than intended, so the whole rule goes.
   const rules = (list: Rule[]) => list.filter((r) => r.when.every(alive)).map((r) => ({ ...r, then: r.then.filter(alive) }));
   if (!views.has(level.startView)) level.startView = level.views[0].id;
