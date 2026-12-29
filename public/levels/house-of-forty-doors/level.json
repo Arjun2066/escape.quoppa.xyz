@@ -132,7 +132,7 @@
     {
       "id": "right-half",
       "name": "Torn page, right half",
-      "description": "The end of a sum: \"...of them\".",
+      "description": "The end of a sum: \"...of them. The good pieces only.\"",
       "lore": "\"...50, 10, 5, 2, 1.\" The tear is fresh and the ink is not.",
       "icon": "assets/images/items/right-half.webp"
     },
@@ -140,7 +140,7 @@
       "id": "october-page",
       "name": "October page",
       "description": "Something called N, weighed at night.",
-      "lore": "Left pan: N. Right pan: 500, 50, 10, 5, 2, 1.\n\nN = 71 of them.\n\nSeventy-one of what?",
+      "lore": "Left pan: N. Right pan: 500, 50, 10, 5, 2, 1.\n\nN = 71 of them. The good pieces only.\n\nSeventy-one of what?",
       "icon": "assets/images/items/october-page.webp"
     },
     {
@@ -3586,7 +3586,7 @@
       "mode": "numeric",
       "finish": "brass",
       "solution": "30",
-      "prompt": "In 1908 the necklace weighed 101 sovereigns. In October it weighed 71. How many are missing?",
+      "prompt": "In 1908 the necklace weighed 101 sovereigns. In October only 71 of them were still gold. How many are missing?",
       "onSolve": [
         {
           "type": "setFlag",
@@ -5418,15 +5418,15 @@
       "pages": [
         {
           "heading": "9 February 1962",
-          "body": "Bought of a gentleman, in Madras:\nfive pieces, old gold.\n\nSigned: for the family."
+          "body": "Bought of one seller, in Madras:\nfive pieces, old gold.\n\nSigned: for the family."
         },
         {
           "heading": "14 June 1962",
-          "body": "Bought of the same gentleman:\nfive pieces, old gold.\n\nSigned: for the family."
+          "body": "Bought of the same seller:\nfive pieces, old gold.\n\nSigned: for the family."
         },
         {
           "heading": "2 September 1962",
-          "body": "Bought of the same gentleman:\nfour pieces, old gold, and one gold string.\n\nThirty sovereigns in all this year.\n\nSigned: for the family."
+          "body": "Bought of the same seller:\nfour pieces, old gold, and one gold string.\n\nThirty sovereigns in all this year.\n\nSigned: for the family."
         }
       ]
     },
@@ -14246,7 +14246,7 @@
       {
         "id": "sovereigns",
         "title": "N weighs 71 sovereigns",
-        "text": "The October page weighs something called N against 568 grams of brass. A gold sovereign is 8 grams. N is 71 sovereigns.",
+        "text": "The October page weighs something called N against 568 grams of brass. A gold sovereign is 8 grams. The page says it is the good pieces only. N is 71 sovereigns.",
         "said": false
       },
       {

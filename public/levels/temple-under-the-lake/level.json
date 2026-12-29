@@ -83,6 +83,7 @@
     "faces_done": false,
     "boy_seen": false,
     "kann_talked": false,
+    "passage_seen": false,
     "chapter_six": false,
     "key_taken": false,
     "bed_open": false,
@@ -5864,7 +5865,7 @@
         },
         {
           "id": "s6",
-          "label": "\"It is my lake.\""
+          "label": "\"Close it before light.\""
         },
         {
           "id": "s7",
@@ -6531,7 +6532,7 @@
       "mode": "numeric",
       "finish": "brass",
       "solution": "10",
-      "prompt": "One lamp for each person in this story: the seven at the fire, the lady upstairs, you, and anybody they have forgotten. How many should there be?",
+      "prompt": "One lamp for each person in this story: the seven who had tea, the lady behind the stone door, you, and anybody they have forgotten. How many should there be?",
       "onSolve": [
         {
           "type": "setFlag",
@@ -6828,6 +6829,10 @@
                 {
                   "type": "showDialogue",
                   "text": "She takes your hand to welcome you. Two fingers settle on the inside of your wrist and stay there a moment. Her hair is full of fresh jasmine."
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "She pours you a cup of tea with her right hand, and does not spill a drop."
                 },
                 {
                   "type": "showDialogue",
@@ -8381,7 +8386,7 @@
                 {
                   "type": "showDialogue",
                   "speaker": "Kannappan",
-                  "text": "I saw Meenakshi the night she came home, you know. She wanted lamps. I never forget a face. I had it in wax before I slept."
+                  "text": "I saw Meenakshi the night she came home, you know. She came for two lamps. I never forget a face. I had it in wax before I slept."
                 },
                 {
                   "type": "addClue",
@@ -11516,12 +11521,7 @@
               "when": [
                 {
                   "type": "flagEquals",
-                  "flag": "chapter_five",
-                  "value": true
-                },
-                {
-                  "type": "flagEquals",
-                  "flag": "bed_done",
+                  "flag": "passage_seen",
                   "value": true
                 }
               ],
@@ -11537,6 +11537,41 @@
               "when": [
                 {
                   "type": "flagEquals",
+                  "flag": "chapter_five",
+                  "value": true
+                },
+                {
+                  "type": "flagEquals",
+                  "flag": "bed_done",
+                  "value": true
+                }
+              ],
+              "then": [
+                {
+                  "type": "setFlag",
+                  "flag": "passage_seen",
+                  "value": true
+                },
+                {
+                  "type": "playSound",
+                  "src": "assets/audio/stone.mp3",
+                  "volume": 0.6
+                },
+                {
+                  "type": "showDialogue",
+                  "text": "The tank is empty, but the turtle door is wedged open with a piece of wood. At the back of the little room, where the draught came from, the wall has been rolled aside. Behind it is a passage."
+                },
+                {
+                  "type": "navigateToView",
+                  "viewId": "passage"
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [
+                {
+                  "type": "flagEquals",
                   "flag": "at8",
                   "value": true
                 }
@@ -11549,7 +11584,7 @@
                 },
                 {
                   "type": "showDialogue",
-                  "text": "A room you could not lie down in. There are scratches on the wall, at the height of a child's shoulder."
+                  "text": "A room you could not lie down in. There are scratches on the wall, at the height of a child's shoulder. A thin cold draught comes from under the back wall."
                 },
                 {
                   "type": "showDialogue",
@@ -11563,7 +11598,7 @@
               ]
             },
             {
-              "id": "rule-4",
+              "id": "rule-5",
               "when": [],
               "then": [
                 {
@@ -13960,7 +13995,7 @@
                 {
                   "type": "showDialogue",
                   "speaker": "Edwin Hale",
-                  "text": "Look at anything you like on the desk. I'll be admiring the moon. It has just come up."
+                  "text": "Look at anything you like on the desk. I'll be admiring the moon. It is high tonight, and very bright."
                 },
                 {
                   "type": "addClue",
@@ -15266,6 +15301,15 @@
                 {
                   "type": "addClue",
                   "clueId": "meenakshi-out"
+                },
+                {
+                  "type": "showDialogue",
+                  "speaker": "Meenakshi Aachi",
+                  "text": "She ordered two lamps so that the village would see a ghost and stay at home. She left one burning in my window. So I put my hand in front of it, and counted the broken stairs for anybody with eyes."
+                },
+                {
+                  "type": "addClue",
+                  "clueId": "two-lamps"
                 },
                 {
                   "type": "showDialogue",
@@ -16952,6 +16996,13 @@
         "personId": "meenakshi"
       },
       {
+        "id": "two-lamps",
+        "title": "Why there was a lamp",
+        "text": "She ordered two lamps so that the village would see a ghost and stay at home. She left one burning in my window. So I put my hand in front of it, and counted the broken stairs for anybody with eyes.",
+        "said": true,
+        "personId": "meenakshi"
+      },
+      {
         "id": "boy-water",
         "title": "She wants to thank the boy",
         "text": "The boy brought me water every night. Where is he? I should like to thank him.",
@@ -18573,7 +18624,7 @@
           "value": true
         }
       ],
-      "nudgeText": "Seven at the fire, one upstairs, you, and one more.",
+      "nudgeText": "Seven people had tea. One was behind the stone door. Then there is you. And who does everybody forget?",
       "explicitSolutionText": "At the lake, click the lamps on the water. Enter 10 and press Enter."
     },
     {

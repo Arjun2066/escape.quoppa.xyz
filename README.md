@@ -4,7 +4,7 @@
 
 **[Play it at escape.quoppa.xyz](https://escape.quoppa.xyz)**
 
-Play, build and share atmospheric 2.5D escape rooms in the browser. It ships with **The Clockmaker's Study**, a complete room with path-traced art, and the editor that can take it apart.
+Play, build and share atmospheric 2.5D escape rooms in the browser. It ships with **The Clockmaker's Study** to start with, two long mysteries, **The House of Forty Doors** and **The Temple Under the Lake**, and the editor that can take them all apart.
 
 ```sh
 npm install
@@ -21,7 +21,7 @@ It designs the puzzles, draws the art and tests that the room can be finished. [
 
 ## What you can do
 
-- **Play.** Parallax rooms, close-ups, an inventory you can drag and combine, 360° item inspection, five puzzle types, two-step hints, a journal for clues and suspects, a house map with numbered doors, a torch mode, a pausing timer and a shareable scorecard.
+- **Play.** Parallax rooms, close-ups, an inventory you can drag and combine, 360° item inspection, eight puzzle types, two-step hints, a journal for clues and suspects, a house map with numbered doors, a torch mode, a pausing timer and a shareable scorecard.
 - **Edit.** Switch between Play and Edit at any time. Draw hotspots on the stage, stack layers, wire conditions to actions, and preview any story state by flipping flags.
 - **Generate.** The AI Level Architect copies a prompt with the full JSON schema. Paste the reply back and the studio draws placeholder art, so the room is playable at once.
 - **Keep.** Edits save themselves in your browser and appear as cartridges on the home shelf. Editing a built-in room makes your own copy.
@@ -38,6 +38,7 @@ Shortcuts while playing: arrow keys turn, `Esc` steps back, `1`–`9` hold an it
 | `src/store/` | `useGameStore` holds the level and the playthrough, `useEditorStore` holds selection and undo history, `useLibrary` holds the shelf and autosave |
 | `src/player/`, `src/editor/`, `src/hub/` | The three screens |
 | `public/levels/clockmakers-study/` | The flagship room. No component knows anything about it |
+| `public/levels/house-of-forty-doors/`, `public/levels/temple-under-the-lake/` | Two mysteries in six chapters each, with a journal, a map and people to question. The temple has water gates, mirrors, musical stones, scares you can turn off, and three endings |
 | `public/levels/pannimoonj-office/` | *The Headmaster's Office at Pannimoonj*, a Tamil parody, with a ready-made `.zip` beside it |
 | `tools/pack-room.mjs` | Packs a room folder into a `.zip`: `node tools/pack-room.mjs pannimoonj-office` |
 | `tools/link-preview.mjs` | Draws the picture shown when someone shares the site |
