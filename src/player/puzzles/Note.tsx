@@ -29,10 +29,10 @@ export function Note({ puzzle, assets, onDone }: { puzzle: NotePuzzle; assets: A
               exit: (d: number) => (d > 0 ? { rotateY: -165, zIndex: 2 } : { rotateY: 0, zIndex: 0 }),
             }}
             initial="enter" animate="show" exit="exit" transition={{ duration: 0.62, ease: [0.45, 0.05, 0.3, 1] }}
-            className={`paper absolute inset-0 origin-left overflow-y-auto rounded-r-md px-12 py-11 [backface-visibility:hidden] ${typed ? 'font-mono text-sm' : 'font-note text-[18px]'}`}>
-            {p.heading && <h2 className={`mb-4 text-[#3b2110] ${typed ? 'text-base font-semibold' : 'font-display text-[22px] font-bold'}`}>{p.heading}</h2>}
-            {p.image && <img src={assets.resolve(p.image)} alt="" className="mb-4 max-h-52 w-full rounded-sm object-cover sepia-[.5]" />}
-            <div className="leading-[1.62] whitespace-pre-wrap text-[#40281a]">{p.body}</div>
+            className={`paper absolute inset-0 origin-left overflow-y-auto rounded-r-md px-11 py-9 [backface-visibility:hidden] ${typed ? 'font-mono text-sm' : 'font-hand text-[19.5px]'}`}>
+            {p.heading && <h2 className={`mb-3 text-[#3b2110] ${typed ? 'text-base font-semibold' : 'text-[27px] leading-tight'}`}>{p.heading}</h2>}
+            {p.image && <img src={assets.resolve(p.image)} alt="" className="mb-3 max-h-52 w-full rounded-sm object-cover sepia-[.5]" />}
+            <div className={`${typed ? 'leading-[1.62]' : 'leading-[1.3]'} whitespace-pre-wrap text-[#40281a]`}>{p.body}</div>
             {p.glyph && <div className="mt-6 flex justify-center gap-7 text-[#6d3a1c]">{p.glyph.split(',').map((g) => <Glyph key={g} name={g.trim()} size={46} />)}</div>}
           </motion.article>
         </AnimatePresence>

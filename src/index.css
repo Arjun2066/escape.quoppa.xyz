@@ -6,10 +6,18 @@
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/600.css';
 
+/* Domestic Manners by Dustin Norlander, GPL v2 or later. Unmodified; its licence sits beside it. */
+@font-face {
+  font-family: 'Escape Studio Hand';
+  src: url('/fonts/domestic-manners/Domestic_Manners.ttf') format('truetype');
+  font-display: swap;
+}
+
 @theme {
   --font-sans: 'Inter Variable', system-ui, sans-serif;
   --font-display: 'Cinzel', Georgia, serif;
   --font-note: 'EB Garamond', Georgia, serif;
+  --font-hand: 'Escape Studio Hand', 'EB Garamond', cursive;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --color-obsidian: #0b0d12;
   --color-panel: #12151c;

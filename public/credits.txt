@@ -46,3 +46,8 @@ OTHER ROOMS
 
 FONTS (SIL Open Font License)
   Cinzel, Inter, EB Garamond, JetBrains Mono
+
+FONT (GNU General Public License, version 2 or later)
+  Domestic Manners, copyright (C) 2003 Dustin Norlander, used for handwritten pages
+  Unmodified. Named "Escape Studio Hand" in our stylesheet.
+  Font and licence: /fonts/domestic-manners/Domestic_Manners.ttf and /fonts/domestic-manners/license.txt
