@@ -1,3 +1,9 @@
+import { small } from 'virtual:rooms';
+
+const SMALL = new Set(small);
+/** A phone in either direction. It never needs the full pictures. */
+const onPhone = () => typeof window !== 'undefined' && Math.max(window.screen.width, window.screen.height) <= 1000;
+
 /**
  * One place that turns any asset reference into something the browser can load.
  *   data:, blob:, http(s):  used as they are
@@ -13,6 +19,11 @@ export class AssetStore {
     if (!src || /^(data:|blob:|https?:)/i.test(src) || src.startsWith('/')) return src;
     const key = src.replace(/^\.\//, '');
     return this.urls.get(key) ?? (this.base ? `${this.base.replace(/\/$/, '')}/${key}` : key);
+  };
+  /** For showing a scene only. Exporting and editing use resolve, so a small copy never replaces the original. */
+  picture = (src: string): string => {
+    const url = this.resolve(src);
+    return SMALL.has(url) && onPhone() ? `/small${url.replace(/\.\w+$/, '.webp')}` : url;
   };
   add(path: string, blob: Blob) {
     const old = this.urls.get(path);

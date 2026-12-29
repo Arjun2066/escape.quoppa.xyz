@@ -22,6 +22,12 @@ function rooms(): Plugin {
       return { slug: d.name, title: l.title ?? d.name, description: l.description ?? '', author: l.author ?? '', difficulty: l.difficulty ?? 'medium', minutes: l.estimatedMinutes ?? 10, cover: cover.startsWith('/') ? cover : `/levels/${d.name}/${cover}` };
     })
     .sort((a, b) => Number(b.slug === FIRST) - Number(a.slug === FIRST) || a.title.localeCompare(b.title));
+  /** Every photo used as a layer of a view, as an address on the site. */
+  const scenes = (slug: string) => {
+    const l = JSON.parse(fs.readFileSync(path.join(dir, slug, 'level.json'), 'utf8')) as { views?: { layers?: { src?: string; states?: { src?: string }[] }[] }[] };
+    const all = (l.views ?? []).flatMap((v) => v.layers ?? []).flatMap((y) => [y.src, ...(y.states ?? []).map((s) => s.src)]);
+    return [...new Set(all.filter((s): s is string => !!s && !/^(data:|https?:)/.test(s) && /\.(jpe?g|png|webp)$/i.test(s)))].map((s) => (s.startsWith('/') ? s : `/levels/${slug}/${s}`));
+  };
   return {
     name: 'quoppa-rooms',
     configResolved(c) { dir = path.join(c.publicDir, 'levels'); out = path.resolve(c.root, c.build.outDir); building = c.command === 'build' && !c.build.ssr && c.mode !== 'test'; },
@@ -42,7 +48,19 @@ function rooms(): Plugin {
           r.cover = `/${fileName}`;
         } catch (e) { this.warn(`${r.slug} keeps its full size cover on the shelf: ${(e as Error).message}`); }
       }));
-      return `export default ${JSON.stringify(list)}`;
+      // Phones get smaller copies of the scenes, listed here so the player knows which exist.
+      const small: string[] = [];
+      if (building) await Promise.all(list.flatMap((r) => scenes(r.slug)).map(async (src) => {
+        const file = path.join(dir, '..', src);
+        try {
+          const { default: sharp } = await import('sharp');
+          const source = await sharp(file).resize(1280, 1280, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 74 }).toBuffer();
+          if (source.length > fs.statSync(file).size * 0.8) return;
+          this.emitFile({ type: 'asset', fileName: `small${src.replace(/\.\w+$/, '.webp')}`, source });
+          small.push(src);
+        } catch (e) { this.warn(`${src} has no phone size: ${(e as Error).message}`); }
+      }));
+      return `export const small = ${JSON.stringify(small.sort())};\nexport default ${JSON.stringify(list)}`;
     },
     /** Search engines get the home page and a link to every room. AI assistants get the same as a short summary. */
     generateBundle() {

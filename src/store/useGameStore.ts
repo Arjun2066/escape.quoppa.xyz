@@ -196,9 +196,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const h = level && currentHint(level, play);
     if (h) set({ hintsUsed: { ...hintsUsed, [h.id]: 2 } });
   },
+  // Solving a puzzle is play, so it counts. Reading the journal, the map or a hint does not.
   tick: (ms) => {
     const g = get();
-    if (g.mode === 'play' && !g.won && !g.introOpen && !g.activePuzzle && !g.inspecting && !g.hintOpen && !g.journalOpen && !g.mapOpen && !g.chapterOpen) set({ elapsed: g.elapsed + ms });
+    if (g.mode === 'play' && !g.won && !g.introOpen && !g.inspecting && !g.hintOpen && !g.journalOpen && !g.mapOpen && !g.chapterOpen) set({ elapsed: g.elapsed + ms });
   },
   toggleTimer: () => set((g) => ({ showTimer: !g.showTimer })),
   toggleLantern: () => { audio.ui('click'); set((g) => ({ lantern: !g.lantern })); },

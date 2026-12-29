@@ -11425,6 +11425,22 @@
             },
             {
               "id": "rule-2",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tray_two",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "Somebody has left a dinner tray on top of the papers. Look at the tray first."
+                }
+              ]
+            },
+            {
+              "id": "rule-3",
               "when": [],
               "then": [
                 {
@@ -11702,7 +11718,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Dates, sums, red string. Somebody has been investigating before you, and doing it well. You know this handwriting. Look at it properly."
+                  "text": "Dates, sums, red string. Somebody has been investigating before you, and doing it well. You know this handwriting. It wants a magnifying glass."
                 }
               ]
             }
@@ -11829,6 +11845,70 @@
             },
             {
               "id": "rule-3",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "tray_two",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A plain teak panel. You raise your hand to knock, then stop. You never looked at the dinner tray on the desk in the study."
+                }
+              ]
+            },
+            {
+              "id": "rule-4",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "photos_done",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A plain teak panel. You raise your hand to knock, then stop. You never compared the two photographs in the study. Take the magnifying glass."
+                }
+              ]
+            },
+            {
+              "id": "rule-5",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "hand_matched",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A plain teak panel. You raise your hand to knock, then stop. You should be sure whose handwriting is on that board first."
+                }
+              ]
+            },
+            {
+              "id": "rule-6",
+              "when": [
+                {
+                  "type": "flagEquals",
+                  "flag": "last_note",
+                  "value": false
+                }
+              ],
+              "then": [
+                {
+                  "type": "showDialogue",
+                  "text": "A plain teak panel. You raise your hand to knock, then stop. There may be a message for you on that table first."
+                }
+              ]
+            },
+            {
+              "id": "rule-7",
               "when": [],
               "then": [
                 {
@@ -15399,8 +15479,8 @@
           "value": true
         }
       ],
-      "nudgeText": "Go in. Somebody has had their dinner in there.",
-      "explicitSolutionText": "Click the door of the wing with the lit lamp in your things, then click the tray on the desk in the study."
+      "nudgeText": "Somebody has had their dinner in the study.",
+      "explicitSolutionText": "In the study, click the dinner tray on the desk, beside the coffee cup. The study is behind the wing door in the passage."
     },
     {
       "id": "hint-photos",
@@ -15438,7 +15518,7 @@
           "value": true
         }
       ],
-      "nudgeText": "You have seen that handwriting before. Look closely.",
+      "nudgeText": "You have seen the handwriting on that board before. A magnifying glass would settle it.",
       "explicitSolutionText": "In the study, click the door on the right to reach the lamp room. Hold the magnifying glass and click the wall of notes."
     },
     {

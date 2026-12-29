@@ -429,3 +429,23 @@ export async function roomLink({ page, shot, expect }) {
   expect((await page.locator('h1').first().innerText()).toLowerCase() === plain, 'another room can still be picked');
   expect(new URL(page.url()).pathname === '/room/clockmakers-study/', 'the address follows the room');
 }
+
+export async function clock({ page, expect }) {
+  await page.goto(new URL('/room/clockmakers-study/', URL_).href);
+  await page.getByRole('button', { name: 'Play', exact: true }).click(); await page.getByText('Look around').click();
+  const passes = async () => { const read = () => page.evaluate(async () => (await import('/src/store/useGameStore.ts')).useGameStore.getState().elapsed); const from = await read(); await page.waitForTimeout(1500); return (await read()) - from; };
+  expect((await passes()) > 1000, 'the clock runs in the room');
+  await hot(page, 'bookshelf'); await page.locator('[data-target]').first().waitFor({ state: 'attached' });
+  expect((await passes()) > 1000, 'the clock runs during a puzzle');
+  await page.keyboard.press('Escape'); await page.waitForTimeout(500);
+  await page.getByRole('button', { name: 'Hint', exact: true }).click();
+  expect((await passes()) === 0, 'the clock stops while a hint is open');
+}
+
+/** The welcome must be possible to close on a phone held sideways. */
+export async function sideways({ page, shot }) {
+  await page.goto(new URL('/room/house-of-forty-doors/', URL_).href);
+  await page.getByRole('button', { name: 'Play', exact: true }).click(); await shot('intro', 900);
+  await page.getByText('Look around').click();
+  await page.getByText('Look around').waitFor({ state: 'detached' });
+}

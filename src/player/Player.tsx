@@ -25,13 +25,13 @@ export function Player() {
   const kept = useRef<HTMLImageElement[]>([]);
   useEffect(() => {
     if (!level) return;
-    const srcs = new Set(level.views.flatMap((v) => v.layers.flatMap((l) => [l.src, ...l.states.map((s) => s.src ?? '')])));
+    const layers = level.views.flatMap((v) => v.layers.flatMap((l) => [l.src, ...l.states.map((s) => s.src ?? '')])).filter(Boolean), srcs = new Set<string>();
     level.puzzles.forEach((p) => (p.type === 'clutter' || p.type === 'place') && srcs.add(p.image ?? ''));
     level.items.forEach((i) => { srcs.add(i.icon); if (i.spin) srcs.add(i.spin.src); });
     level.journal.people.forEach((p) => srcs.add(p.portrait ?? ''));
     srcs.add(level.map?.image ?? '');
     srcs.delete('');
-    kept.current = [...srcs].map((s) => { const i = new Image(); i.src = assets.resolve(s); return i; });
+    kept.current = [...new Set([...layers.map(assets.picture), ...[...srcs].map(assets.resolve)])].map((url) => { const i = new Image(); i.src = url; return i; });
   }, [level, assets]);
 
   useEffect(() => {
@@ -110,7 +110,7 @@ export function Player() {
       <Scorecard />
       <AnimatePresence>
         {g.introOpen && (
-          <Modal label={level.title} closeOnBackdrop={false} className="w-[560px] max-w-full px-10 py-9 text-center">
+          <Modal label={level.title} closeOnBackdrop={false} className="!max-h-[calc(100dvh-3rem)] w-[min(560px,calc(100vw-3rem))] overflow-y-auto px-10 py-9 text-center max-md:px-6">
             <h1 className="font-display text-3xl font-bold text-ivory">{level.title}</h1>
             <p className="mt-5 font-note text-xl leading-relaxed whitespace-pre-line text-ivory/85">{level.intro}</p>
             <button className="btn-brass mt-8 h-11 px-7 text-[15px]" onClick={() => { audio.unlock(); g.beginPlay(); }}>Look around</button>

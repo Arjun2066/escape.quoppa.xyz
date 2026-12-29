@@ -76,7 +76,7 @@ export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }
   return (
     <div ref={ref} data-testid="stage" onPointerMove={onMove} onPointerLeave={() => { mx.set(-999); px.set(0); py.set(0); }}
       className={`absolute inset-0 flex items-center justify-center overflow-hidden bg-black select-none ${frozen ? '' : 'stage-cursor'}`}>
-      <img src={assets.resolve(resolveLayer(backdrop, play).src)} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-35 blur-3xl" />
+      <img src={assets.picture(resolveLayer(backdrop, play).src)} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-35 blur-3xl" />
       <div className="relative shrink-0 overflow-hidden" style={{ width: box.w, height: box.h }}>
         <AnimatePresence custom={zoom} initial={false}>
           <motion.div key={view.id} custom={zoom} variants={variants} initial="enter" animate="show" exit="exit" transition={transition}
@@ -145,7 +145,7 @@ function LayerImage({ layer, play, assets }: { layer: Layer; play: PlayState; as
   return (
     <AnimatePresence initial={false}>
       {visible && (
-        <motion.img key={src} src={assets.resolve(src)} alt="" draggable={false} data-layer={layer.id}
+        <motion.img key={src} src={assets.picture(src)} alt="" draggable={false} data-layer={layer.id}
           initial={{ opacity: 0 }} animate={{ opacity }} exit={{ opacity: 0, transition: { duration: 0.9, delay: 0.25 } }} transition={{ duration: 0.7 }}
           className="pointer-events-none absolute object-fill" style={style} />
       )}
