@@ -27,9 +27,11 @@ describe.each(slugs)('%s', (slug) => {
 
   /** Tries every action a player could take: the room must be winnable, and never able to get stuck. */
   it('can be finished from every reachable state', (ctx) => {
-    // A clue nothing depends on cannot change what is possible, so it need not multiply the states.
+    // A clue or door nothing depends on cannot change what is possible, so it need not multiply the states.
     const used = new Set([...JSON.stringify(level.views).matchAll(/"clueFound","clueId":"([^"]+)"/g)].map((m) => m[1]));
-    const key = (s: PlayState) => JSON.stringify([s.journal.filter((c) => used.has(c)).sort(), s.viewId, [...s.inventory].sort(), s.equipped, s.flags, [...s.solved].sort()]);
+    const text = JSON.stringify(level.views), count = (s: PlayState) => (text.includes('"doorsFound"') ? s.doors.length : 0);
+    const doors = new Set([...text.matchAll(/"doorFound","doorId":"([^"]+)"/g)].map((m) => m[1]));
+    const key = (s: PlayState) => JSON.stringify([count(s), s.doors.filter((d) => doors.has(d)).sort(), s.journal.filter((c) => used.has(c)).sort(), s.viewId, [...s.inventory].sort(), s.equipped, s.flags, [...s.solved].sort()]);
     const start = initialPlay(level), nodes = new Map([[key(start), start]]), parents = new Map<string, Set<string>>(), wins = new Set<string>();
     const queue = [start];
     while (queue.length) {

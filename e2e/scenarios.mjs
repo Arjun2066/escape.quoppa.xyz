@@ -290,4 +290,47 @@ export async function journal({ page, shot, expect }) {
   await page.waitForTimeout(600); await hot(page, 'boat'); await page.keyboard.press('j'); await book.waitFor();
   await page.getByTestId('victory').waitFor(); await book.waitFor({ state: 'detached', timeout: 2000 }); await shot('won', 900);
 }
+
+/** Mark doors on the plan, come back to it, and draw a plan in the editor. */
+export async function houseMap({ page, shot, expect }) {
+  const box = (x, y, w, h) => [{ x, y }, { x: x + w, y }, { x: x + w, y: y + h }, { x, y: y + h }];
+  const view = (id, name, nav, hotspots) => ({ id, name, nav, layers: [{ id: 'bg', name: 'bg', depth: 'background', src: `assets/images/${id}.svg` }], hotspots });
+  const door = (id, x) => ({ id, label: `Door ${id}`, polygon: box(x, 40, 12, 22), rules: [{ id: 'r', then: [{ type: 'markDoor', doorId: id }] }] });
+  const room = {
+    schemaVersion: 1, id: 'lodge', title: 'The Lodge', startView: 'hall',
+    views: [view('hall', 'Hall', { right: 'tower' }, [door('front', 15), door('cellar', 35), { id: 'chest', label: 'Chest', polygon: box(60, 40, 12, 22), rules: [{ id: 'a', when: [{ type: 'doorsFound', count: 3 }], then: [{ type: 'winGame' }] }, { id: 'b', then: [{ type: 'showDialogue', text: 'Three doors first.' }] }] }]), view('tower', 'Tower room', { left: 'hall' }, [door('attic', 40)])],
+    map: { title: 'Plan of the lodge', doorTotal: 4, rooms: [{ id: 'hall', name: 'Hall', polygon: box(8, 12, 50, 76), viewIds: ['hall'] }, { id: 'tower', name: 'The old tower room', polygon: box(58, 12, 32, 40), viewIds: ['tower'] }], doors: [{ id: 'front', name: 'Front door', x: 33, y: 88 }, { id: 'cellar', name: 'Cellar door', x: 8, y: 40 }, { id: 'attic', name: 'Attic hatch', x: 74, y: 12 }] },
+  };
+  await home(page); await page.getByText('AI Level Architect').click();
+  await page.getByLabel('Level JSON').fill(JSON.stringify(room)); await page.getByText('Build this room').click();
+  await page.getByRole('heading', { name: 'The Lodge' }).waitFor(); await page.getByRole('button', { name: 'Play', exact: true }).click();
+  const map = page.getByTestId('house-map'), count = page.getByTestId('door-count');
+  const close = async () => { await page.keyboard.press('Escape'); await map.waitFor({ state: 'detached' }); };
+  await page.getByRole('button', { name: 'Map', exact: true }).click(); await map.waitFor();
+  expect((await count.textContent()).startsWith('0 of 4') && !(await map.locator('[data-door]').count()), 'no doors yet, out of the four people talk about'); await close();
+  await hot(page, 'chest'); await page.getByText('Three doors first.').waitFor(); await page.getByTestId('dialogue').click(); await page.getByTestId('dialogue').waitFor({ state: 'detached' });
+  await hot(page, 'front'); await page.getByText('Door 1: Front door').waitFor(); await shot('toast', 500);
+  await page.getByText('Door 1: Front door').click(); await map.locator('[data-door="front"]').waitFor(); await close();
+  await page.getByTestId('nav-right').click(); await page.waitForTimeout(900); await hot(page, 'attic');
+  await page.reload(); await page.getByRole('button', { name: 'The Lodge', exact: true }).click(); await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByTestId('timer').waitFor(); await page.keyboard.press('m'); await map.waitFor();
+  expect((await count.textContent()).startsWith('2 of 4') && (await map.locator('[data-door]').count()) === 2, 'both doors are still marked');
+  expect((await map.locator('[data-here="true"]').getAttribute('data-room')) === 'tower', 'the plan knows where we are'); await shot('plan', 500);
+  const size = page.viewportSize(), b = await map.boundingBox(); expect(b.x >= 0 && b.y >= 0 && b.x + b.width <= size.width && b.y + b.height <= size.height, 'the plan fits the screen'); await close();
+  const [tabs, tools] = [await page.getByRole('tablist', { name: 'Mode' }).boundingBox(), await page.getByTestId('timer').boundingBox()];
+  expect(tabs.x + tabs.width < tools.x, 'the top bar does not overlap');
+
+  await page.getByRole('tab', { name: 'Edit' }).click(); await page.getByRole('tab', { name: 'Map' }).click(); await shot('edit', 300);
+  await page.getByRole('button', { name: 'Door', exact: true }).click(); await page.getByLabel('Name').fill('Garden door');
+  const place = page.getByTestId('place-door'), p = await place.boundingBox(); await place.click({ position: { x: p.width * 0.9, y: p.height * 0.4 } });
+  expect(Math.abs(Number(await page.getByLabel('Across').inputValue()) - 90) < 1, 'the door lands where it was clicked'); await shot('edit-door', 300);
+  await page.getByRole('button', { name: 'Draw', exact: true }).click();
+  const c = await page.getByTestId('plan').boundingBox(), at = (x, y) => [c.x + (c.width * x) / 100, c.y + (c.height * y) / 100];
+  for (const [x, y] of [[60, 60], [88, 60], [88, 86]]) await page.mouse.click(...at(x, y), { delay: 20 });
+  await page.mouse.dblclick(...at(60, 86)); await page.getByLabel('Name').fill('Garden'); await page.getByLabel('Tower room').check(); await shot('edit-room', 300);
+  expect((await page.locator('[data-room]').count()) === 3 && (await page.getByTestId('issues').textContent()).includes('No problems'), 'a third room on a valid plan');
+  await page.getByRole('tab', { name: 'Play' }).click(); await page.getByTestId('nav-left').click(); await page.waitForTimeout(900);
+  await hot(page, 'cellar'); await page.getByText('3 of 4 found').waitFor(); await page.waitForTimeout(600); await hot(page, 'chest');
+  await page.getByTestId('victory').waitFor(); await page.getByText('3 of 4', { exact: true }).waitFor(); await shot('won', 1200);
+}
 export { clickShape };

@@ -32,7 +32,7 @@ export function restore(raw: unknown, level: LevelDefinition): Progress | null {
       inventory, flags: { ...level.flags, ...flags },
       equipped: typeof p.equipped === 'string' && inventory.includes(p.equipped) ? p.equipped : null,
       solved: list(p.solved).filter((id) => puzzles.has(id)), found: Object.fromEntries(found),
-      journal,
+      journal, doors: list(p.doors).filter((id) => level.map?.doors.some((d) => d.id === id)),
     },
     elapsed: typeof saved.elapsed === 'number' && saved.elapsed >= 0 ? saved.elapsed : 0,
     hintsUsed: Object.fromEntries(Object.entries(obj(saved.hintsUsed)).filter(([, v]) => v === 1 || v === 2)) as Progress['hintsUsed'],
@@ -43,7 +43,7 @@ export function restore(raw: unknown, level: LevelDefinition): Progress | null {
 /** Turning around or picking something up to hold it is not progress worth keeping. */
 export function hasStarted(play: PlayState, level: LevelDefinition): boolean {
   const from = initialPlay(level);
-  return play.inventory.length > 0 || play.solved.length > 0 || play.journal.length > 0 || Object.values(play.found).some((f) => f.length > 0)
+  return play.inventory.length > 0 || play.solved.length > 0 || play.journal.length > 0 || play.doors.length > 0 || Object.values(play.found).some((f) => f.length > 0)
     || Object.entries(play.flags).some(([k, v]) => v !== (from.flags[k] ?? false));
 }
 

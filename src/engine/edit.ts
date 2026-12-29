@@ -11,12 +11,14 @@ export function uniqueId(base: string, taken: Iterable<string>): string {
 export function pruneReferences(level: LevelDefinition): LevelDefinition {
   const views = new Set(level.views.map((v) => v.id)), items = new Set(level.items.map((i) => i.id)), puzzles = new Set(level.puzzles.map((p) => p.id));
   const clues = new Set(level.journal.clues.map((c) => c.id)), people = new Set(level.journal.people.map((p) => p.id));
+  const doors = new Set(level.map?.doors.map((d) => d.id));
   const alive = (x: Condition | Action) =>
-    !('itemId' in x && !items.has(x.itemId)) && !('puzzleId' in x && !puzzles.has(x.puzzleId)) && !('viewId' in x && !views.has(x.viewId)) && !('clueId' in x && !clues.has(x.clueId));
+    !('itemId' in x && !items.has(x.itemId)) && !('puzzleId' in x && !puzzles.has(x.puzzleId)) && !('viewId' in x && !views.has(x.viewId)) && !('clueId' in x && !clues.has(x.clueId)) && !('doorId' in x && !doors.has(x.doorId)) && !(x.type === 'doorsFound' && !doors.size);
   // Removing one condition would make a rule fire more often than intended, so the whole rule goes.
   const rules = (list: Rule[]) => list.filter((r) => r.when.every(alive)).map((r) => ({ ...r, then: r.then.filter(alive) }));
   if (!views.has(level.startView)) level.startView = level.views[0].id;
   level.journal.clues.forEach((c) => { if (c.personId && !people.has(c.personId)) { delete c.personId; c.said = false; } });
+  level.map?.rooms.forEach((r) => (r.viewIds = r.viewIds.filter((v) => views.has(v))));
   level.combinations = level.combinations.filter((c) => [...c.ingredients, c.result].every((i) => items.has(i)));
   level.combinations.forEach((c) => (c.actions = c.actions.filter(alive)));
   level.puzzles.forEach((p) => (p.onSolve = p.onSolve.filter(alive)));

@@ -1,4 +1,4 @@
-import type { Action, Condition, FlagValue, Hint, Hotspot, Layer, LevelDefinition, Person, Rule } from '../types/level.schema';
+import type { Action, Condition, FlagValue, Hint, Hotspot, HousePlan, Layer, LevelDefinition, Person, Rule } from '../types/level.schema';
 
 /** Everything a playthrough changes. The level definition itself is never mutated. */
 export interface PlayState {
@@ -10,6 +10,8 @@ export interface PlayState {
   found: Record<string, string[]>;
   /** Clues in the order they were found. */
   journal: string[];
+  /** Doors marked on the map. */
+  doors: string[];
 }
 
 export interface Effects {
@@ -17,12 +19,13 @@ export interface Effects {
   sounds: { src: string; volume?: number }[];
   gained: string[];
   clues: { id: string; quiet: boolean }[];
+  doors: string[];
   openPuzzle: string | null;
   won: boolean;
 }
 
 export const initialPlay = (level: LevelDefinition): PlayState => ({
-  viewId: level.startView, inventory: [], equipped: null, flags: { ...level.flags }, solved: [], found: {}, journal: [],
+  viewId: level.startView, inventory: [], equipped: null, flags: { ...level.flags }, solved: [], found: {}, journal: [], doors: [],
 });
 
 export function check(c: Condition, s: PlayState): boolean {
@@ -34,6 +37,8 @@ export function check(c: Condition, s: PlayState): boolean {
     case 'flagEquals': return (s.flags[c.flag] ?? false) === c.value;
     case 'puzzleSolved': return s.solved.includes(c.puzzleId);
     case 'clueFound': return s.journal.includes(c.clueId);
+    case 'doorFound': return s.doors.includes(c.doorId);
+    case 'doorsFound': return s.doors.length >= c.count;
   }
 }
 export const checkAll = (list: Condition[], s: PlayState) => list.every((c) => check(c, s));
@@ -46,8 +51,8 @@ export function resolveLayer(layer: Layer, s: PlayState) {
 }
 
 export function applyActions(actions: Action[], state: PlayState): { state: PlayState; effects: Effects } {
-  const s: PlayState = { ...state, inventory: [...state.inventory], flags: { ...state.flags }, journal: [...state.journal] };
-  const effects: Effects = { dialogue: [], sounds: [], gained: [], clues: [], openPuzzle: null, won: false };
+  const s: PlayState = { ...state, inventory: [...state.inventory], flags: { ...state.flags }, journal: [...state.journal], doors: [...state.doors] };
+  const effects: Effects = { dialogue: [], sounds: [], gained: [], clues: [], doors: [], openPuzzle: null, won: false };
   for (const a of actions) {
     switch (a.type) {
       case 'giveItem':
@@ -65,6 +70,9 @@ export function applyActions(actions: Action[], state: PlayState): { state: Play
       case 'addClue':
         if (!s.journal.includes(a.clueId)) { s.journal.push(a.clueId); effects.clues.push({ id: a.clueId, quiet: !!a.quiet }); }
         break;
+      case 'markDoor':
+        if (!s.doors.includes(a.doorId)) { s.doors.push(a.doorId); effects.doors.push(a.doorId); }
+        break;
       case 'winGame': effects.won = true; break;
     }
   }
@@ -81,6 +89,8 @@ export const currentHint = (level: LevelDefinition, s: PlayState): Hint | undefi
 export const knownPeople = (level: LevelDefinition, s: PlayState): Person[] =>
   level.journal.people.filter((p) => p.known || level.journal.clues.some((c) => c.personId === p.id && s.journal.includes(c.id)));
 export const hasJournal = (level: LevelDefinition) => level.journal.people.length + level.journal.clues.length > 0;
+
+export const doorTotal = (map: HousePlan) => map.doorTotal ?? map.doors.length;
 
 export const formatTime = (ms: number) => {
   const t = Math.max(0, Math.floor(ms / 1000));

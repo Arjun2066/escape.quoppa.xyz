@@ -5,7 +5,7 @@ import { AssetStore } from '../engine/assets';
 import { clearProgress, hasStarted, writeProgress, type Progress } from '../engine/progress';
 import { audio } from '../audio/AudioManager';
 
-type Toast = { id: number; itemId: string; clueId?: undefined } | { id: number; clueId: string };
+type Toast = { id: number; kind: 'item' | 'clue' | 'door'; of: string };
 interface Dialogue { text: string; speaker?: string }
 
 interface GameStore {
@@ -31,6 +31,7 @@ interface GameStore {
   dialogue: Dialogue[];
   toasts: Toast[];
   journalOpen: boolean;
+  mapOpen: boolean;
   /** Clues the player has not looked at yet. */
   unread: string[];
   lantern: boolean;
@@ -54,6 +55,8 @@ interface GameStore {
   markFound: (puzzleId: string, targetId: string) => void;
   dismissDialogue: () => void;
   dismissToast: (id: number) => void;
+  openMap: () => void;
+  closeMap: () => void;
   openJournal: () => void;
   closeJournal: () => void;
   readClue: (clueId: string) => void;
@@ -66,9 +69,9 @@ interface GameStore {
 
 const session = {
   elapsed: 0, hintsUsed: {}, hintOpen: false, won: false, activePuzzle: null, inspecting: null,
-  dialogue: [], toasts: [], journalOpen: false, unread: [], zoom: { x: 50, y: 50, dir: 'turn' as const },
+  dialogue: [], toasts: [], journalOpen: false, mapOpen: false, unread: [], zoom: { x: 50, y: 50, dir: 'turn' as const },
 };
-const emptyPlay: PlayState = { viewId: '', inventory: [], equipped: null, flags: {}, solved: [], found: {}, journal: [] };
+const emptyPlay: PlayState = { viewId: '', inventory: [], equipped: null, flags: {}, solved: [], found: {}, journal: [], doors: [] };
 let toastId = 0;
 let winTimer = 0;
 
@@ -85,9 +88,9 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const { play } = get();
     const viewId = level.views.some((v) => v.id === play.viewId) ? play.viewId : level.startView;
     const known = new Set(level.items.map((i) => i.id));
-    set({ level, play: { ...play, viewId, flags: { ...level.flags, ...play.flags }, inventory: play.inventory.filter((i) => known.has(i)), journal: play.journal.filter((id) => level.journal.clues.some((c) => c.id === id)) } });
+    set({ level, play: { ...play, viewId, flags: { ...level.flags, ...play.flags }, inventory: play.inventory.filter((i) => known.has(i)), journal: play.journal.filter((id) => level.journal.clues.some((c) => c.id === id)), doors: play.doors.filter((id) => level.map?.doors.some((d) => d.id === id)) } });
   },
-  setMode: (mode) => set({ mode, activePuzzle: null, journalOpen: false, inspecting: null, hintOpen: false, dialogue: [], introOpen: false }),
+  setMode: (mode) => set({ mode, activePuzzle: null, journalOpen: false, mapOpen: false, inspecting: null, hintOpen: false, dialogue: [], introOpen: false }),
   exitToHub: () => {
     get().saveProgress();
     clearTimeout(winTimer); audio.stopLoops(); set({ mode: 'hub', ...session });
@@ -111,20 +114,20 @@ export const useGameStore = create<GameStore>((set, get) => ({
     effects.sounds.forEach((s) => void audio.play(assets.resolve(s.src), s.volume));
     if (effects.gained.length) audio.ui('pickup');
     const told = effects.clues.filter((c) => !c.quiet);
-    if (told.length) audio.ui('page', 0.35);
+    if (told.length || effects.doors.length) audio.ui('page', 0.35);
     const moved = state.viewId !== play.viewId;
     const target = level.views.find((v) => v.id === state.viewId);
     set((g) => ({
       play: state,
       dialogue: effects.dialogue.length ? effects.dialogue : moved ? [] : g.dialogue,
-      toasts: [...g.toasts, ...effects.gained.map((itemId) => ({ id: ++toastId, itemId })), ...told.map((c) => ({ id: ++toastId, clueId: c.id }))],
+      toasts: [...g.toasts, ...effects.gained.map((of) => ({ id: ++toastId, kind: 'item' as const, of })), ...told.map((c) => ({ id: ++toastId, kind: 'clue' as const, of: c.id })), ...effects.doors.map((of) => ({ id: ++toastId, kind: 'door' as const, of }))],
       unread: [...g.unread, ...effects.clues.map((c) => c.id)],
       activePuzzle: effects.openPuzzle ?? g.activePuzzle,
       zoom: moved ? { ...(origin ?? { x: 50, y: 50 }), dir: target?.kind === 'closeup' ? 'in' : 'turn' } : g.zoom,
     }));
     if (effects.won) {
       // Let the final state change (an opening door, say) land before the scorecard covers it.
-      winTimer = window.setTimeout(() => set({ won: true, activePuzzle: null, journalOpen: false, dialogue: [], hintOpen: false }), 1900);
+      winTimer = window.setTimeout(() => set({ won: true, activePuzzle: null, journalOpen: false, mapOpen: false, dialogue: [], hintOpen: false }), 1900);
     }
   },
   clickHotspot: (hotspotId, origin) => {
@@ -170,6 +173,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
   })),
   dismissDialogue: () => set((g) => ({ dialogue: g.dialogue.slice(1) })),
   dismissToast: (id) => set((g) => ({ toasts: g.toasts.filter((t) => t.id !== id) })),
+  openMap: () => { audio.ui('page', 0.4); set({ mapOpen: true, hintOpen: false, toasts: [] }); },
+  closeMap: () => set({ mapOpen: false }),
   openJournal: () => { audio.ui('page', 0.4); set({ journalOpen: true, hintOpen: false, toasts: [] }); },
   closeJournal: () => set({ journalOpen: false }),
   readClue: (id) => { if (get().unread.includes(id)) set((g) => ({ unread: g.unread.filter((x) => x !== id) })); },
@@ -186,7 +191,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   },
   tick: (ms) => {
     const g = get();
-    if (g.mode === 'play' && !g.won && !g.introOpen && !g.activePuzzle && !g.inspecting && !g.hintOpen && !g.journalOpen) set({ elapsed: g.elapsed + ms });
+    if (g.mode === 'play' && !g.won && !g.introOpen && !g.activePuzzle && !g.inspecting && !g.hintOpen && !g.journalOpen && !g.mapOpen) set({ elapsed: g.elapsed + ms });
   },
   toggleTimer: () => set((g) => ({ showTimer: !g.showTimer })),
   toggleLantern: () => { audio.ui('click'); set((g) => ({ lantern: !g.lantern })); },

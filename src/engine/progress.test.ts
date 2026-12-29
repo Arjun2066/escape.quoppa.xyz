@@ -10,7 +10,7 @@ const parsed = parseLevel({
   journal: { clues: [{ id: 'ink', title: 'Ink', text: 'Still wet.' }] },
 });
 const level = (parsed as { level: LevelDefinition }).level;
-const saved = { v: 1, elapsed: 61_000, hintsUsed: { h: 2 }, unread: ['ink'], play: { viewId: 'b', inventory: ['key'], equipped: 'key', flags: { open: true }, solved: ['desk'], found: { desk: ['pen'] }, journal: ['ink'] } };
+const saved = { v: 1, elapsed: 61_000, hintsUsed: { h: 2 }, unread: ['ink'], play: { viewId: 'b', inventory: ['key'], equipped: 'key', flags: { open: true }, solved: ['desk'], found: { desk: ['pen'] }, journal: ['ink'], doors: [] } };
 
 describe('saved progress', () => {
   it('comes back as it was', () => expect(restore(JSON.parse(JSON.stringify(saved)), level)).toEqual({ elapsed: 61_000, hintsUsed: { h: 2 }, unread: ['ink'], play: { ...saved.play, flags: { open: true, added_later: 'new' } } }));

@@ -1,4 +1,4 @@
-import { ArrowLeft, Flashlight, Lightbulb, Maximize, NotebookPen, Pencil, Play, RotateCcw, Timer, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, Flashlight, Lightbulb, Map as MapIcon, Maximize, NotebookPen, Pencil, Play, RotateCcw, Timer, Volume2, VolumeX } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { formatTime, hasJournal } from '../engine/logic';
 import { hasStarted } from '../engine/progress';
@@ -51,6 +51,7 @@ export function TopBar({ children }: { children?: ReactNode }) {
           <>
             <button className="icon-btn" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())} aria-label="Full screen" title="Full screen"><Maximize size={17} /></button>
             {g.level && hasJournal(g.level) && <button className="btn relative ml-1 h-9 bg-white/6 hover:bg-white/12" onClick={g.openJournal} aria-label={g.unread.length ? `Journal, ${g.unread.length} new` : 'Journal'}><NotebookPen size={16} />Journal{g.unread.length > 0 && <span className="absolute -top-1 -right-1 size-3 rounded-full border-2 border-obsidian bg-brass-lit" data-testid="journal-new" />}</button>}
+            {g.level?.map && <button className="btn ml-1 h-9 bg-white/6 hover:bg-white/12" onClick={g.openMap}><MapIcon size={16} />Map</button>}
             <button className={`btn ml-1 h-9 ${g.hintOpen ? 'bg-brass/25 text-brass-lit' : 'bg-white/6 hover:bg-white/12'}`} aria-expanded={g.hintOpen} onClick={g.toggleHint}><Lightbulb size={16} />Hint</button>
           </>
         )}

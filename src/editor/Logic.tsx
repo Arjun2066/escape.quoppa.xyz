@@ -4,10 +4,10 @@ import type { Action, Condition, FlagValue, LevelDefinition, Rule } from '../typ
 import { allFlags, uniqueId } from '../engine/edit';
 import { tell } from '../ui/Ask';
 import { useGameStore } from '../store/useGameStore';
-import { AddButton, FlagInput, Select, Slider, Text, UploadButton } from './controls';
+import { AddButton, FlagInput, Num, Select, Slider, Text, UploadButton } from './controls';
 
-const CONDITIONS = [['hasItem', 'Player has'], ['notHasItem', 'Player does not have'], ['itemEquipped', 'Player is holding'], ['flagEquals', 'Flag is'], ['puzzleSolved', 'Puzzle is solved'], ['clueFound', 'Clue is in the journal']] as const;
-const ACTIONS = [['showDialogue', 'Show dialogue'], ['giveItem', 'Give item'], ['consumeItem', 'Take item away'], ['setFlag', 'Set flag'], ['navigateToView', 'Go to view'], ['openPuzzle', 'Open puzzle'], ['addClue', 'Add to journal'], ['playSound', 'Play sound'], ['winGame', 'Win the game']] as const;
+const CONDITIONS = [['hasItem', 'Player has'], ['notHasItem', 'Player does not have'], ['itemEquipped', 'Player is holding'], ['flagEquals', 'Flag is'], ['puzzleSolved', 'Puzzle is solved'], ['clueFound', 'Clue is in the journal'], ['doorFound', 'Door is on the map'], ['doorsFound', 'Number of doors found']] as const;
+const ACTIONS = [['showDialogue', 'Show dialogue'], ['giveItem', 'Give item'], ['consumeItem', 'Take item away'], ['setFlag', 'Set flag'], ['navigateToView', 'Go to view'], ['openPuzzle', 'Open puzzle'], ['addClue', 'Add to journal'], ['markDoor', 'Mark door on the map'], ['playSound', 'Play sound'], ['winGame', 'Win the game']] as const;
 
 const opts = (l: { id: string; name?: string; title?: string }[]) => l.map((x) => [x.id, x.name ?? x.title ?? x.id] as const);
 const firstOr = (l: { id: string }[]) => l[0]?.id;
@@ -15,6 +15,8 @@ const firstOr = (l: { id: string }[]) => l[0]?.id;
 function newCondition(type: Condition['type'], l: LevelDefinition): Condition | null {
   if (type === 'flagEquals') return { type, flag: allFlags(l)[0] ?? 'new_flag', value: true };
   if (type === 'puzzleSolved') { const p = firstOr(l.puzzles); return p ? { type, puzzleId: p } : null; }
+  if (type === 'doorsFound') return l.map?.doors.length ? { type, count: 1 } : null;
+  if (type === 'doorFound') { const d = firstOr(l.map?.doors ?? []); return d ? { type, doorId: d } : null; }
   if (type === 'clueFound') { const c = firstOr(l.journal.clues); return c ? { type, clueId: c } : null; }
   const i = firstOr(l.items);
   return i ? { type, itemId: i } : null;
@@ -26,12 +28,13 @@ function newAction(type: Action['type'], l: LevelDefinition): Action | null {
     case 'setFlag': return { type, flag: allFlags(l)[0] ?? 'new_flag', value: true };
     case 'navigateToView': return { type, viewId: l.views[0].id };
     case 'openPuzzle': { const p = firstOr(l.puzzles); return p ? { type, puzzleId: p } : null; }
+    case 'markDoor': { const d = firstOr(l.map?.doors ?? []); return d ? { type, doorId: d } : null; }
     case 'addClue': { const c = firstOr(l.journal.clues); return c ? { type, clueId: c } : null; }
     case 'playSound': return { type, src: '/audio/success.mp3', volume: 0.6 };
     case 'winGame': return { type };
   }
 }
-const needs = (t: string) => { const [what, tab] = /puzzle/i.test(t) ? ['puzzles', 'Puzzles'] : /clue/i.test(t) ? ['clues', 'Journal'] : ['items', 'Items']; tell(`There are no ${what} yet`, `Add one in the ${tab} tab first.`); };
+const needs = (t: string) => { const [what, tab] = /puzzle/i.test(t) ? ['puzzles', 'Puzzles'] : /door/i.test(t) ? ['doors', 'Map'] : /clue/i.test(t) ? ['clues', 'Journal'] : ['items', 'Items']; tell(`There are no ${what} yet`, `Add one in the ${tab} tab first.`); };
 
 function FlagValueInput({ value, onChange }: { value: FlagValue; onChange: (v: FlagValue) => void }) {
   const kind = typeof value === 'boolean' ? String(value) : 'other';
@@ -58,6 +61,8 @@ export function ConditionList({ value, onChange, empty = 'Always' }: { value: Co
             <Select aria-label="Condition" value={c.type} options={CONDITIONS} onChange={(t) => { const n = newCondition(t, level); if (n) set(i, n); else needs(t); }} />
             {'itemId' in c && <Select aria-label="Item" value={c.itemId} options={opts(level.items)} onChange={(itemId) => set(i, { ...c, itemId })} />}
             {'puzzleId' in c && <Select aria-label="Puzzle" value={c.puzzleId} options={opts(level.puzzles)} onChange={(puzzleId) => set(i, { ...c, puzzleId })} />}
+            {c.type === 'doorFound' && <Select aria-label="Door" value={c.doorId} options={opts(level.map?.doors ?? [])} onChange={(doorId) => set(i, { ...c, doorId })} />}
+            {c.type === 'doorsFound' && <Num label="At least" min={1} max={200} value={c.count} onChange={(n) => set(i, { ...c, count: Math.round(n) })} />}
             {c.type === 'clueFound' && <Select aria-label="Clue" value={c.clueId} options={opts(level.journal.clues)} onChange={(clueId) => set(i, { ...c, clueId })} />}
             {c.type === 'flagEquals' && <><FlagInput flags={flags} value={c.flag} onChange={(flag) => set(i, { ...c, flag })} /><FlagValueInput value={c.value} onChange={(v) => set(i, { ...c, value: v })} /></>}
           </Row>
@@ -82,6 +87,7 @@ export function ActionList({ value, onChange }: { value: Action[]; onChange: (v:
             {'itemId' in a && <Select aria-label="Item" value={a.itemId} options={opts(level.items)} onChange={(itemId) => set(i, { ...a, itemId })} />}
             {a.type === 'navigateToView' && <Select aria-label="View" value={a.viewId} options={opts(level.views)} onChange={(viewId) => set(i, { ...a, viewId })} />}
             {a.type === 'openPuzzle' && <Select aria-label="Puzzle" value={a.puzzleId} options={opts(level.puzzles)} onChange={(puzzleId) => set(i, { ...a, puzzleId })} />}
+            {a.type === 'markDoor' && <Select aria-label="Door" value={a.doorId} options={opts(level.map?.doors ?? [])} onChange={(doorId) => set(i, { ...a, doorId })} />}
             {a.type === 'addClue' && <><Select aria-label="Clue" value={a.clueId} options={opts(level.journal.clues)} onChange={(clueId) => set(i, { ...a, clueId })} /><label className="flex items-center gap-2 px-1 text-xs text-mist"><input type="checkbox" className="accent-brass" checked={!!a.quiet} onChange={(e) => set(i, { ...a, quiet: e.target.checked })} />Do not announce it</label></>}
             {a.type === 'setFlag' && <><FlagInput flags={flags} value={a.flag} onChange={(flag) => set(i, { ...a, flag })} /><FlagValueInput value={a.value} onChange={(v) => set(i, { ...a, value: v })} /></>}
             {a.type === 'playSound' && <><p className="truncate px-1 font-mono text-xs text-mist" title={a.src}>{a.src.split('/').pop()}</p><div className="flex items-center gap-2"><button className="btn-line h-7 px-2 text-xs" onClick={() => void new Audio(assets.resolve(a.src)).play()}>Listen</button><UploadButton compact kind="audio" label="Replace sound" onUploaded={(src) => set(i, { ...a, src })} /></div><Slider label="Volume" min={0} max={1} step={0.05} value={a.volume ?? 0.6} onChange={(volume) => set(i, { ...a, volume })} /></>}

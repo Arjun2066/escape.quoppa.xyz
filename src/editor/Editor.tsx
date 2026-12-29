@@ -14,13 +14,14 @@ import { Diagnostics, type Problem } from '../ui/Diagnostics';
 import { Modal } from '../ui/Modal';
 import { TopBar } from '../ui/TopBar';
 import { JournalInspector, JournalList } from './JournalTab';
+import { MapCanvas, MapInspector, MapList } from './MapTab';
 import { ItemsInspector, ItemsList, PuzzlesInspector, PuzzlesList, RoomInspector, RoomList } from './OtherTabs';
 import { PolygonCanvas } from './PolygonCanvas';
 import { SceneInspector, SceneList } from './SceneTab';
 
-const TABS: [Tab, string][] = [['scene', 'Scene'], ['items', 'Items'], ['puzzles', 'Puzzles'], ['journal', 'Journal'], ['room', 'Room']];
-const LISTS = { scene: SceneList, items: ItemsList, puzzles: PuzzlesList, journal: JournalList, room: RoomList };
-const INSPECTORS = { scene: SceneInspector, items: ItemsInspector, puzzles: PuzzlesInspector, journal: JournalInspector, room: RoomInspector };
+const TABS: [Tab, string][] = [['scene', 'Scene'], ['items', 'Items'], ['puzzles', 'Puzzles'], ['journal', 'Journal'], ['map', 'Map'], ['room', 'Room']];
+const LISTS = { scene: SceneList, items: ItemsList, puzzles: PuzzlesList, journal: JournalList, map: MapList, room: RoomList };
+const INSPECTORS = { scene: SceneInspector, items: ItemsInspector, puzzles: PuzzlesInspector, journal: JournalInspector, map: MapInspector, room: RoomInspector };
 
 export function Editor() {
   const { level, assets, play, loadLevel } = useGameStore();
@@ -82,12 +83,12 @@ export function Editor() {
       </TopBar>
       <div className="grid min-h-0 flex-1 grid-cols-[264px_1fr_316px]">
         <aside className="flex min-h-0 flex-col border-r border-line bg-panel">
-          <div className="flex justify-between border-b border-line p-2" role="tablist" aria-label="Editor sections">{TABS.map(([t, l]) => <button key={t} role="tab" aria-selected={e.tab === t} className={`btn h-8 px-2 text-xs ${e.tab === t ? 'bg-raised text-brass-lit' : 'text-mist hover:text-ivory'}`} onClick={() => e.setTab(t)}>{l}</button>)}</div>
+          <div className="grid grid-cols-3 gap-1 border-b border-line p-2" role="tablist" aria-label="Editor sections">{TABS.map(([t, l]) => <button key={t} role="tab" aria-selected={e.tab === t} className={`btn h-8 px-2 text-xs ${e.tab === t ? 'bg-raised text-brass-lit' : 'text-mist hover:text-ivory'}`} onClick={() => e.setTab(t)}>{l}</button>)}</div>
           <div className="min-h-0 flex-1 overflow-y-auto"><List /></div>
         </aside>
         <section className="relative min-w-0 bg-[#07080b]">
           <div className="absolute inset-x-4 top-4 bottom-14">
-            {puzzle?.type === 'clutter' ? (
+            {e.tab === 'map' ? <MapCanvas /> : puzzle?.type === 'clutter' ? (
               <SceneCanvas src={assets.resolve(puzzle.image)}>
                 <PolygonCanvas shapes={puzzle.targets} selected={sel?.kind === 'target' ? sel.id : null} drawing={e.drawing}
                   onSelect={(id) => e.select(id ? { kind: 'target', id } : null)} onCancel={() => e.setDrawing(false)}
@@ -108,7 +109,8 @@ export function Editor() {
           </div>
           <p className="absolute inset-x-4 bottom-4 text-center text-[13px] text-mist" data-testid="editor-help">
             {e.drawing ? 'Click around the object. Close the shape by double-clicking or clicking the first point. Escape cancels.'
-              : sel?.kind === 'hotspot' || sel?.kind === 'target' ? 'Drag the shape or its points. Click a small dot to add a point, double-click a point to remove it.'
+              : sel?.kind === 'hotspot' || sel?.kind === 'target' || sel?.kind === 'map-room' ? 'Drag the shape or its points. Click a small dot to add a point, double-click a point to remove it.'
+              : e.tab === 'map' ? (sel?.kind === 'door' ? 'Click the plan to place this door.' : level.map ? 'Every door is shown here. Players only see the ones they have found.' : '')
               : e.tab === 'scene' ? `Editing "${view.name}". Dashed shapes are not active at this point in the playtest.` : `Showing "${puzzle?.type === 'clutter' ? puzzle.title : view.name}".`}
           </p>
         </section>

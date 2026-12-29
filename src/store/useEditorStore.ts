@@ -3,8 +3,8 @@ import type { LevelDefinition, View } from '../types/level.schema';
 import { pruneReferences } from '../engine/edit';
 import { useGameStore } from './useGameStore';
 
-export type Tab = 'scene' | 'items' | 'puzzles' | 'journal' | 'room';
-export type Selection = { kind: 'view' | 'layer' | 'hotspot' | 'item' | 'recipe' | 'puzzle' | 'target' | 'clue' | 'person'; id: string } | null;
+export type Tab = 'scene' | 'items' | 'puzzles' | 'journal' | 'map' | 'room';
+export type Selection = { kind: 'view' | 'layer' | 'hotspot' | 'item' | 'recipe' | 'puzzle' | 'target' | 'clue' | 'person' | 'door' | 'map-room'; id: string } | null;
 
 interface EditorStore {
   tab: Tab;

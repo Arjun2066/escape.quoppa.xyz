@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Copy, Download, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
-import { formatTime } from '../engine/logic';
+import { doorTotal, formatTime } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import { readyToLeave } from '../store/useLibrary';
 import { Modal } from '../ui/Modal';
@@ -21,6 +21,7 @@ export function Scorecard() {
   const par = level.estimatedMinutes * 60_000;
   const rank = hints === 0 && elapsed <= par ? 'Master escapist' : answers === 0 && elapsed <= par * 1.5 ? 'Keen observer' : 'Free at last';
   const stats: [string, string][] = [['Time', formatTime(elapsed)], ['Hints', String(hints)], ['Puzzles', `${solved} of ${puzzles.length}`]];
+  if (level.map?.doors.length) stats.push(['Doors', `${play.doors.length} of ${doorTotal(level.map)}`]);
 
   const copy = async () => {
     await navigator.clipboard.writeText(`I escaped "${level.title}" in ${formatTime(elapsed)} with ${hints} ${hints === 1 ? 'hint' : 'hints'}. ${rank}.\nMade with Quoppa Escape Studio`);
@@ -38,8 +39,8 @@ export function Scorecard() {
     g.fillStyle = '#efe6d3'; g.font = '700 62px Cinzel, Georgia, serif'; g.fillText(level.title, 70, 330, 1060);
     g.fillStyle = '#f3c871'; g.font = '500 32px Cinzel, Georgia, serif'; g.fillText(rank, 70, 382);
     stats.forEach(([k, v], i) => {
-      g.fillStyle = '#fff'; g.font = '600 50px "JetBrains Mono", monospace'; g.fillText(v, 70 + i * 300, 500);
-      g.fillStyle = '#a3a9b6'; g.font = '400 24px "Inter Variable", sans-serif'; g.fillText(k, 70 + i * 300, 538);
+      g.fillStyle = '#fff'; g.font = '600 46px "JetBrains Mono", monospace'; g.fillText(v, 70 + i * (stats.length > 3 ? 275 : 300), 500);
+      g.fillStyle = '#a3a9b6'; g.font = '400 24px "Inter Variable", sans-serif'; g.fillText(k, 70 + i * (stats.length > 3 ? 275 : 300), 538);
     });
     g.textAlign = 'right'; g.fillText('Quoppa Escape Studio', 1130, 590);
     c.toBlob((b) => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${level.id}-scorecard.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); });
@@ -58,10 +59,10 @@ export function Scorecard() {
           </div>
           <div className="px-8 pt-4 pb-8">
             {level.victory.text && <p className="text-[15px] text-ivory/85">{level.victory.text}</p>}
-            <dl className="mt-6 grid grid-cols-3 divide-x divide-line rounded-lg border border-line bg-obsidian/60">
+            <dl className="mt-6 grid auto-cols-fr grid-flow-col divide-x divide-line rounded-lg border border-line bg-obsidian/60">
               {stats.map(([k, v], i) => (
-                <motion.div key={k} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + i * 0.2 }} className="flex flex-col-reverse px-5 py-4">
-                  <dt className="text-[13px] text-mist">{k}</dt><dd className="font-mono text-2xl font-semibold text-ivory">{v}</dd>
+                <motion.div key={k} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + i * 0.2 }} className="flex flex-col-reverse px-4 py-4">
+                  <dt className="text-[13px] text-mist">{k}</dt><dd className={`font-mono ${stats.length > 3 ? 'text-xl' : 'text-2xl'} whitespace-nowrap font-semibold text-ivory`}>{v}</dd>
                 </motion.div>
               ))}
             </dl>

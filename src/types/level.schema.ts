@@ -15,6 +15,9 @@ export const conditionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('flagEquals'), flag: id, value: flagValueSchema }),
   z.object({ type: z.literal('puzzleSolved'), puzzleId: id }),
   z.object({ type: z.literal('clueFound'), clueId: id }),
+  z.object({ type: z.literal('doorFound'), doorId: id }),
+  /** At least this many doors are marked on the map. */
+  z.object({ type: z.literal('doorsFound'), count: z.number().int().min(1).max(200) }),
 ]);
 
 export const actionSchema = z.discriminatedUnion('type', [
@@ -27,6 +30,8 @@ export const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('playSound'), src: asset, volume: z.number().min(0).max(1).optional() }),
   /** Writes a clue in the journal. A quiet one is not announced, only marked as new. */
   z.object({ type: z.literal('addClue'), clueId: id, quiet: z.boolean().optional() }),
+  /** Marks a door on the map. */
+  z.object({ type: z.literal('markDoor'), doorId: id }),
   z.object({ type: z.literal('winGame') }),
 ]);
 
@@ -172,6 +177,17 @@ export const clueSchema = z.object({
   image: asset.optional(),
 });
 
+export const mapSchema = z.object({
+  title: z.string().min(1).max(60).default('The plan'),
+  /** Your own drawing. Without one, the rooms are drawn in ink. */
+  image: asset.optional(),
+  /** How many doors people say there are, which need not be true. */
+  doorTotal: z.number().int().min(1).max(200).optional(),
+  rooms: z.array(z.object({ id, name: z.string().min(1).max(40), polygon: z.array(pointSchema).min(3, 'A room outline needs at least 3 points').max(64), viewIds: z.array(id).default([]) })).max(40).default([]),
+  /** Numbered in this order. Each stays hidden until a rule marks it. */
+  doors: z.array(z.object({ id, name: z.string().min(1).max(60), x: z.number().min(0).max(100), y: z.number().min(0).max(100) })).max(200).default([]),
+});
+
 const loopSchema = z.object({ src: asset, volume: z.number().min(0).max(1).default(0.4) });
 
 const levelShape = z.object({
@@ -195,6 +211,8 @@ const levelShape = z.object({
   hints: z.array(hintSchema).default([]),
   /** The player's notebook. It is only shown in rooms that use it. */
   journal: z.object({ people: z.array(personSchema).max(30).default([]), clues: z.array(clueSchema).max(200).default([]) }).default({ people: [], clues: [] }),
+  /** A plan the player can open. It is only offered in rooms that have one. */
+  map: mapSchema.optional(),
   victory: z.object({ title: z.string().max(100).default('You escaped'), text: z.string().max(800).default('') }).default({ title: 'You escaped', text: '' }),
 });
 
@@ -203,7 +221,7 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
   const views = new Set(level.views.map((v) => v.id));
   const items = new Set(level.items.map((i) => i.id));
   const puzzles = new Set(level.puzzles.map((p) => p.id));
-  const clues = new Set(level.journal.clues.map((c) => c.id)), people = new Set(level.journal.people.map((p) => p.id));
+  const clues = new Set(level.journal.clues.map((c) => c.id)), people = new Set(level.journal.people.map((p) => p.id)), doors = new Set(level.map?.doors.map((d) => d.id));
   const bad = (path: (string | number)[], message: string) => ctx.addIssue({ code: 'custom', path, message });
   const unique = (list: { id: string }[], path: (string | number)[], what: string) => {
     const seen = new Set<string>();
@@ -213,12 +231,14 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
     list.forEach((c, i) => {
       if ('itemId' in c && !items.has(c.itemId)) bad([...path, i, 'itemId'], `No item called "${c.itemId}"`);
       if ('puzzleId' in c && !puzzles.has(c.puzzleId)) bad([...path, i, 'puzzleId'], `No puzzle called "${c.puzzleId}"`);
+      if ('doorId' in c && !doors.has(c.doorId)) bad([...path, i, 'doorId'], `No door called "${c.doorId}"`);
       if ('clueId' in c && !clues.has(c.clueId)) bad([...path, i, 'clueId'], `No clue called "${c.clueId}"`);
     });
   const acts = (list: Action[], path: (string | number)[]) =>
     list.forEach((a, i) => {
       if ('itemId' in a && !items.has(a.itemId)) bad([...path, i, 'itemId'], `No item called "${a.itemId}"`);
       if ('puzzleId' in a && !puzzles.has(a.puzzleId)) bad([...path, i, 'puzzleId'], `No puzzle called "${a.puzzleId}"`);
+      if ('doorId' in a && !doors.has(a.doorId)) bad([...path, i, 'doorId'], `No door called "${a.doorId}"`);
       if ('clueId' in a && !clues.has(a.clueId)) bad([...path, i, 'clueId'], `No clue called "${a.clueId}"`);
       if ('viewId' in a && !views.has(a.viewId)) bad([...path, i, 'viewId'], `No view called "${a.viewId}"`);
     });
@@ -229,6 +249,9 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
     if (c.personId && !people.has(c.personId)) bad(['journal', 'clues', i, 'personId'], `No person called "${c.personId}"`);
     if (c.said && !c.personId) bad(['journal', 'clues', i, 'personId'], 'Choose who said this');
   });
+  unique(level.map?.doors ?? [], ['map', 'doors'], 'door');
+  unique(level.map?.rooms ?? [], ['map', 'rooms'], 'map room');
+  level.map?.rooms.forEach((r, i) => r.viewIds.forEach((v, k) => !views.has(v) && bad(['map', 'rooms', i, 'viewIds', k], `No view called "${v}"`)));
   unique(level.views, ['views'], 'view');
   unique(level.items, ['items'], 'item');
   unique(level.puzzles, ['puzzles'], 'puzzle');
@@ -285,6 +308,9 @@ export type Item = z.infer<typeof itemSchema>;
 export type Combination = z.infer<typeof combinationSchema>;
 export type Person = z.infer<typeof personSchema>;
 export type Clue = z.infer<typeof clueSchema>;
+export type HousePlan = z.infer<typeof mapSchema>;
+export type MapRoom = HousePlan['rooms'][number];
+export type Door = HousePlan['doors'][number];
 export type Hint = z.infer<typeof hintSchema>;
 export type LevelDefinition = z.infer<typeof levelSchema>;
 
