@@ -34,6 +34,10 @@ interface Library {
 
 export const BUILT_IN: Cartridge[] = builtIn.map(({ slug, ...r }) => ({ ...r, key: `/levels/${slug}`, kind: 'built-in' }));
 
+/** A link such as /?room=clockmakers-study opens the shelf with that room already picked. */
+const linked = `/levels/${new URLSearchParams(window.location.search).get('room')}`;
+const first = (BUILT_IN.find((c) => c.key === linked) ?? BUILT_IN[0])?.key ?? '';
+
 let saved: SavedRoom[] = [], covers: string[] = [];
 let queue: Promise<unknown> = Promise.resolve();
 const newId = () => `room-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
@@ -50,7 +54,7 @@ function save(id: string, level: LevelDefinition, assets: AssetStore): Promise<v
 }
 
 export const useLibrary = create<Library>((set, get) => ({
-  mine: [], selected: BUILT_IN[0]?.key ?? '', saving: 'idle',
+  mine: [], selected: first, saving: 'idle',
   select: (selected) => set({ selected }),
   refresh: async () => {
     saved = await listRooms();

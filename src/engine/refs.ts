@@ -20,7 +20,7 @@ export function mapAssets(level: LevelDefinition, visit: Visit): LevelDefinition
   l.puzzles.forEach((p) => {
     acts(p.onSolve);
     if (p.type === 'clutter') p.image = img(p.image);
-    if (p.type === 'place') { if (p.image) p.image = img(p.image); p.pieces.forEach((x) => { if (x.image) x.image = img(x.image); }); }
+    if (p.type === 'place') { if (p.wrongSound) p.wrongSound = snd(p.wrongSound); if (p.image) p.image = img(p.image); p.pieces.forEach((x) => { if (x.image) x.image = img(x.image); }); }
     if (p.type === 'note') p.pages.forEach((g) => { if (g.image) g.image = img(g.image); });
   });
   l.views.forEach((v) => {

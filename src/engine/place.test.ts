@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { levelSchema, parseLevel } from '../types/level.schema';
 import { pruneReferences } from './edit';
-import { applyActions, initialPlay, placePiece } from './logic';
+import { applyActions, initialPlay, placePiece, rightlyPlaced } from './logic';
 import { hasStarted, restore } from './progress';
 import { mapAssets } from './refs';
 
@@ -24,6 +24,12 @@ describe('placing puzzle', () => {
   it('explains an answer that cannot work', () => {
     const bad = (answers: string[]) => { const r = parseLevel({ ...raw, puzzles: [{ ...raw.puzzles[0], places: raw.puzzles[0].places.map((s, i) => ({ ...s, answer: answers[i] })) }] }); return r.ok ? [] : r.errors.map((e) => e.message); };
     expect(bad(['ann', 'zed'])).toEqual(['No piece called "zed"']); expect(bad(['ann', 'ann'])).toEqual(['Two places need the same piece']);
+  });
+  it('takes any of the pieces a place accepts', () => {
+    const p = levelSchema.parse({ ...raw, puzzles: [{ ...raw.puzzles[0], places: raw.puzzles[0].places.map((s, i) => (i ? { ...s, accepts: ['cy'] } : s)) }] }).puzzles[0];
+    if (p.type !== 'place') throw new Error('wrong puzzle');
+    const n = (r: string) => rightlyPlaced(p, { l: 'ann', r });
+    expect([n(p.places[1].answer), n('cy'), rightlyPlaced(p, { l: 'cy' })]).toEqual([2, 2, 0]);
   });
   it('keeps a half-finished board, minus anything that is gone', () => {
     const play = { ...start, placed: { seats: { l: 'bob', gone: 'ann', r: 'zed' }, old: { l: 'ann' } } };

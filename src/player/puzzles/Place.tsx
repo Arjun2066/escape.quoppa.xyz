@@ -2,6 +2,7 @@ import { motion, useAnimationControls } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { audio } from '../../audio/AudioManager';
 import type { AssetStore } from '../../engine/assets';
+import { rightlyPlaced } from '../../engine/logic';
 import type { PlacePuzzle } from '../../types/level.schema';
 import { stains } from '../../ui/stains';
 
@@ -19,10 +20,12 @@ export function Place({ puzzle, assets, placed, onPlace, onSolve }: Props) {
     if (slot) move(piece, slot.dataset.place!); else if (at.some((e) => e instanceof HTMLElement && e.dataset.tray)) move(piece, null);
   };
   const check = () => {
-    const right = puzzle.places.filter((s) => placed[s.id] === s.answer).length;
+    const right = rightlyPlaced(puzzle, placed);
     if (right === puzzle.places.length) { setDone(true); setVerdict('Everything fits.'); audio.ui('success'); window.setTimeout(onSolve, 1300); return; }
-    audio.ui('error'); void shake.start({ x: [0, 10, -8, 5, 0], transition: { duration: 0.4 } });
-    setVerdict(puzzle.showScore ? `${right} of ${puzzle.places.length} ${right === 1 ? 'is' : 'are'} right.` : 'Something is not right yet.');
+    if (puzzle.wrongSound) audio.play(assets.resolve(puzzle.wrongSound)); else audio.ui('error');
+    void shake.start({ x: [0, 10, -8, 5, 0], transition: { duration: 0.4 } });
+    const score = puzzle.showScore ? `${right} of ${puzzle.places.length} ${right === 1 ? 'is' : 'are'} right.` : '';
+    setVerdict([puzzle.wrongText, score].filter(Boolean).join(' ') || 'Something is not right yet.');
   };
   const chip = (p: Piece) => (
     <motion.button key={p.id} layout={!done} drag={!done} dragSnapToOrigin dragMomentum={false} whileDrag={{ scale: 1.08, zIndex: 50, pointerEvents: 'none' }} data-piece={p.id} aria-pressed={held === p.id} disabled={done}
@@ -37,7 +40,7 @@ export function Place({ puzzle, assets, placed, onPlace, onSolve }: Props) {
     <div className="glass w-[min(1180px,calc(100vw-130px))] rounded-xl p-5" data-testid="place-puzzle">
       <header className="mb-3 flex items-baseline justify-between gap-6"><h2 className="font-display text-xl font-bold text-ivory">{puzzle.title}</h2>{puzzle.prompt && <p className="text-[13px] text-mist">{puzzle.prompt}</p>}</header>
       <div className={`grid gap-4 ${puzzle.notes.length ? 'grid-cols-[1fr_270px]' : ''}`}>
-        <motion.div animate={shake} className="mx-auto w-full max-w-[calc((100vh-250px)*16/9)]"><Board puzzle={puzzle} assets={assets} render={(s) => {
+        <motion.div animate={shake} className={`mx-auto w-full ${puzzle.pieces.length > 10 ? 'max-w-[calc((100vh-400px)*16/9)]' : 'max-w-[calc((100vh-250px)*16/9)]'}`}><Board puzzle={puzzle} assets={assets} render={(s) => {
           const p = puzzle.pieces.find((x) => x.id === placed[s.id]);
           return (
             <div data-place={s.id} data-holds={p?.id} onClick={() => held && move(held, s.id)} className={`grid min-h-11 min-w-28 place-items-center rounded-lg border-2 border-dashed p-0.5 transition-colors ${p ? 'border-transparent' : held ? 'cursor-pointer border-[#8a4f1c] bg-[#fff0c480]' : 'border-[#8a4f1c99] bg-[#fff0c433]'}`}>
@@ -45,12 +48,14 @@ export function Place({ puzzle, assets, placed, onPlace, onSolve }: Props) {
             </div>
           );
         }} /></motion.div>
-        {puzzle.notes.length > 0 && <aside style={stains(`${puzzle.id}-notes`, false)} className="paper max-h-[calc(100vh-250px)] overflow-y-auto rounded-md px-5 py-4 font-hand text-[18px] leading-[1.25] text-[#40281a]"><ul className="space-y-2.5">{puzzle.notes.map((n, i) => <li key={i}>{n}</li>)}</ul></aside>}
+        {puzzle.notes.length > 0 && <aside style={stains(`${puzzle.id}-notes`, false)} className={`paper ${puzzle.pieces.length > 10 ? 'max-h-[calc(100vh-400px)]' : 'max-h-[calc(100vh-250px)]'} overflow-y-auto rounded-md px-5 py-4 font-hand text-[18px] leading-[1.25] text-[#40281a]`}><ul className="space-y-2.5">{puzzle.notes.map((n, i) => <li key={i}>{n}</li>)}</ul></aside>}
       </div>
-      <footer className="mt-4 flex min-h-12 items-center gap-4">
+      <footer className="mt-3">
+        <p role="status" className={`min-h-6 text-center text-[15px] ${done ? 'text-verdigris' : 'text-brass-lit'}`} data-testid="verdict">{verdict}</p>
+        <div className="mt-1 flex min-h-12 items-center gap-4">
         <div data-tray="yes" className="flex min-h-12 flex-1 flex-wrap items-center gap-2">{waiting.map(chip)}{!waiting.length && !done && <p className="text-[13px] text-mist">Drag a name to move it, or swap two.</p>}</div>
-        <p role="status" className={`text-[15px] ${done ? 'text-verdigris' : 'text-brass-lit'}`} data-testid="verdict">{verdict}</p>
         <button className="btn-brass h-11 px-6" disabled={!full || done} onClick={check}>Check</button>
+        </div>
       </footer>
     </div>
   );

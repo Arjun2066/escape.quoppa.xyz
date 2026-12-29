@@ -139,9 +139,12 @@ export const placeSchema = z.object({
   notes: z.array(z.string().min(1).max(240)).max(12).default([]),
   /** Tell the player how many are right after a wrong check. */
   showScore: z.boolean().default(true),
+  /** What the player is told after a wrong check, and what they hear. */
+  wrongText: z.string().max(200).default(''),
+  wrongSound: asset.optional(),
   /** There may be more pieces than places. */
   pieces: z.array(z.object({ id, label: z.string().min(1).max(40), image: asset.optional() })).min(2).max(16),
-  places: z.array(z.object({ id, label: z.string().max(40).default(''), x: z.number().min(0).max(100), y: z.number().min(0).max(100), answer: id })).min(2).max(16),
+  places: z.array(z.object({ id, label: z.string().max(40).default(''), x: z.number().min(0).max(100), y: z.number().min(0).max(100), answer: id, /** Other pieces that are just as right here. */ accepts: z.array(id).max(16).default([]) })).min(2).max(16),
 });
 export const puzzleSchema = z.discriminatedUnion('type', [keypadSchema, dialSchema, noteSchema, clutterSchema, placeSchema]);
 
@@ -307,7 +310,8 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
       unique(p.places, ['puzzles', pi, 'places'], 'place');
       p.places.forEach((s, i) => {
         if (!p.pieces.some((x) => x.id === s.answer)) bad(['puzzles', pi, 'places', i, 'answer'], `No piece called "${s.answer}"`);
-        else if (p.places.findIndex((x) => x.answer === s.answer) !== i) bad(['puzzles', pi, 'places', i, 'answer'], 'Two places need the same piece');
+        s.accepts.forEach((a) => !p.pieces.some((x) => x.id === a) && bad(['puzzles', pi, 'places', i, 'accepts'], `No piece called "${a}"`));
+        if (p.places.findIndex((x) => x.answer === s.answer) !== i && p.pieces.some((x) => x.id === s.answer)) bad(['puzzles', pi, 'places', i, 'answer'], 'Two places need the same piece');
       });
     }
     if (p.type === 'dial') {
