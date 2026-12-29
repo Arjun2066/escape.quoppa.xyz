@@ -70,6 +70,7 @@ export function Player() {
   if (!level || !view) return null;
   const held = level.items.find((i) => i.id === play.equipped);
   const line = g.dialogue[0];
+  const face = line?.speaker && level.journal.people.find((p) => p.name === line.speaker)?.portrait;
   return (
     <div className="relative h-full overflow-hidden">
       <Stage view={view} play={play} assets={assets} zoom={g.zoom} lantern={g.lantern} equippedIcon={held && assets.resolve(held.icon)} onHotspot={g.clickHotspot} />
@@ -92,8 +93,9 @@ export function Player() {
           })}
           {line && (
             <motion.button key={line.text} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} onClick={g.dismissDialogue} data-testid="dialogue"
-              className="glass pointer-events-auto max-w-2xl rounded-lg px-6 py-3.5 text-center font-note text-[19px] leading-snug text-ivory">
-              {line.speaker && <b className="mr-2 text-brass-lit">{line.speaker}:</b>}{line.text}
+              className={`glass pointer-events-auto flex max-w-2xl items-center gap-4 rounded-lg py-3.5 font-note text-[19px] leading-snug text-ivory ${face ? 'pr-6 pl-4 text-left' : 'px-6 text-center'}`}>
+              {face && <img src={assets.resolve(face)} alt="" className="size-20 shrink-0 rounded-md border border-brass/50 object-cover" />}
+              <span>{line.speaker && <b className="mr-2 text-brass-lit">{line.speaker}:</b>}{line.text}</span>
             </motion.button>
           )}
         </AnimatePresence>

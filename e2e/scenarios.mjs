@@ -239,11 +239,11 @@ export async function journal({ page, shot, expect }) {
     schemaVersion: 1, id: 'boat-house', title: 'The Boat House', startView: 'dock',
     views: [{ id: 'dock', name: 'Dock', layers: [{ id: 'bg', name: 'bg', depth: 'background', src: 'assets/images/dock.svg' }], hotspots: [
       spot('rope', 'Cut rope', 12, [{ type: 'addClue', clueId: 'rope' }]),
-      spot('ferryman', 'Ferryman', 32, [{ type: 'showDialogue', text: 'Nobody crossed tonight.' }, { type: 'addClue', clueId: 'crossed', quiet: true }]),
+      spot('ferryman', 'Ferryman', 32, [{ type: 'showDialogue', speaker: 'Tobias Wren', text: 'Nobody crossed tonight.' }, { type: 'addClue', clueId: 'crossed', quiet: true }]),
       spot('cook', 'Kitchen hatch', 52, [{ type: 'addClue', clueId: 'kitchen' }]),
       { ...spot('boat', 'Rowing boat', 74, []), rules: [{ id: 'a', when: [{ type: 'clueFound', clueId: 'crossed' }], then: [{ type: 'winGame' }] }, { id: 'b', then: [{ type: 'showDialogue', text: 'Not yet.' }] }] }] }],
     journal: {
-      people: [{ id: 'ferryman', name: 'Tobias Wren', role: 'The ferryman', about: 'Has run the crossing for thirty years.' }, { id: 'cook', name: 'Mrs Alder', role: 'The cook', known: false }],
+      people: [{ id: 'ferryman', name: 'Tobias Wren', role: 'The ferryman', portrait: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Crect width='9' height='9' fill='%23456'/%3E%3C/svg%3E", about: 'Has run the crossing for thirty years.' }, { id: 'cook', name: 'Mrs Alder', role: 'The cook', known: false }],
       clues: [{ id: 'rope', title: 'The rope was cut', text: 'A clean cut, not a fray.', personId: 'ferryman' }, { id: 'crossed', title: 'Nobody crossed', text: 'Nobody crossed tonight.', personId: 'ferryman', said: true }, { id: 'kitchen', title: 'Where the cook was', text: long, personId: 'cook', said: true }],
     },
   };
@@ -261,7 +261,8 @@ export async function journal({ page, shot, expect }) {
   await hot(page, 'rope'); await page.getByText('Written in your journal').waitFor(); await shot('toast', 500);
   await page.getByText('Written in your journal').click(); await right.getByText('A clean cut').waitFor(); await shot('clue', 500); await close();
   expect(!(await page.getByTestId('journal-new').count()), 'a clue that has been read is not new');
-  await hot(page, 'ferryman'); await page.getByTestId('dialogue').waitFor(); await page.waitForTimeout(400);
+  await hot(page, 'ferryman'); await page.getByTestId('dialogue').waitFor(); await page.waitForTimeout(400); await shot('speaker');
+  expect((await page.getByTestId('dialogue').locator('img').count()) === 1, 'the face of the person speaking');
   expect(!(await page.getByText('Written in your journal').count()), 'a quiet clue is not announced');
   await page.getByTestId('journal-new').waitFor();
   await page.reload(); await page.getByRole('button', { name: 'The Boat House', exact: true }).click(); await page.getByRole('button', { name: 'Continue', exact: true }).click();

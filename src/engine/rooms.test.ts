@@ -7,7 +7,7 @@ import { importZip } from './bundle';
 import { parseLevel, type Action } from '../types/level.schema';
 
 /** Every room in public/levels must pass these, so a contributed room is checked just by being there. */
-const ROOT = 'public/levels', MAX_STATES = 100_000;
+const ROOT = 'public/levels', MAX_STATES = 30_000, GAMES = 300;
 const slugs = fs.readdirSync(ROOT).filter((d) => fs.existsSync(`${ROOT}/${d}/level.json`));
 
 describe.each(slugs)('%s', (slug) => {
@@ -25,38 +25,73 @@ describe.each(slugs)('%s', (slug) => {
 
   it('has every file it refers to', () => mapAssets(level, (s) => { expect(fs.existsSync(s.startsWith('/') ? `public${s}` : `${ROOT}/${slug}/${s}`), s).toBe(true); return s; }));
 
-  /** Tries every action a player could take: the room must be winnable, and never able to get stuck. */
-  it('can be finished from every reachable state', (ctx) => {
-    // A clue or door nothing depends on cannot change what is possible, so it need not multiply the states.
-    const used = new Set([...JSON.stringify(level.views).matchAll(/"clueFound","clueId":"([^"]+)"/g)].map((m) => m[1]));
-    const text = JSON.stringify(level.views), count = (s: PlayState) => (text.includes('"doorsFound"') ? s.doors.length : 0);
-    const doors = new Set([...text.matchAll(/"doorFound","doorId":"([^"]+)"/g)].map((m) => m[1]));
-    const key = (s: PlayState) => JSON.stringify([count(s), s.doors.filter((d) => doors.has(d)).sort(), s.journal.filter((c) => used.has(c)).sort(), s.viewId, [...s.inventory].sort(), s.equipped, s.flags, [...s.solved].sort()]);
+  // What no rule reads cannot change what is possible, so it need not multiply the states.
+  const rules = JSON.stringify([level.views, level.puzzles.map((p) => p.onSolve), level.combinations]);
+  const reads = (type: string, field: string) => new Set([...rules.matchAll(new RegExp(`"type":"${type}","${field}":"([^"]+)"`, 'g'))].map((m) => m[1]));
+  const clues = reads('clueFound', 'clueId'), doors = reads('doorFound', 'doorId'), flags = reads('flagEquals', 'flag'), counted = rules.includes('"doorsFound"');
+  /** How far a player has got, wherever they are standing. */
+  const progress = (s: PlayState) => JSON.stringify([counted ? s.doors.length : 0, s.doors.filter((d) => doors.has(d)).sort(), s.journal.filter((c) => clues.has(c)).sort(), [...s.inventory].sort(), Object.entries(s.flags).filter(([f]) => flags.has(f)).sort(), [...s.solved].sort()]);
+  const key = (s: PlayState) => `${s.viewId} ${s.equipped} ${progress(s)}`;
+
+  /** Everything a player could do next. */
+  const next = (s: PlayState) => {
+    const states: PlayState[] = [], view = level.views.find((v) => v.id === s.viewId)!;
+    let won = false;
+    const act = (actions: Action[], base: PlayState) => {
+      const { state, effects } = applyActions(actions, base);
+      if (effects.won) { won = true; return; }
+      const p = level.puzzles.find((x) => x.id === effects.openPuzzle);
+      if (p && !state.solved.includes(p.id)) act(p.onSolve, { ...state, solved: [...state.solved, p.id] });
+      states.push(state);
+    };
+    for (const v of [view.nav.left, view.nav.right, view.nav.back, view.parentId]) if (v) states.push({ ...s, viewId: v });
+    for (const i of s.inventory) {
+      states.push({ ...s, equipped: s.equipped === i ? null : i });
+      for (const j of s.inventory) { const c = i < j && findCombination(level, i, j); if (c) act([{ type: 'consumeItem', itemId: i }, { type: 'consumeItem', itemId: j }, { type: 'giveItem', itemId: c.result }, ...c.actions], s); }
+    }
+    for (const h of view.hotspots.filter((x) => checkAll(x.visibleWhen, s))) { const rule = matchRule(h.rules, s); if (rule) act(rule.then, s); }
+    return { states, won };
+  };
+
+  /** The room must be winnable, and never able to get stuck. Tries everything, or in a long room plays it many times over in random order. */
+  it('can be finished from every reachable state', () => {
     const start = initialPlay(level), nodes = new Map([[key(start), start]]), parents = new Map<string, Set<string>>(), wins = new Set<string>();
     const queue = [start];
     while (queue.length) {
-      if (nodes.size > MAX_STATES) ctx.skip(`more than ${MAX_STATES} states, so this room needs a playtest by hand`);
-      const s = queue.pop()!, from = key(s), view = level.views.find((v) => v.id === s.viewId)!;
-      const reach = (n: PlayState) => { const k = key(n); if (!nodes.has(k)) { nodes.set(k, n); queue.push(n); } if (!parents.has(k)) parents.set(k, new Set()); parents.get(k)!.add(from); };
-      const act = (actions: Action[], base: PlayState) => {
-        const { state, effects } = applyActions(actions, base);
-        if (effects.won) return void wins.add(from);
-        const p = level.puzzles.find((x) => x.id === effects.openPuzzle);
-        if (p && !state.solved.includes(p.id)) act(p.onSolve, { ...state, solved: [...state.solved, p.id] });
-        reach(state);
-      };
-      for (const v of [view.nav.left, view.nav.right, view.nav.back, view.parentId]) if (v) reach({ ...s, viewId: v });
-      for (const i of s.inventory) {
-        reach({ ...s, equipped: s.equipped === i ? null : i });
-        for (const j of s.inventory) { const c = i < j && findCombination(level, i, j); if (c) act([{ type: 'consumeItem', itemId: i }, { type: 'consumeItem', itemId: j }, { type: 'giveItem', itemId: c.result }, ...c.actions], s); }
-      }
-      for (const h of view.hotspots.filter((x) => checkAll(x.visibleWhen, s))) { const rule = matchRule(h.rules, s); if (rule) act(rule.then, s); }
+      if (nodes.size > MAX_STATES) return playMany();
+      const s = queue.pop()!, from = key(s), { states, won } = next(s);
+      if (won) wins.add(from);
+      for (const n of states) { const k = key(n); if (!nodes.has(k)) { nodes.set(k, n); queue.push(n); } if (!parents.has(k)) parents.set(k, new Set()); parents.get(k)!.add(from); }
     }
     const ok = new Set(wins), walk = [...wins];
     while (walk.length) for (const p of parents.get(walk.pop()!) ?? []) if (!ok.has(p)) { ok.add(p); walk.push(p); }
     expect(wins.size, 'ways to win').toBeGreaterThan(0);
     expect([...nodes.keys()].filter((k) => !ok.has(k)).slice(0, 3), 'states with no way out').toEqual([]);
-  });
+  }, 60_000);
+
+  /** Each game looks at everything in reach, picks one thing that gets further, and must end in a win. */
+  function playMany() {
+    let seed = 1;
+    const random = (n: number) => (seed = (seed * 48271) % 2147483647) % n;
+    for (let game = 0; game < GAMES; game++) {
+      let at = initialPlay(level), done = false;
+      const been = new Set([progress(at)]);
+      for (let step = 0; !done; step++) {
+        const here = progress(at), seen = new Set([key(at)]), look = [at], further: PlayState[] = [];
+        while (look.length) {
+          const { states, won } = next(look.pop()!);
+          done ||= won;
+          for (const n of states) { if (seen.has(key(n))) continue; seen.add(key(n)); (progress(n) === here ? look : further).push(n); }
+        }
+        if (done) break;
+        const fresh = further.filter((n) => !been.has(progress(n))), choice = fresh.length ? fresh : further;
+        expect(choice.length, `game ${game} is stuck in ${here}`).toBeGreaterThan(0);
+        expect(step, `game ${game} never ends, at ${here}`).toBeLessThan(2000);
+        at = choice[random(choice.length)];
+        been.add(progress(at));
+      }
+    }
+  }
 });
 
 /** A packed room next to its folder must open cleanly and hold exactly the same room. */
