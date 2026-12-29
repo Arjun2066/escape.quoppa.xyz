@@ -1,12 +1,23 @@
 import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { usePhone } from './phone';
 
 /** Centered dialog: traps focus, closes on Escape or a click outside, restores focus afterwards. */
-export function Modal({ label, onClose, children, className = '', bare, closeOnBackdrop = true }: { label: string; onClose?: () => void; children: ReactNode; className?: string; bare?: boolean; closeOnBackdrop?: boolean }) {
+export function Modal({ label, onClose, children, className = '', bare, fit, closeOnBackdrop = true }: { label: string; onClose?: () => void; children: ReactNode; className?: string; bare?: boolean; fit?: boolean; closeOnBackdrop?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
   close.current = onClose;
+  const phone = usePhone(), content = useRef<HTMLDivElement>(null);
+  // Locks have a fixed size, so on a phone they shrink until they fit.
+  useLayoutEffect(() => {
+    const el = content.current;
+    if (!el) return;
+    const size = () => { el.style.zoom = '1'; if (phone) el.style.zoom = String(Math.min(1, (innerWidth - 24) / el.scrollWidth, (innerHeight - 24) / el.offsetHeight)); };
+    size();
+    window.addEventListener('resize', size);
+    return () => window.removeEventListener('resize', size);
+  }, [phone]);
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null;
     ref.current?.focus();
@@ -22,14 +33,15 @@ export function Modal({ label, onClose, children, className = '', bare, closeOnB
     return () => { window.removeEventListener('keydown', key, true); before?.focus?.(); };
   }, []);
   return (
-    <motion.div className="fixed inset-0 z-50 grid place-items-center bg-black/65 p-6 backdrop-blur-[6px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+    <motion.div className="fixed inset-0 z-50 grid place-items-center bg-black/65 p-6 backdrop-blur-[6px] phone:p-2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       onPointerDown={(e) => closeOnBackdrop && e.target === e.currentTarget && onClose?.()}>
       <motion.div ref={ref} tabIndex={-1} role="dialog" aria-modal aria-label={label}
         initial={{ opacity: 0, scale: 0.93, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: 8 }} transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-        className={`relative max-h-full outline-none ${bare ? '' : 'glass rounded-xl'} ${className}`}>
-        {onClose && <button className={bare ? 'glass icon-btn absolute top-0 left-full z-10 ml-3 !text-ivory max-md:top-auto max-md:bottom-full max-md:right-0 max-md:left-auto max-md:mb-2' : 'icon-btn absolute top-3 right-3 z-10'} onClick={onClose} aria-label="Close"><X size={18} /></button>}
-        {children}
+        className={`relative max-h-full outline-none ${bare ? '' : 'glass rounded-xl phone:!max-h-[calc(100dvh-16px)] phone:!max-w-[calc(100vw-16px)] phone:overflow-y-auto'} ${className}`}>
+        {onClose && !(phone && bare) && <button className={bare ? 'glass icon-btn absolute top-0 left-full z-10 ml-3 !text-ivory' : 'icon-btn absolute top-3 right-3 z-10'} onClick={onClose} aria-label="Close"><X size={18} /></button>}
+        {fit ? <div ref={content}>{children}</div> : children}
       </motion.div>
+      {onClose && phone && bare && <button className="glass icon-btn absolute top-2 right-2 z-10 !size-11 !text-ivory" onClick={onClose} aria-label="Close"><X size={20} /></button>}
     </motion.div>
   );
 }

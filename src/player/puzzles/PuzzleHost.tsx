@@ -15,7 +15,7 @@ export function PuzzleHost() {
     <AnimatePresence>
       {p && (
         // Reading a note to the end is what "solves" it, so closing one counts.
-        <Modal key={p.id} label={p.title} bare={p.type !== 'dial'} className={p.type === 'dial' ? 'px-8 py-7' : ''} onClose={p.type === 'note' ? solve : closePuzzle}>
+        <Modal key={p.id} label={p.title} bare={p.type !== 'dial'} fit={p.type === 'dial' || p.type === 'keypad'} className={p.type === 'dial' ? 'px-8 py-7 phone:p-0' : ''} onClose={p.type === 'note' ? solve : closePuzzle}>
           {p.type === 'keypad' && <Keypad puzzle={p} onSolve={solve} />}
           {p.type === 'dial' && <Dial puzzle={p} onSolve={solve} />}
           {p.type === 'note' && <Note puzzle={p} assets={assets} onDone={solve} />}

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { URL_, clickShape, hot, solvePannimoonj, solveStudy } from './lib.mjs';
+import { URL_, clickShape, hot, settle, solvePannimoonj, solveStudy } from './lib.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'quoppa-'));
 const home = async (page) => { await page.goto(URL_); await page.locator('button:text-is("Play"):not(:disabled)').waitFor(); };
@@ -440,6 +440,30 @@ export async function clock({ page, expect }) {
   await page.keyboard.press('Escape'); await page.waitForTimeout(500);
   await page.getByRole('button', { name: 'Hint', exact: true }).click();
   expect((await passes()) === 0, 'the clock stops while a hint is open');
+}
+
+/** The first room from start to finish by touch, then the controls that only phones have. */
+export async function phone({ page, shot, expect }) {
+  await home(page); await shot('hub', 1500);
+  expect(!(await page.getByText('Create New Room').isVisible()), 'the editor is not offered on a phone');
+  await page.getByRole('button', { name: 'Play', exact: true }).tap();
+  await page.getByText('Look around').tap(); await page.getByText('Look around').waitFor({ state: 'detached' });
+  const covered = await page.evaluate(() => {
+    const s = document.querySelector('[data-testid=stage]').getBoundingClientRect();
+    return [...document.querySelectorAll('header, [data-testid=dock]')].some((e) => { const r = e.getBoundingClientRect(); return r.right > s.left + 1 && r.left < s.right - 1 && r.bottom > s.top + 1 && r.top < s.bottom - 1; });
+  });
+  expect(!covered, 'the controls do not cover the scene');
+  await page.getByLabel('More').tap(); await page.getByText('Use the torch').tap(); await shot('torch', 600);
+  await page.getByLabel('More').tap(); await page.getByText('Put the torch away').tap();
+  await hot(page, 'bookshelf'); await page.locator('[data-target="watch"]').waitFor(); await page.waitForTimeout(500);
+  await page.$eval('[data-target="watch"]', (el) => { const f = el.closest('.aspect-video').parentElement, r = el.getBoundingClientRect(); f.scrollLeft += r.x + r.width / 2 - innerWidth / 2; });
+  await settle(page, '[data-target="watch"]');
+  const w = await page.locator('[data-target="watch"]').boundingBox();
+  await page.touchscreen.tap(w.x + w.width / 2, w.y + w.height + 6);
+  await page.locator('[data-target="watch"]').waitFor({ state: 'detached' });
+  await page.getByLabel('Close', { exact: true }).tap();
+  await page.getByLabel('More').tap(); await page.getByText('Start again').tap(); await page.getByRole('button', { name: 'Start again' }).last().tap(); await page.waitForTimeout(600);
+  await solveStudy(page, shot);
 }
 
 /** The welcome must be possible to close on a phone held sideways. */

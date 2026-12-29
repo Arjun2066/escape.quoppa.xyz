@@ -44,7 +44,7 @@ export function Keypad({ puzzle, onSolve }: { puzzle: KeypadPuzzle; onSolve: () 
 
   const color = { idle: '#ffab3d', bad: '#ff5b4a', good: '#7dffa0' }[status];
   return (
-    <motion.div animate={shake} className={`plate plate-${puzzle.finish} rounded-2xl p-6 ${alpha ? 'w-[620px]' : 'w-[340px]'} max-w-full`}>
+    <motion.div animate={shake} className={`plate plate-${puzzle.finish} rounded-2xl p-6 phone:p-4 ${alpha ? 'w-[620px]' : 'w-[340px]'} max-w-full`}>
       {['top-2.5 left-2.5', 'top-2.5 right-2.5', 'bottom-2.5 left-2.5', 'bottom-2.5 right-2.5'].map((c) => <i key={c} className={`screw absolute ${c}`} />)}
       <h2 className="mb-3 text-center font-display text-lg font-bold text-[#2a1905]">{puzzle.title}</h2>
       <div className="flex items-center gap-3 rounded-lg border border-black/60 bg-[#140a03] px-4 py-3 shadow-[inset_0_3px_12px_#000]" aria-live="polite" aria-label={`Code entered: ${code || 'nothing'}`}>
@@ -53,7 +53,7 @@ export function Keypad({ puzzle, onSolve }: { puzzle: KeypadPuzzle; onSolve: () 
           {Array.from({ length: len }, (_, i) => <span key={i}>{code[i] ?? '–'}</span>)}
         </div>
       </div>
-      <div className={`mt-5 grid ${alpha ? 'grid-cols-10 gap-2' : 'grid-cols-3 gap-3'}`}>
+      <div className={`mt-5 grid ${alpha ? 'grid-cols-10 gap-2 phone:gap-1' : 'grid-cols-3 gap-3'}`}>
         {(alpha ? ALNUM : NUM).map((k) => <Key key={k} k={k} small={alpha} onPress={press} />)}
         {alpha && <><Key k="clear" small wide onPress={press} /><Key k="enter" small wide onPress={press} /></>}
       </div>

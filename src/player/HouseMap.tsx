@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { MapPin } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import type { AssetStore } from '../engine/assets';
 import { doorTotal, travelTo } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
@@ -52,23 +52,28 @@ export function Plan({ map, doors, viewId, assets, selected, children }: { map: 
 export function HouseMap() {
   const { level, play, assets, mapOpen, closeMap, navigate } = useGameStore();
   const map = level?.map, here = map?.rooms.find((r) => r.viewIds.includes(play.viewId));
+  const frame = useRef<HTMLDivElement>(null);
+  // Upright on a phone the plan is wider than the screen, so start at the room you are in.
+  useEffect(() => { const el = frame.current; if (mapOpen && el && here) el.scrollLeft = (middle(here.polygon).x / 100) * el.scrollWidth - el.clientWidth / 2; }, [mapOpen, here]);
   const found = map?.doors.filter((d) => play.doors.includes(d.id)) ?? [];
   return (
     <AnimatePresence>
       {mapOpen && map && (
         <Modal key="map" label={map.title} bare onClose={closeMap}>
-          <motion.div className="w-[min(1100px,calc(100vw-130px),calc((100vh-190px)*16/9))]" data-testid="house-map">
-            <header className="mb-3 flex items-end justify-between gap-6 px-1">
-              <div><h2 className="font-display text-2xl font-bold text-ivory">{map.title}</h2>{here && <p className="mt-0.5 flex items-center gap-1.5 text-[13px] text-mist"><MapPin size={14} className="text-brass" />You are in: {here.name}</p>}</div>
+          <motion.div className="w-[min(1100px,calc(100vw-130px),calc((100vh-190px)*16/9))] tall:w-[calc(100vw-16px)] wide:w-[min(calc(100vw-130px),calc((100dvh-96px)*16/9))]" data-testid="house-map">
+            <header className="mb-3 flex items-end justify-between gap-6 px-1 wide:mb-1.5">
+              <div><h2 className="font-display text-2xl font-bold text-ivory phone:text-lg">{map.title}</h2>{here && <p className="mt-0.5 flex items-center gap-1.5 text-[13px] text-mist"><MapPin size={14} className="text-brass" />You are in: {here.name}</p>}</div>
               {map.doors.length > 0 && <p className="text-right text-[13px] text-mist" data-testid="door-count"><b className="font-mono text-xl font-semibold text-brass-lit">{found.length} of {doorTotal(map)}</b> doors found</p>}
             </header>
+            <div ref={frame} className="tall:overflow-x-auto"><div className="tall:w-[760px]">
             <Plan map={map} doors={play.doors} viewId={play.viewId} assets={assets}>
               {map.rooms.map((r) => {
                 const to = travelTo(level, play, r.viewIds), xs = r.polygon.map((p) => p.x), ys = r.polygon.map((p) => p.y), x = Math.min(...xs), y = Math.min(...ys);
                 return to && <button key={r.id} data-travel={r.id} aria-label={`Go to ${r.name}`} title={`Go to ${r.name}`} onClick={() => navigate(to, 'turn')} className="absolute rounded-sm hover:bg-[#c98a2b33] focus-visible:bg-[#c98a2b33]" style={{ left: `${x}%`, top: `${y}%`, width: `${Math.max(...xs) - x}%`, height: `${Math.max(...ys) - y}%` }} />;
               })}
             </Plan>
-            {map.travel && <p className="mt-3 text-center text-[13px] text-mist">Click a room you have been in to go there.</p>}
+            </div></div>
+            {map.travel && <p className="mt-3 text-center text-[13px] text-mist wide:mt-1">Choose a room you have been in to go there.</p>}
             <ul className="sr-only">{found.map((d) => <li key={d.id}>Door {map.doors.indexOf(d) + 1}: {d.name}</li>)}</ul>
           </motion.div>
         </Modal>

@@ -1,17 +1,18 @@
-import { ArrowLeft, Flashlight, Lightbulb, Map as MapIcon, Maximize, NotebookPen, Pencil, Play, RotateCcw, Timer, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, Ellipsis, Flashlight, Lightbulb, Map as MapIcon, Maximize, NotebookPen, Pencil, Play, RotateCcw, Timer, Volume2, VolumeX } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { formatTime, hasJournal } from '../engine/logic';
 import { hasStarted } from '../engine/progress';
 import { audio } from '../audio/AudioManager';
 import { useGameStore } from '../store/useGameStore';
 import { ask } from './Ask';
+import { usePhone } from './phone';
 import { readyToLeave, useLibrary } from '../store/useLibrary';
 
 const SAVE_TEXT = { idle: 'Your changes will be saved as a new room', saving: 'Saving…', saved: 'Saved in this browser', error: 'Could not save. Export a .zip' };
 
 export function TopBar({ children }: { children?: ReactNode }) {
   const g = useGameStore(), saving = useLibrary((s) => s.saving);
-  const [muted, setMuted] = useState(audio.isMuted);
+  const [muted, setMuted] = useState(audio.isMuted), [more, setMore] = useState(false), phone = usePhone();
   const editing = g.mode === 'edit';
   const view = g.level?.views.find((v) => v.id === g.play.viewId);
   const leave = async () => { if (await readyToLeave()) g.exitToHub(); };
@@ -20,6 +21,36 @@ export function TopBar({ children }: { children?: ReactNode }) {
     if (!losing || await ask({ title: 'Start this room again?', body: 'You will lose your place, your things and your time.', confirm: 'Start again', danger: true })) g.reset();
   };
   const mute = () => { audio.unlock(); audio.setMuted(!muted); setMuted(!muted); };
+  const fullScreen = () => void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+  if (phone && !editing) {
+    const main = 'icon-btn !size-11 text-ivory', newClues = g.unread.length > 0;
+    const row = (Icon: typeof Timer, label: string, onClick: () => void) => <button key={label} className="btn-quiet h-11 w-full !justify-start text-[15px]" onClick={() => { setMore(false); onClick(); }}><Icon size={18} className="text-brass" />{label}</button>;
+    return (
+      <header className="absolute z-40 flex items-center tall:inset-x-0 tall:top-0 tall:h-[60px] tall:px-1 wide:top-0 wide:bottom-[56px] wide:left-0 wide:w-[58px] wide:flex-col wide:py-1">
+        <button className={main} onClick={leave} aria-label="Back to all rooms"><ArrowLeft size={20} /></button>
+        <div className="min-w-0 flex-1 leading-tight tall:pr-1 wide:flex-none">
+          <p className="truncate font-display text-[14px] font-bold text-ivory wide:sr-only">{g.level?.title}</p>
+          <p className="flex gap-2 text-xs text-mist"><span className="truncate wide:sr-only">{view?.name}</span>{g.showTimer && <time className="font-mono font-semibold text-ivory tabular-nums wide:text-[11px]" data-testid="timer">{formatTime(g.elapsed)}</time>}</p>
+        </div>
+        {g.level && hasJournal(g.level) && <button className={`${main} relative`} onClick={g.openJournal} aria-label={newClues ? `Journal, ${g.unread.length} new` : 'Journal'}><NotebookPen size={20} />{newClues && <span className="absolute top-1.5 right-1.5 size-3 rounded-full border-2 border-obsidian bg-brass-lit" data-testid="journal-new" />}</button>}
+        {g.level?.map && <button className={main} onClick={g.openMap} aria-label="Map"><MapIcon size={20} /></button>}
+        <button className={`${main} ${g.hintOpen ? '!text-brass-lit' : ''}`} aria-expanded={g.hintOpen} onClick={g.toggleHint} aria-label="Hint"><Lightbulb size={20} /></button>
+        <button className={main} aria-expanded={more} onClick={() => setMore(!more)} aria-label="More"><Ellipsis size={20} /></button>
+        {more && (
+          <>
+            <div className="fixed inset-0" onClick={() => setMore(false)} />
+            <div className="glass absolute top-[58px] right-2 w-56 rounded-xl p-1.5 wide:top-2 wide:right-auto wide:left-[62px]">
+              {row(Flashlight, g.lantern ? 'Put the torch away' : 'Use the torch', g.toggleLantern)}
+              {row(Timer, g.showTimer ? 'Hide timer' : 'Show timer', g.toggleTimer)}
+              {row(muted ? VolumeX : Volume2, muted ? 'Turn sound on' : 'Turn sound off', mute)}
+              {document.fullscreenEnabled && row(Maximize, 'Full screen', fullScreen)}
+              {row(RotateCcw, 'Start again', () => void restart())}
+            </div>
+          </>
+        )}
+      </header>
+    );
+  }
   return (
     <header className={`z-40 grid grid-cols-[1fr_auto_1fr] items-center gap-4 ${editing ? 'h-14 border-b border-line bg-panel px-3' : 'pointer-events-none absolute inset-x-0 top-0 p-3 [&>*]:pointer-events-auto'}`}>
       <div className={`flex w-fit min-w-0 items-center gap-1 ${editing ? '' : 'glass rounded-lg py-1 pr-4 pl-1'}`}>
@@ -49,7 +80,7 @@ export function TopBar({ children }: { children?: ReactNode }) {
         <button className="icon-btn" onClick={restart} aria-label={editing ? 'Reset playtest state' : 'Start again'} title={editing ? 'Reset playtest state' : 'Start again'}><RotateCcw size={17} /></button>
         {!editing && (
           <>
-            <button className="icon-btn" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())} aria-label="Full screen" title="Full screen"><Maximize size={17} /></button>
+            <button className="icon-btn" onClick={fullScreen} aria-label="Full screen" title="Full screen"><Maximize size={17} /></button>
             {g.level && hasJournal(g.level) && <button className="btn relative ml-1 h-9 bg-white/6 hover:bg-white/12" onClick={g.openJournal} aria-label={g.unread.length ? `Journal, ${g.unread.length} new` : 'Journal'}><NotebookPen size={16} />Journal{g.unread.length > 0 && <span className="absolute -top-1 -right-1 size-3 rounded-full border-2 border-obsidian bg-brass-lit" data-testid="journal-new" />}</button>}
             {g.level?.map && <button className="btn ml-1 h-9 bg-white/6 hover:bg-white/12" onClick={g.openMap}><MapIcon size={16} />Map</button>}
             <button className={`btn ml-1 h-9 ${g.hintOpen ? 'bg-brass/25 text-brass-lit' : 'bg-white/6 hover:bg-white/12'}`} aria-expanded={g.hintOpen} onClick={g.toggleHint}><Lightbulb size={16} />Hint</button>

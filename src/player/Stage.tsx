@@ -4,12 +4,15 @@ import type { Hotspot, Layer, View } from '../types/level.schema';
 import { isHotspotActive, resolveLayer, type PlayState } from '../engine/logic';
 import type { AssetStore } from '../engine/assets';
 import { audio } from '../audio/AudioManager';
+import { isTouch, nearest } from '../ui/phone';
 import { Dust } from './Dust';
 import { StageCursor } from './StageCursor';
 
 const DEPTH = { background: 0, midground: 1, foreground: 2 } as const;
 /** The camera overscans slightly so parallax never exposes an edge. */
 const OVERSCAN = 1.045;
+/** How many screens wide the scene is on a phone held upright. */
+const PAN = 2.3;
 
 export interface StageProps {
   view: View;
@@ -21,13 +24,15 @@ export interface StageProps {
   frozen?: boolean;
   /** Fill the container and crop, instead of fitting inside it. For backdrops only. */
   cover?: boolean;
+  /** Make the scene wider than the container and swipe to look around. For phones held upright. */
+  pan?: boolean;
   lantern?: boolean;
   equippedIcon?: string;
   hiddenLayers?: Set<string>;
   children?: ReactNode;
 }
 
-export function useStageBox(cover = false) {
+export function useStageBox(cover = false, pan = false) {
   const ref = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
   useLayoutEffect(() => {
@@ -35,14 +40,14 @@ export function useStageBox(cover = false) {
     if (!el) return;
     const measure = () => {
       const { clientWidth: W, clientHeight: H } = el;
-      const w = (cover ? Math.max : Math.min)(W, (H * 16) / 9);
+      const w = (cover ? Math.max : Math.min)(pan ? W * PAN : W, (H * 16) / 9);
       setBox({ w, h: (w * 9) / 16 });
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [cover]);
+  }, [cover, pan]);
   return { ref, box };
 }
 
@@ -54,8 +59,8 @@ const variants = {
   exit: (z: Zoom) => ({ opacity: 0, x: z.dir === 'pan-left' ? '7%' : z.dir === 'pan-right' ? '-7%' : 0, scale: z.dir === 'in' ? 1.7 : z.dir === 'out' ? 0.88 : 1 }),
 };
 
-export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }, onHotspot, frozen, cover, lantern, equippedIcon, hiddenLayers, children }: StageProps) {
-  const { ref, box } = useStageBox(cover);
+export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }, onHotspot, frozen, cover, pan, lantern, equippedIcon, hiddenLayers, children }: StageProps) {
+  const { ref, box } = useStageBox(cover, pan);
   const px = useMotionValue(0), py = useMotionValue(0);
   const sx = useSpring(px, { stiffness: 60, damping: 18, mass: 0.6 }), sy = useSpring(py, { stiffness: 60, damping: 18, mass: 0.6 });
   const mx = useMotionValue(-999), my = useMotionValue(-999);
@@ -66,6 +71,12 @@ export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }
   // A hotspot can vanish under the pointer (an item gets picked up); drop its cursor too.
   const live = hover && view.hotspots.some((h) => h.id === hover.id && isHotspotActive(h, play)) ? hover : null;
 
+  // Each place opens in the middle, or where you left it.
+  const looked = useRef(new Map<string, number>()), [swiped, setSwiped] = useState(false);
+  useLayoutEffect(() => { const el = ref.current; if (el && pan) el.scrollLeft = looked.current.get(view.id) ?? (box.w - el.clientWidth) / 2; }, [view.id, pan, box.w, ref]);
+  // There is no pointer to follow on a touch screen, so the torch starts in the middle and moves to each tap.
+  useEffect(() => { const el = ref.current; if (el && lantern && isTouch()) { mx.set(el.clientWidth / 2); my.set(el.clientHeight / 2); } }, [lantern, view.id, mx, my, ref]);
+
   const onMove = (e: React.PointerEvent) => {
     const r = ref.current!.getBoundingClientRect();
     mx.set(e.clientX - r.left); my.set(e.clientY - r.top);
@@ -74,9 +85,15 @@ export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }
   const backdrop = view.layers.find((l) => l.depth === 'background') ?? view.layers[0];
 
   return (
-    <div ref={ref} data-testid="stage" onPointerMove={onMove} onPointerLeave={() => { mx.set(-999); px.set(0); py.set(0); }}
-      className={`absolute inset-0 flex items-center justify-center overflow-hidden bg-black select-none ${frozen ? '' : 'stage-cursor'}`}>
-      <img src={assets.picture(resolveLayer(backdrop, play).src)} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-35 blur-3xl" />
+    <div ref={ref} data-testid="stage" onPointerDown={onMove} onPointerMove={onMove} onPointerLeave={(e) => { if (e.pointerType === 'mouse') mx.set(-999); px.set(0); py.set(0); }}
+      onScroll={(e) => { if (!pan) return; const el = e.currentTarget, middle = (el.scrollWidth - el.clientWidth) / 2; looked.current.set(view.id, el.scrollLeft); if (Math.abs(el.scrollLeft - middle) > 24) setSwiped(true); }}
+      onClick={(e) => {
+        if (frozen || !onHotspot || !isTouch() || (e.target as Element).closest('[data-hotspot]')) return;
+        const near = nearest(e.currentTarget.querySelectorAll('[data-hotspot]'), e.clientX, e.clientY, 18);
+        if (near) near.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      }}
+      className={`absolute inset-0 flex items-center bg-black select-none ${pan ? 'overflow-x-auto overflow-y-hidden [scrollbar-width:none]' : 'justify-center overflow-hidden'} ${lantern && !pan ? 'touch-none' : ''} ${frozen ? '' : 'stage-cursor'}`}>
+      {!pan && <img src={assets.picture(resolveLayer(backdrop, play).src)} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-35 blur-3xl" />}
       <div className="relative shrink-0 overflow-hidden" style={{ width: box.w, height: box.h }}>
         <AnimatePresence custom={zoom} initial={false}>
           <motion.div key={view.id} custom={zoom} variants={variants} initial="enter" animate="show" exit="exit" transition={transition}
@@ -86,9 +103,10 @@ export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }
             </div>
           </motion.div>
         </AnimatePresence>
-        <Atmosphere view={view} box={box} mx={mx} my={my} lantern={!!lantern} offset={ref} />
+        <Atmosphere view={view} box={box} mx={mx} my={my} lantern={!!lantern} pan={!!pan} offset={ref} />
         {children}
       </div>
+      {pan && !swiped && box.w > 0 && <p className="glass pointer-events-none fixed bottom-[104px] left-1/2 z-20 -translate-x-1/2 rounded-full px-4 py-2 text-[13px] whitespace-nowrap text-ivory">Swipe to see more</p>}
       {!frozen && <StageCursor x={mx} y={my} hotspot={live} itemIcon={equippedIcon} />}
     </div>
   );
@@ -153,12 +171,12 @@ function LayerImage({ layer, play, assets }: { layer: Layer; play: PlayState; as
   );
 }
 
-function Atmosphere({ view, box, mx, my, lantern, offset }: { view: View; box: { w: number; h: number }; mx: MotionValue<number>; my: MotionValue<number>; lantern: boolean; offset: React.RefObject<HTMLDivElement | null> }) {
+function Atmosphere({ view, box, mx, my, lantern, pan, offset }: { view: View; box: { w: number; h: number }; mx: MotionValue<number>; my: MotionValue<number>; lantern: boolean; pan: boolean; offset: React.RefObject<HTMLDivElement | null> }) {
   const { vignette, warmth, dust } = view.lighting;
   const r = box.w * 0.17;
   const mask = useTransform([mx, my], ([x, y]: number[]) => {
     const el = offset.current;
-    const ox = el ? (el.clientWidth - box.w) / 2 : 0, oy = el ? (el.clientHeight - box.h) / 2 : 0;
+    const ox = !el ? 0 : pan ? -el.scrollLeft : (el.clientWidth - box.w) / 2, oy = el ? (el.clientHeight - box.h) / 2 : 0;
     return `radial-gradient(circle at ${x - ox}px ${y - oy}px, rgba(255,170,70,.10) 0, rgba(20,10,2,.12) ${r * 0.5}px, rgba(3,4,8,.955) ${r * 1.55}px)`;
   });
   return (

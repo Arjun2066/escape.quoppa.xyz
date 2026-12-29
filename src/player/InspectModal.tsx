@@ -12,9 +12,9 @@ export function InspectModal() {
   return (
     <AnimatePresence>
       {item && (
-        <Modal key={item.id} label={item.name} onClose={() => inspect(null)} className="grid w-[820px] max-w-full overflow-hidden md:grid-cols-[1.1fr_1fr]">
+        <Modal key={item.id} label={item.name} onClose={() => inspect(null)} className="grid w-[820px] max-w-full overflow-hidden md:grid-cols-[1.1fr_1fr] wide:grid-cols-[1fr_1.3fr]">
           <Turntable item={item} assets={assets} />
-          <div className="flex flex-col p-7">
+          <div className="flex flex-col p-7 phone:p-5">
             <h2 className="pr-8 font-display text-2xl font-bold text-ivory">{item.name}</h2>
             <p className="mt-2 text-[15px] text-ivory/90">{item.description}</p>
             {item.lore && <p className="mt-4 border-t border-line pt-4 font-note text-[17px] leading-relaxed text-mist">{item.lore}</p>}
@@ -54,7 +54,7 @@ function Turntable({ item, assets }: { item: Item; assets: AssetStore }) {
   const f = spin ? ((frame % spin.frames) + spin.frames) % spin.frames : 0;
   const rows = spin ? Math.ceil(spin.frames / spin.columns) : 1;
   return (
-    <div className="relative grid aspect-square cursor-grab touch-none place-items-center bg-[radial-gradient(circle_at_50%_42%,#3b2a14,#12100f_68%)] active:cursor-grabbing"
+    <div className="relative grid aspect-square cursor-grab touch-none tall:aspect-[5/4] wide:sticky wide:top-0 wide:self-start place-items-center bg-[radial-gradient(circle_at_50%_42%,#3b2a14,#12100f_68%)] active:cursor-grabbing"
       onPointerDown={(e) => { drag.current = e.clientX; e.currentTarget.setPointerCapture(e.pointerId); }}
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();

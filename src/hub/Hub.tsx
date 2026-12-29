@@ -118,12 +118,12 @@ export function Hub() {
 
         {room && (
           <motion.section key={room.key} className="max-w-[860px]" initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35 }}>
-            <h1 className="line-clamp-2 font-display text-[clamp(34px,min(5vw,9.4vh),80px)] leading-[1.06] font-bold [overflow-wrap:anywhere] text-ivory [text-shadow:0_4px_40px_#000]">{room.title}</h1>
+            <h1 className="line-clamp-2 tall:line-clamp-3 font-display text-[clamp(34px,min(5vw,9.4vh),80px)] leading-[1.06] font-bold [overflow-wrap:anywhere] text-ivory [text-shadow:0_4px_40px_#000]">{room.title}</h1>
             {room.description && <p className="mt-4 line-clamp-4 max-w-[500px] font-note text-[clamp(17px,1.3vw,22px)] leading-[1.45] text-ivory/85">{room.description}</p>}
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button className="btn-brass h-12 px-7 text-[15px]" disabled={!ready || inserting} onClick={() => enter('play')}><Play size={17} fill="currentColor" />{place ? 'Continue' : 'Play'}</button>
               {place && <button className="btn h-12 border border-ivory/20 bg-black/35 px-5 text-[15px] backdrop-blur hover:border-brass hover:text-brass-lit" disabled={inserting} onClick={startAgain}><RotateCcw size={16} />Start again</button>}
-              <button className="btn h-12 border border-ivory/20 bg-black/35 px-5 text-[15px] backdrop-blur hover:border-brass hover:text-brass-lit" disabled={!ready || inserting} onClick={() => enter('edit')}>{room.kind === 'built-in' ? "See how it's built" : <><Pencil size={16} />Edit</>}</button>
+              <button className="btn h-12 border border-ivory/20 bg-black/35 px-5 text-[15px] backdrop-blur hover:border-brass hover:text-brass-lit phone:hidden" disabled={!ready || inserting} onClick={() => enter('edit')}>{room.kind === 'built-in' ? "See how it's built" : <><Pencil size={16} />Edit</>}</button>
               {room.kind !== 'built-in' && <button className="icon-btn !size-12 border border-ivory/20 bg-black/35 hover:!text-[#e58b84]" aria-label="Delete room" title="Delete room" disabled={inserting} onClick={discard}><Trash2 size={17} /></button>}
               {room.kind === 'built-in' && <button className="btn h-12 border border-ivory/20 bg-black/35 px-5 text-[15px] backdrop-blur hover:border-brass hover:text-brass-lit" disabled={inserting} onClick={() => void copyLink(room.key)}>{copied === room.key ? <Check size={16} /> : <Link size={16} />}<span aria-live="polite">{copied === room.key ? 'Link copied' : 'Copy link'}</span></button>}
               <span className="ml-2 text-ivory/70">{place ? `${chapter ? `Chapter ${chapter}, ` : ''}${formatTime(place.elapsed)} played so far` : `About ${room.minutes} minutes, ${room.difficulty}`}</span>

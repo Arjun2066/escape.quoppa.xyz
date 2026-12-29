@@ -50,21 +50,21 @@ export function Scorecard() {
     <AnimatePresence>
       {won && (
         <Modal label="You escaped" closeOnBackdrop={false} className="w-[620px] max-w-full overflow-hidden">
-          <div className="relative h-56 overflow-hidden" data-testid="victory">
+          <div className="relative h-56 overflow-hidden phone:h-36" data-testid="victory">
             {cover && <motion.img src={assets.resolve(cover)} alt="" initial={{ scale: 1.25 }} animate={{ scale: 1.02 }} transition={{ duration: 5, ease: 'easeOut' }} className="size-full object-cover" />}
             <div className="absolute inset-0 bg-linear-to-t from-[#0f1117] to-transparent" />
             <div className="absolute inset-x-8 bottom-4">
-              <h2 className="font-display text-4xl font-bold text-ivory">{level.victory.title}</h2>
+              <h2 className="font-display text-4xl font-bold text-ivory phone:text-2xl">{level.victory.title}</h2>
               <p className="mt-1 font-display text-lg text-brass-lit">{rank}</p>
             </div>
           </div>
-          <div className="px-8 pt-4 pb-8">
+          <div className="px-8 pt-4 pb-8 phone:px-4 phone:pb-4">
             {level.victory.text && <p className="text-[15px] text-ivory/85">{level.victory.text}</p>}
             {more && <p className="mt-3 text-[13px] text-mist">Your place is saved, so you can go on from here when the next chapter arrives.</p>}
             <dl className="mt-6 grid auto-cols-fr grid-flow-col divide-x divide-line rounded-lg border border-line bg-obsidian/60">
               {stats.map(([k, v], i) => (
-                <motion.div key={k} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + i * 0.2 }} className="flex flex-col-reverse px-4 py-4">
-                  <dt className="text-[13px] text-mist">{k}</dt><dd className={`font-mono ${stats.length > 3 ? 'text-xl' : 'text-2xl'} whitespace-nowrap font-semibold text-ivory`}>{v}</dd>
+                <motion.div key={k} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + i * 0.2 }} className="flex flex-col-reverse px-4 py-4 phone:px-2 phone:py-3">
+                  <dt className="text-[13px] text-mist">{k}</dt><dd className={`font-mono ${stats.length > 3 ? 'text-xl phone:text-[15px]' : 'text-2xl phone:text-lg'} whitespace-nowrap font-semibold text-ivory`}>{v}</dd>
                 </motion.div>
               ))}
             </dl>

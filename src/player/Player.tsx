@@ -5,6 +5,7 @@ import { audio } from '../audio/AudioManager';
 import { doorTotal, hasJournal } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import { Modal } from '../ui/Modal';
+import { usePhone, useTall } from '../ui/phone';
 import { TopBar } from '../ui/TopBar';
 import { ChapterCard } from './ChapterCard';
 import { HintPanel } from './HintPanel';
@@ -19,6 +20,7 @@ import { Stage } from './Stage';
 export function Player() {
   const g = useGameStore();
   const { level, assets, play } = g;
+  const phone = usePhone(), tall = useTall();
   const view = level?.views.find((v) => v.id === play.viewId) ?? level?.views[0];
 
   // Decode every room image up front so turning around never flashes black.
@@ -26,7 +28,7 @@ export function Player() {
   useEffect(() => {
     if (!level) return;
     const layers = level.views.flatMap((v) => v.layers.flatMap((l) => [l.src, ...l.states.map((s) => s.src ?? '')])).filter(Boolean), srcs = new Set<string>();
-    level.puzzles.forEach((p) => (p.type === 'clutter' || p.type === 'place') && srcs.add(p.image ?? ''));
+    level.puzzles.forEach((p) => { if (p.type === 'clutter' && p.image) layers.push(p.image); if (p.type === 'place') srcs.add(p.image ?? ''); });
     level.items.forEach((i) => { srcs.add(i.icon); if (i.spin) srcs.add(i.spin.src); });
     level.journal.people.forEach((p) => srcs.add(p.portrait ?? ''));
     srcs.add(level.map?.image ?? '');
@@ -71,30 +73,36 @@ export function Player() {
   const held = level.items.find((i) => i.id === play.equipped);
   const line = g.dialogue[0];
   const face = line?.speaker && level.journal.people.find((p) => p.name === line.speaker)?.portrait;
+  const toasts = g.toasts.map((t) => {
+    if (t.kind === 'item') return <ItemToast key={t.id} id={t.id} itemId={t.of} />;
+    if (t.kind === 'clue') return <NoteToast key={t.id} id={t.id} icon={<NotebookPen size={22} />} title={level.journal.clues.find((c) => c.id === t.of)?.title ?? ''} text="Written in your journal. Open it to read." onClick={g.openJournal} />;
+    const map = level.map!, n = map.doors.findIndex((d) => d.id === t.of);
+    return <NoteToast key={t.id} id={t.id} icon={<DoorOpen size={22} />} title={`Door ${n + 1}: ${map.doors[n]?.name ?? ''}`} text={`Marked on the map, ${play.doors.length} of ${doorTotal(map)} found.`} onClick={g.openMap} />;
+  });
   return (
     <div className="relative h-full overflow-hidden">
-      <Stage view={view} play={play} assets={assets} zoom={g.zoom} lantern={g.lantern} equippedIcon={held && assets.resolve(held.icon)} onHotspot={g.clickHotspot} />
+      {/* On a phone the scene sits between the controls, so nothing covers it. */}
+      <div className="absolute inset-0 wide:right-[66px] wide:left-[58px] tall:top-[60px] tall:bottom-[82px]">
+      <Stage pan={tall} view={view} play={play} assets={assets} zoom={g.zoom} lantern={g.lantern} equippedIcon={held && assets.resolve(held.icon)} onHotspot={g.clickHotspot} />
+      </div>
       <TopBar />
       {view.nav.left && <Arrow side="left" label={nameOf(view.nav.left)!} onClick={() => g.navigate(view.nav.left!, 'pan-left')} />}
       {view.nav.right && <Arrow side="right" label={nameOf(view.nav.right)!} onClick={() => g.navigate(view.nav.right!, 'pan-right')} />}
       <AnimatePresence>
         {back && (
           <motion.button key={back} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} onClick={() => g.navigate(back, 'out')} data-testid="step-back"
-            className="glass btn absolute bottom-4 left-4 z-30 h-11 px-4 hover:text-brass-lit"><Undo2 size={16} />Step back<span className="text-mist">to {nameOf(back)}</span></motion.button>
+            className="glass btn absolute bottom-4 left-4 z-30 h-11 px-4 hover:text-brass-lit wide:bottom-2 wide:left-[7px] wide:w-11 wide:px-0 tall:top-[66px] tall:bottom-auto tall:left-2"><Undo2 size={16} /><span className="wide:sr-only">Step back</span><span className="text-mist wide:sr-only">to {nameOf(back)}</span></motion.button>
         )}
       </AnimatePresence>
-      <div className="pointer-events-none absolute inset-x-0 bottom-[100px] z-30 flex flex-col items-center gap-3 px-6" aria-live="polite">
+      {/* On a phone news arrives at the top, clear of the floor and of what people say. */}
+      {phone && <div className="pointer-events-none absolute inset-x-0 z-30 flex flex-col items-center gap-2 px-2 wide:top-2 wide:right-[66px] wide:left-[58px] tall:top-[118px]" aria-live="polite"><AnimatePresence mode="popLayout">{toasts}</AnimatePresence></div>}
+      <div className="pointer-events-none absolute inset-x-0 bottom-[100px] z-30 flex flex-col items-center gap-3 px-6 wide:right-[66px] wide:bottom-2 wide:left-[58px] wide:gap-2 wide:px-3 tall:bottom-[90px] tall:px-2" aria-live="polite">
         <AnimatePresence mode="popLayout">
-          {g.toasts.map((t) => {
-            if (t.kind === 'item') return <ItemToast key={t.id} id={t.id} itemId={t.of} />;
-            if (t.kind === 'clue') return <NoteToast key={t.id} id={t.id} icon={<NotebookPen size={22} />} title={level.journal.clues.find((c) => c.id === t.of)?.title ?? ''} text="Written in your journal. Click to read." onClick={g.openJournal} />;
-            const map = level.map!, n = map.doors.findIndex((d) => d.id === t.of);
-            return <NoteToast key={t.id} id={t.id} icon={<DoorOpen size={22} />} title={`Door ${n + 1}: ${map.doors[n]?.name ?? ''}`} text={`Marked on the map, ${play.doors.length} of ${doorTotal(map)} found.`} onClick={g.openMap} />;
-          })}
+          {!phone && toasts}
           {line && (
             <motion.button key={line.text} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} onClick={g.dismissDialogue} data-testid="dialogue"
-              className={`glass pointer-events-auto flex max-w-2xl items-center gap-4 rounded-lg py-3.5 font-note text-[19px] leading-snug text-ivory ${face ? 'pr-6 pl-4 text-left' : 'px-6 text-center'}`}>
-              {face && <img src={assets.resolve(face)} alt="" className="size-20 shrink-0 rounded-md border border-brass/50 object-cover" />}
+              className={`glass pointer-events-auto flex max-w-2xl items-center gap-4 rounded-lg py-3.5 font-note text-[19px] leading-snug text-ivory phone:gap-3 phone:py-2.5 phone:text-[17px] ${face ? 'pr-6 pl-4 text-left' : 'px-6 text-center'}`}>
+              {face && <img src={assets.resolve(face)} alt="" className="size-20 phone:size-14 shrink-0 rounded-md border border-brass/50 object-cover" />}
               <span>{line.speaker && <b className="mr-2 text-brass-lit">{line.speaker}:</b>}{line.text}</span>
             </motion.button>
           )}
@@ -125,8 +133,8 @@ function Arrow({ side, label, onClick }: { side: 'left' | 'right'; label: string
   const Icon = side === 'left' ? ChevronLeft : ChevronRight;
   return (
     <button onClick={onClick} aria-label={`Go to ${label}`} data-testid={`nav-${side}`}
-      className={`group absolute top-1/2 z-30 -translate-y-1/2 ${side === 'left' ? 'left-3' : 'right-3'}`}>
-      <span className="glass grid h-16 w-11 place-items-center rounded-lg text-ivory transition-colors group-hover:text-brass-lit"><Icon size={24} /></span>
+      className={`group absolute top-1/2 z-30 -translate-y-1/2 ${side === 'left' ? 'left-3 tall:left-1 wide:left-[62px]' : 'right-3 tall:right-1 wide:right-[70px]'}`}>
+      <span className="glass grid h-16 w-11 place-items-center rounded-lg text-ivory wide:h-14 wide:w-9 transition-colors group-hover:text-brass-lit"><Icon size={24} /></span>
       {/* Out of the layout, so the hidden label never blocks hotspots beside the arrow. */}
       <span className={`glass pointer-events-none absolute top-1/2 -translate-y-1/2 rounded-md px-2.5 py-1 text-[13px] whitespace-nowrap opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 ${side === 'left' ? 'left-full ml-2' : 'right-full mr-2'}`}>{label}</span>
     </button>
@@ -135,6 +143,7 @@ function Arrow({ side, label, onClick }: { side: 'left' | 'right'; label: string
 
 // popLayout measures its children, so the toast has to forward its ref.
 const ItemToast = forwardRef<HTMLButtonElement, { id: number; itemId: string }>(function ItemToast({ id, itemId }, ref) {
+  const phone = usePhone();
   const { level, assets, dismissToast, inspect } = useGameStore();
   const item = level?.items.find((i) => i.id === itemId);
   useEffect(() => { const t = window.setTimeout(() => dismissToast(id), 3200); return () => clearTimeout(t); }, [id, dismissToast]);
@@ -143,7 +152,7 @@ const ItemToast = forwardRef<HTMLButtonElement, { id: number; itemId: string }>(
     <motion.button ref={ref} layout initial={{ opacity: 0, scale: 0.7, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.5, y: 80 }} transition={{ type: 'spring', stiffness: 300, damping: 24 }}
       onClick={() => { dismissToast(id); inspect(itemId); }} className="glass pointer-events-auto flex items-center gap-3 rounded-xl py-2 pr-5 pl-2 text-left">
       <img src={assets.resolve(item.icon)} alt="" className="size-12" />
-      <span><b className="block font-display text-[15px] text-brass-lit">{item.name}</b><span className="text-[13px] text-mist">Added to your things. Click to inspect.</span></span>
+      <span><b className="block font-display text-[15px] text-brass-lit">{item.name}</b><span className="text-[13px] text-mist">Added to your things. {phone ? 'Tap' : 'Click'} to inspect.</span></span>
     </motion.button>
   );
 });

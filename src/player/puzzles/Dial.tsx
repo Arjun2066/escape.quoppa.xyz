@@ -23,10 +23,10 @@ export function Dial({ puzzle, onSolve }: { puzzle: DialPuzzle; onSolve: () => v
     } else { audio.ui('error'); void shake.start({ x: [0, 14, -10, 6, 0], transition: { duration: 0.4 } }); }
   };
   return (
-    <div className="flex flex-col items-center px-4 py-2">
+    <div className="flex flex-col items-center px-4 py-2 phone:py-4">
       <h2 className="font-display text-2xl font-bold text-ivory">{puzzle.title}</h2>
       {puzzle.prompt && <p className="mt-1 max-w-md text-center text-mist">{puzzle.prompt}</p>}
-      <motion.div animate={shake} className="mt-7 flex items-center">
+      <motion.div animate={shake} className="mt-7 flex items-center phone:mt-3">
         <motion.div animate={{ x: open ? -46 : 0 }} transition={{ type: 'spring', stiffness: 90, damping: 14 }}><Cap /></motion.div>
         <div className="relative z-10 flex">
           {puzzle.rings.map((ring, i) => <Ring key={i} index={i} ring={ring} step={steps[i]} onTurn={(by) => turn(i, by)} lit={open} />)}
@@ -34,8 +34,8 @@ export function Dial({ puzzle, onSolve }: { puzzle: DialPuzzle; onSolve: () => v
         </div>
         <motion.div animate={{ x: open ? 46 : 0 }} transition={{ type: 'spring', stiffness: 90, damping: 14 }}><Cap flip /></motion.div>
       </motion.div>
-      <button className="btn-brass mt-7 h-11 px-6 text-sm" onClick={pull} disabled={open}>{open ? 'It slides apart' : 'Pull the cylinder'}</button>
-      <p className="mt-3 text-[13px] text-mist">Drag or scroll a ring to turn it. Line the symbols up between the two bars.</p>
+      <button className="btn-brass mt-7 h-11 px-6 text-sm phone:mt-3" onClick={pull} disabled={open}>{open ? 'It slides apart' : 'Pull the cylinder'}</button>
+      <p className="mt-3 text-[13px] text-mist wide:hidden">Drag or scroll a ring to turn it. Line the symbols up between the two bars.</p>
     </div>
   );
 }
@@ -85,7 +85,7 @@ function Face({ i, ang, radius, symbol, lit, rot }: { i: number; ang: number; ra
 
 function Cap({ flip }: { flip?: boolean }) {
   return (
-    <div className={`flex items-center ${flip ? 'flex-row-reverse' : ''}`}>
+    <div className={`flex items-center tall:hidden ${flip ? 'flex-row-reverse' : ''}`}>
       <i className="brass-tube h-12 w-4 rounded-l-full" /><i className="brass-tube h-40 w-5 rounded-sm" /><i className="brass-tube h-[190px] w-12 opacity-90 brightness-75" /><i className="brass-tube h-[236px] w-5 rounded-sm" />
     </div>
   );

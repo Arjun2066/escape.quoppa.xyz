@@ -5,9 +5,16 @@ export const URL_ = process.env.APP_URL ?? 'http://localhost:5199/';
 export const SHOTS = new URL('./shots/', import.meta.url).pathname;
 fs.mkdirSync(SHOTS, { recursive: true });
 
+const isPhone = (w, h) => Math.min(w, h) <= 500;
+export const onPhone = (page) => { const { width, height } = page.viewportSize(); return isPhone(width, height); };
+
 export async function open(name, { width = 1920, height = 1080 } = {}) {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : []), '--enable-gpu', '--ignore-gpu-blocklist'] });
-  const ctx = await browser.newContext({ viewport: { width, height }, acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
+  // Chrome now and then hangs while starting, so do not wait long, and try once more.
+  const start = () => chromium.launch({ timeout: 20_000, channel: 'chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : []), '--enable-gpu', '--ignore-gpu-blocklist'] });
+  const browser = await start().catch(start);
+  // Sizes this small are opened as a real phone, with touch and no mouse.
+  const phone = isPhone(width, height);
+  const ctx = await browser.newContext({ viewport: { width, height }, ...(phone && { screen: { width, height }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }), acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
   const page = await ctx.newPage();
   const problems = [];
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') problems.push(`${m.type()}: ${m.text()}`); });
@@ -36,6 +43,8 @@ export async function settle(page, selector) {
 export async function clickShape(page, selector) {
   await page.waitForSelector(selector, { state: 'attached' });
   await settle(page, selector);
+  // Upright on a phone the scene is wider than the screen: swipe until the shape is in the middle.
+  if (onPhone(page)) { await page.$eval(selector, (el) => { const r = el.getBoundingClientRect(); for (let p = el.parentElement; p; p = p.parentElement) if (p.scrollWidth > p.clientWidth && getComputedStyle(p).overflowX === 'auto') { p.scrollLeft += r.x + r.width / 2 - innerWidth / 2; break; } }); await settle(page, selector); }
   const pt = await page.$eval(selector, (el) => {
     const svg = el.ownerSVGElement, m = el.getScreenCTM(), pts = [...el.points];
     const at = (x, y) => { const p = svg.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(m); };
@@ -48,11 +57,22 @@ export async function clickShape(page, selector) {
     return null;
   });
   if (!pt) throw new Error(`${selector} is covered by something else`);
+  if (onPhone(page)) return page.touchscreen.tap(pt.x, pt.y);
   await page.mouse.move(pt.x, pt.y, { steps: 4 });
   await settle(page, selector); // parallax follows the pointer
   await page.mouse.click(pt.x, pt.y);
 }
 export const hot = (page, id) => clickShape(page, `[data-hotspot="${id}"]`);
+
+/** Join two things: drag one onto the other, or on a phone tap one and then the other. */
+export async function join(page, one, other) {
+  const [a, b] = [one, other].map((id) => page.locator(`[data-item="${id}"]`));
+  if (onPhone(page)) { await a.locator('button').first().tap(); await b.locator('button').first().tap(); return; }
+  await settle(page, `[data-item="${one}"]`); await settle(page, `[data-item="${other}"]`);
+  const p = await a.boundingBox(), q = await b.boundingBox();
+  await page.mouse.move(p.x + 30, p.y + 35); await page.mouse.down();
+  await page.mouse.move(p.x + 50, p.y + 30, { steps: 5 }); await page.mouse.move(q.x + 30, q.y + 32, { steps: 10 }); await page.mouse.up();
+}
 
 /** The full solution, using only what a player can do. */
 export async function solveStudy(page, shot = async () => {}) {
@@ -74,10 +94,7 @@ export async function solveStudy(page, shot = async () => {}) {
   await shot('bench', 900);
   await hot(page, 'steel-bit');
   await page.locator('[data-item="steel-bit"]').waitFor();
-  await settle(page, '[data-item="brass-bow"]'); await settle(page, '[data-item="steel-bit"]');
-  const a = await page.locator('[data-item="brass-bow"]').boundingBox(), b = await page.locator('[data-item="steel-bit"]').boundingBox();
-  await page.mouse.move(a.x + 30, a.y + 35); await page.mouse.down();
-  await page.mouse.move(a.x + 50, a.y + 30, { steps: 5 }); await page.mouse.move(b.x + 30, b.y + 32, { steps: 10 }); await page.mouse.up();
+  await join(page, 'brass-bow', 'steel-bit');
   await page.locator('[data-item="winding-key"]').waitFor();
   await page.getByTestId('step-back').click();
   await shot('workshop', 900);
@@ -94,8 +111,8 @@ export async function solveStudy(page, shot = async () => {}) {
   await page.getByText('Pull the cylinder').click();
   await page.locator('[data-item="cipher-slip"]').waitFor();
   await page.waitForTimeout(500);
-  await page.locator('[data-item="cipher-slip"]').hover();
-  await page.getByLabel('Inspect Slip of paper').click();
+  if (onPhone(page)) await page.getByLabel('Hold Slip of paper').tap(); else await page.locator('[data-item="cipher-slip"]').hover();
+  await page.locator('[aria-label="Inspect Slip of paper"]:visible').click();
   await shot('inspect', 700);
   await page.keyboard.press('Escape');
   await page.waitForTimeout(400);

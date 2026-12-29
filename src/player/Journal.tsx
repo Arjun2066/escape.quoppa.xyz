@@ -29,15 +29,15 @@ function Notebook() {
   const row = (on: boolean) => `flex w-full items-center gap-3 rounded px-3 py-1.5 text-left text-[20px] leading-tight transition-colors ${on ? 'bg-[#8a4f1c]/20 text-[#2b160a]' : 'text-[#5a3a22] hover:bg-[#8a4f1c]/10'}`;
 
   return (
-    <div className="w-[min(1000px,calc(100vw-130px))]" data-testid="journal">
-      <div className="flex gap-1 pl-8" role="tablist" aria-label="Journal pages">
+    <div className="w-[min(1000px,calc(100vw-130px))] tall:w-[calc(100vw-16px)]" data-testid="journal">
+      <div className="flex gap-1 pl-8 phone:pl-3" role="tablist" aria-label="Journal pages">
         {([['clues', 'Clues'], ['people', 'People']] as const).map(([t, label]) => (
           <button key={t} role="tab" aria-selected={tab === t} onClick={() => tab !== t && turn(() => setTab(t))}
             className={`rounded-t-lg px-6 pt-2 pb-1.5 font-hand text-[20px] text-[#3b2110] ${tab === t ? 'bg-[#ecd9ae]' : 'bg-[#b39461] hover:bg-[#c9ac78]'}`}>{label}</button>
         ))}
       </div>
-      <div className="grid h-[min(600px,calc(100vh-170px))] grid-cols-[2fr_3fr] font-hand text-[#40281a]">
-        <section style={stains(tab, false)} className="paper min-h-0 overflow-y-auto rounded-l-md px-6 py-7" aria-label={tab === 'clues' ? 'Clues found' : 'People you know about'}>
+      <div className="grid h-[min(600px,calc(100vh-170px))] grid-cols-[2fr_3fr] font-hand wide:h-[calc(100dvh-60px)] tall:h-[calc(100dvh-130px)] tall:grid-cols-1 tall:grid-rows-[2fr_3fr] text-[#40281a]">
+        <section style={stains(tab, false)} className="paper min-h-0 overflow-y-auto rounded-l-md px-6 py-7 phone:px-3 phone:py-4" aria-label={tab === 'clues' ? 'Clues found' : 'People you know about'}>
           <ul ref={list} className="space-y-0.5">
             {tab === 'clues' ? clues.map((c) => (
               <li key={c.id}><button aria-current={c.id === clueId} data-clue={c.id} className={row(c.id === clueId)} onClick={() => openClue(c.id)}>
@@ -51,7 +51,7 @@ function Notebook() {
         </section>
         <AnimatePresence mode="wait" initial={false}>
           <motion.section key={tab === 'clues' ? clueId : `p-${personId}`} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} exit={{ opacity: 0.4 }} transition={{ duration: 0.12 }}
-            style={stains(String(tab === 'clues' ? clueId : personId))} className="paper min-h-0 overflow-y-auto rounded-r-md px-11 py-9" aria-live="polite" data-testid="journal-page">
+            style={stains(String(tab === 'clues' ? clueId : personId))} className="paper min-h-0 overflow-y-auto rounded-r-md px-11 py-9 phone:px-6 phone:py-5" aria-live="polite" data-testid="journal-page">
             {tab === 'clues' && clue && <CluePage clue={clue} by={who(clue.personId)} image={clue.image && assets.resolve(clue.image)} />}
             {tab === 'people' && person && <PersonPage person={person} src={person.portrait && assets.resolve(person.portrait)} clues={clues.filter((c) => c.personId === person.id)} onClue={openClue} />}
           </motion.section>
