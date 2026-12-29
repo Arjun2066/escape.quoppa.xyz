@@ -19,12 +19,13 @@ export function Scorecard() {
   const solved = puzzles.filter((p) => play.solved.includes(p.id)).length;
   const hints = Object.keys(hintsUsed).length, answers = Object.values(hintsUsed).filter((v) => v === 2).length;
   const par = level.estimatedMinutes * 60_000;
-  const rank = hints === 0 && elapsed <= par ? 'Master escapist' : answers === 0 && elapsed <= par * 1.5 ? 'Keen observer' : 'Free at last';
+  const more = level.victory.toBeContinued;
+  const rank = more ? (level.chapters.length ? `End of chapter ${Math.max(1, level.chapters.findIndex((c) => c.id === play.chapter) + 1)}` : 'More to come') : hints === 0 && elapsed <= par ? 'Master escapist' : answers === 0 && elapsed <= par * 1.5 ? 'Keen observer' : 'Free at last';
   const stats: [string, string][] = [['Time', formatTime(elapsed)], ['Hints', String(hints)], ['Puzzles', `${solved} of ${puzzles.length}`]];
   if (level.map?.doors.length) stats.push(['Doors', `${play.doors.length} of ${doorTotal(level.map)}`]);
 
   const copy = async () => {
-    await navigator.clipboard.writeText(`I escaped "${level.title}" in ${formatTime(elapsed)} with ${hints} ${hints === 1 ? 'hint' : 'hints'}. ${rank}.\nMade with Quoppa Escape Studio`);
+    await navigator.clipboard.writeText(`I ${more ? 'have played' : 'escaped'} "${level.title}" ${more ? 'for' : 'in'} ${formatTime(elapsed)} with ${hints} ${hints === 1 ? 'hint' : 'hints'}. ${rank}.\nMade with Quoppa Escape Studio`);
     setCopied(true); window.setTimeout(() => setCopied(false), 1800);
   };
   const download = async () => {
@@ -59,6 +60,7 @@ export function Scorecard() {
           </div>
           <div className="px-8 pt-4 pb-8">
             {level.victory.text && <p className="text-[15px] text-ivory/85">{level.victory.text}</p>}
+            {more && <p className="mt-3 text-[13px] text-mist">Your place is saved, so you can go on from here when the next chapter arrives.</p>}
             <dl className="mt-6 grid auto-cols-fr grid-flow-col divide-x divide-line rounded-lg border border-line bg-obsidian/60">
               {stats.map(([k, v], i) => (
                 <motion.div key={k} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + i * 0.2 }} className="flex flex-col-reverse px-4 py-4">

@@ -379,4 +379,23 @@ export async function placing({ page, shot, expect }) {
   for (let i = 0; i < 12; i++) await clickShape(page, `[data-target="t${i}"]`);
   await page.getByTestId('victory').waitFor();
 }
+
+/** A room that ends mid-story keeps the player's place. A finished one starts over. */
+export async function toBeContinued({ page, shot, expect }) {
+  const box = [{ x: 40, y: 40 }, { x: 56, y: 40 }, { x: 56, y: 64 }, { x: 40, y: 64 }];
+  const room = (title, more) => ({
+    schemaVersion: 1, id: title.toLowerCase(), title, startView: 'hall', chapters: [{ id: 'c1', title: 'One' }], victory: { title: 'The end, for now', toBeContinued: more },
+    views: [{ id: 'hall', name: 'Hall', layers: [{ id: 'bg', name: 'bg', depth: 'background', src: 'assets/images/hall.svg' }], hotspots: [{ id: 'way-out', label: 'Way out', polygon: box, rules: [{ id: 'r', then: [{ type: 'setFlag', flag: 'left', value: true }, { type: 'winGame' }] }] }] }],
+  });
+  for (const [title, more] of [['Serial', true], ['Single', false]]) {
+    await home(page); await page.getByText('AI Level Architect').click();
+    await page.getByLabel('Level JSON').fill(JSON.stringify(room(title, more))); await page.getByText('Build this room').click();
+    await page.getByRole('heading', { name: title, exact: true }).waitFor(); await page.getByRole('button', { name: 'Play', exact: true }).click();
+    await hot(page, 'way-out'); await page.getByTestId('victory').waitFor(); await shot(title, 900);
+    expect((await page.getByText('End of chapter 1').count()) === (more ? 1 : 0), `${title}: the card says where the story stopped`);
+    await page.getByText('All rooms').click(); await page.getByRole('button', { name: title, exact: true }).click();
+    await page.getByRole('button', { name: more ? 'Continue' : 'Play', exact: true }).waitFor();
+    await page.reload(); await page.getByRole('button', { name: title, exact: true }).click(); await page.getByRole('button', { name: more ? 'Continue' : 'Play', exact: true }).waitFor();
+  }
+}
 export { clickShape };

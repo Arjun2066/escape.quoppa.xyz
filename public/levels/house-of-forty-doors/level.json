@@ -9,7 +9,7 @@
   "estimatedMinutes": 35,
   "cover": "assets/images/cover.webp",
   "startView": "veranda",
-  "intro": "Karaikudi, Wednesday 14 November 1962.\n\nYou are a private detective from Madras, here because of a letter from a woman you had never met. You had shaken her hand, eaten her dinner and admired her necklace on its stand.\n\nAt 8:40 the lights went out. At 8:44 they came back. Her swing was still moving.",
+  "intro": "Karaikudi, Wednesday 14 November 1962.\n\nYou are a private detective from Madras, here because of a letter from a woman you had never met. You had shaken her hand, eaten her dinner and admired her necklace on its stand.\n\nAt 8:40 the lights went out. At 8:44 they came back. Her swing was still moving.\n\nThe family is waiting for you by the wedding stage. Your bag is still here on the veranda.",
   "audio": {
     "music": {
       "src": "assets/audio/music.mp3",
@@ -6133,6 +6133,7 @@
   ],
   "victory": {
     "title": "To be continued",
-    "text": "The fuse, the leaf, the tray: somebody in this house is being fed, and the cook would sooner lose her job than say who.\n\nUpstairs a trunk is dragged across a floor. It is Mya's, and nobody at the college has ever heard of her.\n\nChapter three: The Rangoon trunk."
+    "text": "The fuse, the leaf, the tray: somebody in this house is being fed, and the cook would sooner lose her job than say who.\n\nUpstairs a trunk is dragged across a floor. It is Mya's, and nobody at the college has ever heard of her.\n\nChapter three: The Rangoon trunk.",
+    "toBeContinued": true
   }
 }

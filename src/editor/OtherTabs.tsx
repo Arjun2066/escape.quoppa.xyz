@@ -243,7 +243,7 @@ export function RoomInspector() {
             <button className="text-xs text-mist hover:text-oxblood" onClick={() => edit((l) => { l.chapters.splice(i, 1); })}>Remove chapter</button>
           </div>); })}</div>
       </Section>
-      <Section title="Ending"><div className="space-y-3"><Field label="Headline"><Text value={level.victory.title} maxLength={100} onChange={(v) => edit((l) => { l.victory.title = v; }, 'vt')} /></Field><Field label="Text"><Text area value={level.victory.text} maxLength={800} onChange={(v) => edit((l) => { l.victory.text = v; }, 'vx')} /></Field></div></Section>
+      <Section title="Ending"><div className="space-y-3"><Field label="Headline"><Text value={level.victory.title} maxLength={100} onChange={(v) => edit((l) => { l.victory.title = v; }, 'vt')} /></Field><Field label="Text"><Text area value={level.victory.text} maxLength={800} onChange={(v) => edit((l) => { l.victory.text = v; }, 'vx')} /></Field><label className="flex items-center gap-2 text-[13px]"><input type="checkbox" className="size-4 accent-brass" checked={level.victory.toBeContinued} onChange={(e) => edit((l) => { l.victory.toBeContinued = e.target.checked; })} />To be continued: keep the player's place for the next chapter</label></div></Section>
     </>
   );
 }

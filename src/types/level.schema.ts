@@ -231,7 +231,9 @@ const levelShape = z.object({
   chapters: z.array(z.object({ id, title: z.string().min(1).max(80), text: z.string().max(1200).default(''), image: asset.optional() })).max(20).default([]),
   /** A plan the player can open. It is only offered in rooms that have one. */
   map: mapSchema.optional(),
-  victory: z.object({ title: z.string().max(100).default('You escaped'), text: z.string().max(800).default('') }).default({ title: 'You escaped', text: '' }),
+  victory: z.object({ title: z.string().max(100).default('You escaped'), text: z.string().max(800).default(''),
+    /** More chapters are coming, so the player's place is kept for them. */
+    toBeContinued: z.boolean().default(false) }).default({ title: 'You escaped', text: '', toBeContinued: false }),
 });
 
 /** Structure plus cross-references: every id a rule mentions has to exist. */
