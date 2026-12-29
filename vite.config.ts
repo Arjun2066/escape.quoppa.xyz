@@ -4,7 +4,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-const ID = 'virtual:rooms', FIRST = 'clockmakers-study';
+const ID = 'virtual:rooms', FIRST = 'clockmakers-study', SITE = 'https://escape.quoppa.xyz/';
 
 /** Every folder in public/levels with a level.json becomes a cartridge on the shelf. */
 function rooms(): Plugin {
@@ -24,6 +24,11 @@ function rooms(): Plugin {
     configResolved(c) { dir = path.join(c.publicDir, 'levels'); },
     resolveId: (id) => (id === ID ? `\0${ID}` : undefined),
     load: (id) => (id === `\0${ID}` ? `export default ${JSON.stringify(read())}` : undefined),
+    /** Search engines get the home page and a link to every room. */
+    generateBundle() {
+      const urls = [SITE, ...read().map((r) => `${SITE}?room=${r.slug}`)];
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n` });
+    },
     configureServer(server) {
       server.watcher.on('all', (_, file) => {
         if (!file.startsWith(dir) || path.basename(file) !== 'level.json') return;

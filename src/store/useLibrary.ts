@@ -35,8 +35,19 @@ interface Library {
 export const BUILT_IN: Cartridge[] = builtIn.map(({ slug, ...r }) => ({ ...r, key: `/levels/${slug}`, kind: 'built-in' }));
 
 /** A link such as /?room=clockmakers-study opens the shelf with that room already picked. */
-const linked = `/levels/${new URLSearchParams(window.location.search).get('room')}`;
-const first = (BUILT_IN.find((c) => c.key === linked) ?? BUILT_IN[0])?.key ?? '';
+const slug = new URLSearchParams(window.location.search).get('room');
+const linked = BUILT_IN.find((c) => c.key === `/levels/${slug}`), first = (linked ?? BUILT_IN[0])?.key ?? '';
+
+/** Tells search engines and the browser tab which room a link is about. Its address is set here only, as two would disagree. */
+export function describePage() {
+  const canonical = document.createElement('link');
+  canonical.rel = 'canonical';
+  canonical.href = `https://escape.quoppa.xyz/${linked ? `?room=${slug}` : ''}`;
+  document.head.append(canonical);
+  if (!linked) return;
+  document.title = `${linked.title} | Quoppa Escape Studio`;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', linked.description);
+}
 
 let saved: SavedRoom[] = [], covers: string[] = [];
 let queue: Promise<unknown> = Promise.resolve();

@@ -408,6 +408,11 @@ export async function roomLink({ page, expect }) {
   expect(plain.includes('clockmaker'), 'the shelf starts with the first room');
   expect((await heading('/?room=house-of-forty-doors')).includes('forty doors'), 'a link picks its room');
   expect((await heading('/?room=last-voice-of-hollin-point&x=1')).length > 0, 'extra parts of a link do no harm');
+  const about = () => page.evaluate(() => [document.title, ...[...document.querySelectorAll('link[rel=canonical]')].map((l) => l.href)].join(' '));
+  await heading('/?room=house-of-forty-doors&from=blog');
+  expect((await about()) === 'The House of Forty Doors | Quoppa Escape Studio https://escape.quoppa.xyz/?room=house-of-forty-doors', 'a room link names its room');
+  await heading('/?room=nowhere');
+  expect((await about()) === 'Quoppa Escape Studio https://escape.quoppa.xyz/', 'an unknown room is just the home page');
   for (const q of ['/?room=nowhere', '/?room=', '/?room=..%2F..%2Fx', '/?room=%3Cb%3E']) expect((await heading(q)) === plain, `${q} shows the usual shelf`);
   await heading('/?room=house-of-forty-doors');
   await page.getByRole('button', { name: "The Clockmaker's Study", exact: true }).click();
