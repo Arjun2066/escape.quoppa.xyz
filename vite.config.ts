@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
@@ -10,7 +11,7 @@ const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').r
 
 /** Every folder in public/levels with a level.json becomes a cartridge on the shelf. */
 function rooms(): Plugin {
-  let dir = '', out = '';
+  let dir = '', out = '', building = false;
   const read = () => fs.readdirSync(dir, { withFileTypes: true })
     .filter((d) => d.isDirectory() && fs.existsSync(path.join(dir, d.name, 'level.json')))
     .map((d) => {
@@ -23,17 +24,52 @@ function rooms(): Plugin {
     .sort((a, b) => Number(b.slug === FIRST) - Number(a.slug === FIRST) || a.title.localeCompare(b.title));
   return {
     name: 'quoppa-rooms',
-    configResolved(c) { dir = path.join(c.publicDir, 'levels'); out = path.resolve(c.root, c.build.outDir); },
+    configResolved(c) { dir = path.join(c.publicDir, 'levels'); out = path.resolve(c.root, c.build.outDir); building = c.command === 'build' && !c.build.ssr && c.mode !== 'test'; },
     resolveId: (id) => (id === ID ? `\0${ID}` : undefined),
-    load: (id) => (id === `\0${ID}` ? `export default ${JSON.stringify(read())}` : undefined),
-    /** Search engines get the home page and a link to every room. */
+    async load(id) {
+      if (id !== `\0${ID}`) return undefined;
+      const list = read();
+      // The shelf shows covers small, so a photo gets a small copy. Drawings are already light and stay sharp.
+      if (building) await Promise.all(list.map(async (r) => {
+        const file = path.join(dir, '..', r.cover);
+        if (!/\.(jpe?g|png|webp)$/i.test(file)) return;
+        try {
+          const { default: sharp } = await import('sharp');
+          const source = await sharp(file).resize(640, 480, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 76 }).toBuffer();
+          if (source.length >= fs.statSync(file).size) return;
+          const fileName = `assets/${r.slug}-cover-${createHash('sha256').update(source).digest('hex').slice(0, 8)}.webp`;
+          this.emitFile({ type: 'asset', fileName, source });
+          r.cover = `/${fileName}`;
+        } catch (e) { this.warn(`${r.slug} keeps its full size cover on the shelf: ${(e as Error).message}`); }
+      }));
+      return `export default ${JSON.stringify(list)}`;
+    },
+    /** Search engines get the home page and a link to every room. AI assistants get the same as a short summary. */
     generateBundle() {
-      const urls = [SITE, ...read().map((r) => `${SITE}room/${r.slug}/`)];
+      const list = read(), urls = [SITE, ...list.map((r) => `${SITE}room/${r.slug}/`)];
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n` });
+      this.emitFile({ type: 'asset', fileName: 'llms.txt', source: `# Quoppa Escape Studio
+
+> Play, build and share atmospheric 2.5D escape rooms in your browser. Free, with no account and no code needed.
+
+Rooms run in the browser, and progress is saved on the player's own device. Anyone can build a room in the visual editor, or describe one to an AI assistant and paste the result back. The descriptions below contain no spoilers.
+
+## Rooms
+
+${list.map((r) => `- [${r.title}](${SITE}room/${r.slug}/): ${r.description.replace(/\s+/g, ' ')} About ${r.minutes} minutes, ${r.difficulty}.`).join('\n')}
+
+## Build your own
+
+- [Contributing guide](https://github.com/quoppagames/escape.quoppa.xyz/blob/main/CONTRIBUTING.md): how to make a room and submit it, and the rules for art and sound
+- [Room format](https://github.com/quoppagames/escape.quoppa.xyz/blob/main/src/types/level.schema.ts): the schema every level.json must match
+- [Source code](https://github.com/quoppagames/escape.quoppa.xyz): the studio is open source under the MIT licence
+` });
     },
     /** Chat apps read a page without running it, so every room gets a page of its own with its name and picture. */
     async writeBundle() {
       const home = fs.readFileSync(path.join(out, 'index.html'), 'utf8'), { default: sharp } = await import('sharp');
+      // With this file the host says "not found" for a missing address, and still opens the shelf. Without it, it sends the home page as if all were well.
+      fs.writeFileSync(path.join(out, '404.html'), home.replace('<title>', '<meta name="robots" content="noindex" />\n    <title>'));
       await Promise.all(read().map(async (r) => {
         const folder = path.join(out, 'room', r.slug), url = `${SITE}room/${r.slug}/`;
         const text: Record<string, string> = { 'og:title': r.title, 'og:description': r.description, description: r.description, 'og:url': url, 'og:image:alt': `The cover of ${r.title}` };
