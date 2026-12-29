@@ -34,6 +34,8 @@ export const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('markDoor'), doorId: id }),
   /** Shows the card that opens a chapter. */
   z.object({ type: z.literal('startChapter'), chapterId: id }),
+  /** A sudden scare: the screen goes black at once, then slowly comes back. Players can turn these off and get a slow fade without the sound. */
+  z.object({ type: z.literal('scare'), image: asset.optional(), sound: asset.optional(), seconds: z.number().min(0.5).max(8).default(1.6) }),
   z.object({ type: z.literal('winGame') }),
 ]);
 
@@ -86,6 +88,8 @@ export const viewSchema = z.object({
   nav: z.object({ left: id.optional(), right: id.optional(), back: id.optional() }).default({}),
   layers: z.array(layerSchema).min(1, 'A view needs at least one layer').max(24),
   hotspots: z.array(hotspotSchema).default([]),
+  /** Runs each time the player comes in, before they can click anything. The first rule that passes, as with hotspots. Not at the very start of the game. */
+  onEnter: z.array(ruleSchema).default([]),
   lighting: z
     .object({
       vignette: z.number().min(0).max(1).default(0.55),
@@ -146,7 +150,16 @@ export const placeSchema = z.object({
   pieces: z.array(z.object({ id, label: z.string().min(1).max(40), image: asset.optional() })).min(2).max(16),
   places: z.array(z.object({ id, label: z.string().max(40).default(''), x: z.number().min(0).max(100), y: z.number().min(0).max(100), answer: id, /** Other pieces that are just as right here. */ accepts: z.array(id).max(16).default([]) })).min(2).max(16),
 });
-export const puzzleSchema = z.discriminatedUnion('type', [keypadSchema, dialSchema, noteSchema, clutterSchema, placeSchema]);
+export const tonesSchema = z.object({
+  ...puzzleBase,
+  type: z.literal('tones'),
+  prompt: z.string().max(200).default(''),
+  /** Stones, bells or strings to strike. Each one also shows its pitch as ripples, so it can be played without sound. */
+  pillars: z.array(z.object({ id, label: z.string().min(1).max(40), hz: z.number().min(60).max(2000), /** How thick it is drawn, from 0 to 1. */ size: z.number().min(0).max(1).default(0.5) })).min(3).max(8),
+  /** Which to strike, in order. */
+  solution: z.array(id).min(3).max(12),
+});
+export const puzzleSchema = z.discriminatedUnion('type', [keypadSchema, dialSchema, noteSchema, clutterSchema, placeSchema, tonesSchema]);
 
 export const itemSchema = z.object({
   id,
@@ -194,6 +207,8 @@ export const clueSchema = z.object({
   /** The text is that person's own words. */
   said: z.boolean().default(false),
   image: asset.optional(),
+  /** Written by somebody other than the player. */
+  hand: z.enum(['child']).optional(),
 });
 
 export const mapSchema = z.object({
@@ -223,6 +238,8 @@ const levelShape = z.object({
   cover: asset.optional(),
   startView: id,
   intro: z.string().max(1200).default(''),
+  /** What a player may want to know before starting, such as upsetting subjects. Shown with the introduction. */
+  contentNote: z.string().max(400).optional(),
   audio: z.object({ music: loopSchema.optional(), ambience: z.array(loopSchema).max(4).default([]) }).default({ ambience: [] }),
   flags: z.record(z.string(), flagValueSchema).default({}),
   items: z.array(itemSchema).default([]),
@@ -292,6 +309,7 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
       const t = v.nav[dir];
       if (t && !views.has(t)) bad([...p, 'nav', dir], `No view called "${t}"`);
     }
+    v.onEnter.forEach((r, ri) => { conds(r.when, [...p, 'onEnter', ri, 'when']); acts(r.then, [...p, 'onEnter', ri, 'then']); });
     v.layers.forEach((l, li) => l.states.forEach((s, si) => conds(s.when, [...p, 'layers', li, 'states', si, 'when'])));
     v.hotspots.forEach((h, hi) => {
       const hp = [...p, 'hotspots', hi];
@@ -317,6 +335,10 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
     if (p.type === 'dial') {
       if (p.solution.length !== p.rings.length) bad(['puzzles', pi, 'solution'], 'The solution needs one symbol per ring');
       else p.solution.forEach((s, i) => !p.rings[i].includes(s) && bad(['puzzles', pi, 'solution', i], `Ring ${i + 1} has no symbol "${s}"`));
+    }
+    if (p.type === 'tones') {
+      unique(p.pillars, ['puzzles', pi, 'pillars'], 'pillar');
+      p.solution.forEach((s, i) => !p.pillars.some((x) => x.id === s) && bad(['puzzles', pi, 'solution', i], `No pillar called "${s}"`));
     }
     if (p.type === 'keypad' && p.mode === 'numeric' && !/^\d+$/.test(p.solution)) bad(['puzzles', pi, 'solution'], 'A numeric keypad needs a numeric code');
   });
@@ -348,6 +370,7 @@ export type HousePlan = z.infer<typeof mapSchema>;
 export type MapRoom = HousePlan['rooms'][number];
 export type Door = HousePlan['doors'][number];
 export type PlacePuzzle = z.infer<typeof placeSchema>;
+export type TonesPuzzle = z.infer<typeof tonesSchema>;
 export type Chapter = LevelDefinition['chapters'][number];
 export type Hint = z.infer<typeof hintSchema>;
 export type LevelDefinition = z.infer<typeof levelSchema>;

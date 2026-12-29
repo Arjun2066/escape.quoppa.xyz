@@ -46,6 +46,17 @@ class AudioManager {
     src.buffer = buf; g.gain.value = volume;
     src.connect(g).connect(this.bus.sfx); src.start();
   }
+  /** A struck stone or bell: a low hum with the higher rings dying away first. */
+  tone(hz: number, volume = 0.5) {
+    if (!this.ctx || !this.bus || this.muted) return;
+    const at = this.ctx.currentTime;
+    for (const [ratio, level, last] of [[1, 1, 2.6], [2.01, 0.35, 1.5], [2.76, 0.28, 0.9], [5.4, 0.12, 0.35]]) {
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.frequency.value = hz * ratio;
+      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(volume * level * 0.5, at + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, at + last);
+      o.connect(g).connect(this.bus.sfx); o.start(at); o.stop(at + last);
+    }
+  }
   ui(name: UiSound, volume?: number) {
     const v = volume ?? { hover: 0.05, click: 0.22, detent: 0.4, 'key-press': 0.3, success: 0.6, error: 0.3, pickup: 0.6, combine: 0.6, drawer: 0.28, page: 0.6 }[name];
     void this.play(`/audio/${name}.mp3`, v);

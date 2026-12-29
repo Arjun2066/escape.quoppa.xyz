@@ -27,6 +27,7 @@ export interface Effects {
   doors: string[];
   chapter: string | null;
   openPuzzle: string | null;
+  scare: { image?: string; sound?: string; seconds: number } | null;
   won: boolean;
 }
 
@@ -60,10 +61,11 @@ export const goTo = (s: PlayState, viewId: string): PlayState => ({ ...s, viewId
 /** Where clicking this room on the map leads, if anywhere. */
 export const travelTo = (level: LevelDefinition, s: PlayState, viewIds: string[]) => (level.map?.travel && !viewIds.includes(s.viewId) ? viewIds.find((v) => s.visited.includes(v)) : undefined);
 
-export function applyActions(actions: Action[], state: PlayState): { state: PlayState; effects: Effects } {
+/** Give the level too, and walking into another view also runs what that view does when somebody comes in. */
+export function applyActions(actions: Action[], state: PlayState, level?: LevelDefinition): { state: PlayState; effects: Effects } {
   const s: PlayState = { ...state, inventory: [...state.inventory], flags: { ...state.flags }, journal: [...state.journal], doors: [...state.doors] };
-  const effects: Effects = { dialogue: [], sounds: [], gained: [], clues: [], doors: [], chapter: null, openPuzzle: null, won: false };
-  for (const a of actions) {
+  const effects: Effects = { dialogue: [], sounds: [], gained: [], clues: [], doors: [], chapter: null, openPuzzle: null, scare: null, won: false };
+  const apply = (list: Action[]) => { for (const a of list) {
     switch (a.type) {
       case 'giveItem':
         if (!s.inventory.includes(a.itemId)) { s.inventory.push(a.itemId); effects.gained.push(a.itemId); }
@@ -84,9 +86,13 @@ export function applyActions(actions: Action[], state: PlayState): { state: Play
         if (!s.doors.includes(a.doorId)) { s.doors.push(a.doorId); effects.doors.push(a.doorId); }
         break;
       case 'startChapter': s.chapter = a.chapterId; effects.chapter = a.chapterId; break;
+      case 'scare': effects.scare = { image: a.image, sound: a.sound, seconds: a.seconds }; break;
       case 'winGame': effects.won = true; break;
     }
-  }
+  } };
+  apply(actions);
+  const entered = s.viewId !== state.viewId && level?.views.find((v) => v.id === s.viewId), rule = entered && matchRule(entered.onEnter, s);
+  if (rule) apply(rule.then);
   return { state: s, effects };
 }
 
@@ -112,6 +118,14 @@ export const currentHint = (level: LevelDefinition, s: PlayState): Hint | undefi
 export const knownPeople = (level: LevelDefinition, s: PlayState): Person[] =>
   level.journal.people.filter((p) => p.known || level.journal.clues.some((c) => c.personId === p.id && s.journal.includes(c.id)));
 export const hasJournal = (level: LevelDefinition) => level.journal.people.length + level.journal.clues.length > 0;
+
+/** The last few strikes, up to where they still fit the start of the tune. */
+export function strike(solution: string[], struck: string[], id: string): string[] {
+  const next = [...struck, id];
+  while (next.length && !next.every((x, i) => x === solution[i])) next.shift();
+  return next;
+}
+export const hasScares = (level: LevelDefinition) => JSON.stringify([level.views, level.puzzles, level.combinations]).includes('"type":"scare"');
 
 export const doorTotal = (map: HousePlan) => map.doorTotal ?? map.doors.length;
 

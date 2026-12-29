@@ -21,6 +21,8 @@ HOW THE ENGINE WORKS
 - When an item is picked up, give the item, set a flag, and hide the hotspot with visibleWhen: [{"type":"flagEquals","flag":"...","value":false}].
 - "journal" is optional. For a mystery with suspects, list the people and clues there and write each clue down with {"type":"addClue","clueId":"..."}. Set said to true when the text is a person's own words.
 - "map" is optional and suits buildings with several rooms. Draw each room as a polygon, link it to its views, and mark doors with {"type":"markDoor","doorId":"..."}.
+- "onEnter" on a view runs each time the player walks in. Use it with flags and layer states for things that change while they were away.
+- {"type":"scare"} turns the screen black for a moment. Use it once or twice at most, and say what the room is about in "contentNote".
 - Declare every flag in "flags" with its starting value.
 
 PUZZLES
@@ -28,11 +30,12 @@ PUZZLES
 - dial: 3 to 5 rings. Built-in engravings: sun, moon, star, hourglass, eye, key, gear, crown, anchor, feather. Any other text is shown as letters.
 - note: 1 to 5 pages of in-world writing. Its onSolve runs when the player puts it down.
 - place: pieces go into places, such as guests into seats or letters into order. Each place names its answer. Put what the player needs to work it out in notes.
+- tones: 3 to 8 stones to strike in order. Say the order in words or a carving, and set size so thicker ones have a lower hz.
 - clutter: 5 to 8 targets, each a polygon inside the puzzle image.
 
 DESIGN RULES
 - Build one chain of 6 to 10 steps that can always be finished. Every code or symbol order must be discoverable inside the room.
-- Include at least one combination of two items and at least three of the five puzzle types.
+- Include at least one combination of two items and at least three of the six puzzle types.
 - One hotspot must end the game with {"type":"winGame"}.
 - Write one hint per step, in order. requiredFlagNotSet names the flag that step sets. The nudge points at an idea. The explicit text gives the exact action.
 - Leave out audio unless you were given files.

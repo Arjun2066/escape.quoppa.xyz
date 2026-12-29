@@ -64,11 +64,21 @@ function Notebook() {
 function CluePage({ clue, by, image }: { clue: Clue; by?: Person; image?: string }) {
   return (
     <>
+      {clue.hand === 'child' ? <Scrawl text={clue.text} /> : <>
       <h2 className="mb-3 text-[27px] leading-tight text-[#3b2110]">{clue.title}</h2>
       {image && <img src={image} alt="" className="mb-4 max-h-52 w-full rounded-sm object-cover sepia-[.4]" />}
       <p className="text-[21px] leading-[1.35] whitespace-pre-wrap">{clue.said ? `“${clue.text}”` : clue.text}</p>
       {by && <p className="mt-4 text-[20px] text-[#7a4a25]">{clue.said ? `${by.name} said this` : `About ${by.name}`}</p>}
+      </>}
     </>
+  );
+}
+/** Big, uneven and leaning: not your writing. */
+function Scrawl({ text }: { text: string }) {
+  return (
+    <p className="mt-10 text-center text-[44px] leading-[1.25] text-[#23303a] phone:mt-4 phone:text-[34px]" aria-label={text} data-testid="scrawl">
+      {text.split(' ').map((w, i) => <span key={i} aria-hidden className="mr-[.35em] inline-block">{[...w].map((c, k) => { const n = (c.charCodeAt(0) * 7 + i * 5 + k * 11) % 9 - 4; return <span key={k} className="inline-block" style={{ transform: `translateY(${n}px) rotate(${n * 2.4}deg) scale(${1 + n * 0.035})` }}>{c}</span>; })}</span>)}
+    </p>
   );
 }
 function PersonPage({ person, src, clues, onClue }: { person: Person; src?: string; clues: Clue[]; onClue: (id: string) => void }) {

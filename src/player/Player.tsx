@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, DoorOpen, NotebookPen, Undo2 } from 'lucide-react';
 import { forwardRef, useEffect, useRef, type ReactNode } from 'react';
 import { audio } from '../audio/AudioManager';
-import { doorTotal, hasJournal } from '../engine/logic';
+import { doorTotal, hasJournal, hasScares } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import { Modal } from '../ui/Modal';
 import { usePhone, useTall } from '../ui/phone';
@@ -14,6 +14,7 @@ import { InspectModal } from './InspectModal';
 import { InventoryDock } from './InventoryDock';
 import { Journal } from './Journal';
 import { PuzzleHost } from './puzzles/PuzzleHost';
+import { Scare } from './Scare';
 import { Scorecard } from './Scorecard';
 import { Stage } from './Stage';
 
@@ -29,6 +30,7 @@ export function Player() {
     if (!level) return;
     const layers = level.views.flatMap((v) => v.layers.flatMap((l) => [l.src, ...l.states.map((s) => s.src ?? '')])).filter(Boolean), srcs = new Set<string>();
     level.puzzles.forEach((p) => { if (p.type === 'clutter' && p.image) layers.push(p.image); if (p.type === 'place') srcs.add(p.image ?? ''); });
+    for (const [, src] of JSON.stringify(level.views).matchAll(/"type":"scare","image":"([^"]+)"/g)) srcs.add(src);
     level.items.forEach((i) => { srcs.add(i.icon); if (i.spin) srcs.add(i.spin.src); });
     level.journal.people.forEach((p) => srcs.add(p.portrait ?? ''));
     srcs.add(level.map?.image ?? '');
@@ -55,7 +57,7 @@ export function Player() {
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       const s = useGameStore.getState();
-      if (s.activePuzzle || s.inspecting || s.journalOpen || s.mapOpen || s.chapterOpen || s.won || s.introOpen || (e.target as HTMLElement).closest?.('input,textarea,select')) return;
+      if (s.activePuzzle || s.inspecting || s.journalOpen || s.mapOpen || s.chapterOpen || s.won || s.introOpen || s.scare || (e.target as HTMLElement).closest?.('input,textarea,select')) return;
       if (e.key === 'ArrowLeft' && view?.nav.left) s.navigate(view.nav.left, 'pan-left');
       if (e.key === 'ArrowRight' && view?.nav.right) s.navigate(view.nav.right, 'pan-right');
       if (e.key === 'Escape') { if (s.dialogue.length) s.dismissDialogue(); else if (back) s.navigate(back, 'out'); }
@@ -75,7 +77,7 @@ export function Player() {
   const face = line?.speaker && level.journal.people.find((p) => p.name === line.speaker)?.portrait;
   const toasts = g.toasts.map((t) => {
     if (t.kind === 'item') return <ItemToast key={t.id} id={t.id} itemId={t.of} />;
-    if (t.kind === 'clue') return <NoteToast key={t.id} id={t.id} icon={<NotebookPen size={22} />} title={level.journal.clues.find((c) => c.id === t.of)?.title ?? ''} text="Written in your journal. Open it to read." onClick={g.openJournal} />;
+    if (t.kind === 'clue') return <NoteToast key={t.id} id={t.id} icon={<NotebookPen size={22} />} title={level.journal.clues.find((c) => c.id === t.of)?.title ?? ''} text={level.journal.clues.find((c) => c.id === t.of)?.hand ? 'Somebody has written in your journal.' : 'Written in your journal. Open it to read.'} onClick={g.openJournal} />;
     const map = level.map!, n = map.doors.findIndex((d) => d.id === t.of);
     return <NoteToast key={t.id} id={t.id} icon={<DoorOpen size={22} />} title={`Door ${n + 1}: ${map.doors[n]?.name ?? ''}`} text={`Marked on the map, ${play.doors.length} of ${doorTotal(map)} found.`} onClick={g.openMap} />;
   });
@@ -116,11 +118,13 @@ export function Player() {
       <HouseMap />
       <ChapterCard />
       <Scorecard />
+      <Scare />
       <AnimatePresence>
         {g.introOpen && (
           <Modal label={level.title} closeOnBackdrop={false} className="!max-h-[calc(100dvh-3rem)] w-[min(560px,calc(100vw-3rem))] overflow-y-auto px-10 py-9 text-center max-md:px-6">
             <h1 className="font-display text-3xl font-bold text-ivory">{level.title}</h1>
             <p className="mt-5 font-note text-xl leading-relaxed whitespace-pre-line text-ivory/85">{level.intro}</p>
+            {level.contentNote && <div className="mt-6 rounded-lg border border-line bg-obsidian/60 px-5 py-4 text-left text-[14px] text-ivory/85"><p>{level.contentNote}</p>{hasScares(level) && <label className="mt-3 flex min-h-8 cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-brass" checked={g.calm} onChange={g.toggleCalm} />Turn off sudden scares</label>}</div>}
             <button className="btn-brass mt-8 h-11 px-7 text-[15px]" onClick={() => { audio.unlock(); g.beginPlay(); }}>Look around</button>
           </Modal>
         )}

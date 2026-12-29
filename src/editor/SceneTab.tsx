@@ -98,6 +98,7 @@ function ViewInspector({ view }: { view: View }) {
       <Section title="Atmosphere">
         <div className="space-y-4"><Slider label="Vignette" min={0} max={1} step={0.05} value={view.lighting.vignette} format={pct} onChange={light('vignette')} /><Slider label="Lamplight" min={0} max={1} step={0.05} value={view.lighting.warmth} format={pct} onChange={light('warmth')} /><Slider label="Dust" min={0} max={1} step={0.05} value={view.lighting.dust} format={pct} onChange={light('dust')} /></div>
       </Section>
+      <Section title="When the player comes in"><p className="mb-2 text-[13px] text-mist">Change something while they were away. Not used at the very start of the game.</p><RuleList value={view.onEnter} onChange={(r) => editView((v) => { v.onEnter = r; }, 'enter')} /></Section>
       <div className="p-4"><DeleteButton label="Delete view" disabled={level.views.length < 2} onClick={async () => { if (!(await ask({ title: `Delete "${view.name}"?`, body: 'Its layers and hotspots go with it. You can undo this.', confirm: 'Delete view', danger: true }))) return; edit((l) => { l.views = l.views.filter((v) => v.id !== view.id); }); select(null); }} /></div>
     </>
   );

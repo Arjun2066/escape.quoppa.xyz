@@ -68,7 +68,7 @@ export function fillMissingArt(source: LevelDefinition, assets: AssetStore, miss
   level.puzzles.forEach((p) => {
     p.onSolve = quiet(p.onSolve);
     if (p.type === 'clutter' && isMissing(p.image)) {
-      const fake = { id: `${p.id}-scene`, name: p.title, kind: 'closeup', layers: [], hotspots: [], nav: {}, lighting: { vignette: 0, warmth: 0, dust: 0 } } as View;
+      const fake = { id: `${p.id}-scene`, name: p.title, kind: 'closeup', layers: [], hotspots: [], nav: {}, onEnter: [], lighting: { vignette: 0, warmth: 0, dust: 0 } } as View;
       p.image = put(`puzzle-${p.id}`, room(fake, p.targets.map((t) => ({ id: t.id, label: t.label, polygon: t.polygon, cursor: 'inspect', visibleWhen: [], rules: [] })), true));
     }
     if (p.type === 'note') p.pages.forEach((g) => { if (g.image && isMissing(g.image)) delete g.image; });

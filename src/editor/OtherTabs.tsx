@@ -1,5 +1,5 @@
-import { Combine, Crosshair, KeyRound, LayoutGrid, LockKeyhole, ScanSearch, ScrollText, X } from 'lucide-react';
-import type { Chapter, Hint, Item, LevelDefinition, PlacePuzzle, Puzzle } from '../types/level.schema';
+import { AudioLines, Combine, Crosshair, KeyRound, LayoutGrid, LockKeyhole, ScanSearch, ScrollText, X } from 'lucide-react';
+import type { Chapter, Hint, Item, LevelDefinition, PlacePuzzle, Puzzle, TonesPuzzle } from '../types/level.schema';
 import { allFlags, uniqueId } from '../engine/edit';
 import { itemIconSvg } from '../engine/placeholders';
 import { Board } from '../player/puzzles/Place';
@@ -78,7 +78,7 @@ export function ItemsInspector() {
 }
 
 /* Puzzles */
-const KINDS = { keypad: ['Keypad', KeyRound], dial: ['Dial', LockKeyhole], note: ['Note', ScrollText], clutter: ['Hidden objects', ScanSearch], place: ['Placing', LayoutGrid] } as const;
+const KINDS = { keypad: ['Keypad', KeyRound], dial: ['Dial', LockKeyhole], note: ['Note', ScrollText], clutter: ['Hidden objects', ScanSearch], place: ['Placing', LayoutGrid], tones: ['Musical stones', AudioLines] } as const;
 export function PuzzlesList() {
   const level = useLevel(), { puzzleId, setPuzzle, edit } = useEditorStore();
   const add = (type: Puzzle['type']) => {
@@ -88,6 +88,7 @@ export function PuzzlesList() {
       : type === 'dial' ? { ...base, type, title: 'New dial', rings: [0, 1, 2].map(() => ['sun', 'moon', 'star', 'key', 'eye', 'gear']), solution: ['sun', 'moon', 'star'], prompt: '' }
       : type === 'note' ? { ...base, type, title: 'New note', style: 'parchment', pages: [{ heading: 'A note', body: 'Write something worth finding.' }] }
       : type === 'place' ? { ...base, type, title: 'New placing puzzle', prompt: '', notes: ['The first one goes on the left.'], showScore: true, wrongText: '', pieces: [1, 2, 3].map((n) => ({ id: `piece-${n}`, label: `Piece ${n}` })), places: [1, 2, 3].map((n) => ({ id: `place-${n}`, label: '', x: n * 25, y: 50, answer: `piece-${n}`, accepts: [] })) }
+      : type === 'tones' ? { ...base, type, title: 'New musical stones', prompt: 'Strike them from the lowest to the highest.', pillars: [[1, 392], [2, 196], [3, 294]].map(([n, hz]) => ({ id: `stone-${n}`, label: `Stone ${n}`, hz, size: 1 - (hz - 196) / 220 })), solution: ['stone-2', 'stone-3', 'stone-1'] }
       : { ...base, type, title: 'New search', image: view.layers[0].src, prompt: '', targets: [{ id: 'target-1', label: 'First object', polygon: [{ x: 44, y: 42 }, { x: 56, y: 42 }, { x: 56, y: 60 }, { x: 44, y: 60 }] }] };
     edit((l) => { l.puzzles.push(p); });
     setPuzzle(id);
@@ -136,6 +137,7 @@ export function PuzzlesInspector() {
             <button className="btn-line w-full" disabled={p.pages.length >= 20} onClick={() => set((d) => { if (d.type === 'note') d.pages.push({ heading: '', body: '' }); })}>Add page</button>
           </>}
           {p.type === 'place' && <PlaceFields p={p} set={(fn, k) => set((d) => { if (d.type === 'place') fn(d); }, k)} />}
+          {p.type === 'tones' && <TonesFields p={p} set={(fn, k) => set((d) => { if (d.type === 'tones') fn(d); }, k)} />}
           {p.type === 'clutter' && <>
             <ImageField label="Scene" src={p.image} onChange={(s) => set((d) => { if (d.type === 'clutter') d.image = s; })} />
             <div><span className="mb-1.5 block text-xs font-medium text-mist">Objects to find</span>
@@ -146,6 +148,21 @@ export function PuzzlesInspector() {
       </Section>
       <Section title={p.type === 'note' ? 'After reading it' : 'When it is solved'}><ActionList value={p.onSolve} onChange={(a) => set((d) => { d.onSolve = a; }, 'solve')} /></Section>
       <div className="p-4"><DeleteButton label="Delete puzzle" onClick={async () => { if (!(await ask({ title: `Delete "${p.title}"?`, body: 'Actions that open it are removed too. You can undo this.', confirm: 'Delete puzzle', danger: true }))) return; edit((l) => { l.puzzles = l.puzzles.filter((x) => x.id !== p.id); }); setPuzzle(null); }} /></div>
+    </>
+  );
+}
+function TonesFields({ p, set }: { p: TonesPuzzle; set: (fn: (d: TonesPuzzle) => void, k?: string) => void }) {
+  const names = p.pillars.map((x) => [x.id, x.label] as const);
+  return (
+    <>
+      <div><span className="mb-1.5 block text-xs font-medium text-mist">Stones, from left to right</span>
+        <ul className="space-y-2">{p.pillars.map((x, i) => <li key={x.id} className="space-y-1.5 rounded-lg border border-line bg-raised/60 p-2.5">
+          <div className="flex items-center gap-1"><Text aria-label="Stone name" value={x.label} maxLength={40} onChange={(v) => set((d) => { d.pillars[i].label = v; }, `stone-${x.id}`)} /><button className="icon-btn !size-8" aria-label={`Remove ${x.label}`} disabled={p.pillars.length <= 3 || p.solution.includes(x.id)} title={p.solution.includes(x.id) ? 'This stone is part of the tune' : 'Remove'} onClick={() => set((d) => { d.pillars.splice(i, 1); })}><X size={15} /></button></div>
+          <Num label="Pitch (Hz)" min={60} max={2000} value={x.hz} onChange={(n) => set((d) => { d.pillars[i].hz = n; }, `hz-${x.id}`)} /><Slider label="Thickness" min={0} max={1} step={0.05} value={x.size} onChange={(n) => set((d) => { d.pillars[i].size = n; }, `size-${x.id}`)} /></li>)}</ul>
+        <button className="btn-line mt-2 w-full" disabled={p.pillars.length >= 8} onClick={() => set((d) => { d.pillars.push({ id: uniqueId('stone', d.pillars.map((x) => x.id)), label: `Stone ${d.pillars.length + 1}`, hz: 440, size: 0.3 }); })}>Add stone</button></div>
+      <div><span className="mb-1.5 block text-xs font-medium text-mist">Strike them in this order</span>
+        <ol className="space-y-1.5">{p.solution.map((s, i) => <li key={i} className="flex items-center gap-1"><Select aria-label={`Strike ${i + 1}`} value={s} options={names} onChange={(v) => set((d) => { d.solution[i] = v; })} /><button className="icon-btn !size-8" aria-label={`Remove strike ${i + 1}`} disabled={p.solution.length <= 3} onClick={() => set((d) => { d.solution.splice(i, 1); })}><X size={15} /></button></li>)}</ol>
+        <button className="btn-line mt-2 w-full" disabled={p.solution.length >= 12} onClick={() => set((d) => { d.solution.push(d.pillars[0].id); })}>Add strike</button></div>
     </>
   );
 }
@@ -221,6 +238,7 @@ export function RoomInspector() {
         <Field label="Made by"><Text value={level.author} maxLength={80} onChange={text('author')} /></Field>
         <Field label="Description"><Text area value={level.description} maxLength={1200} onChange={text('description')} /></Field>
         <Field label="Opening text" hint="Shown before the timer starts"><Text area rows={4} value={level.intro} maxLength={1200} onChange={text('intro')} /></Field>
+        <Field label="Content note" hint="Upsetting subjects, said before the start"><Text area rows={2} value={level.contentNote ?? ''} maxLength={400} onChange={(v) => edit((l) => { if (v) l.contentNote = v; else delete l.contentNote; }, 'content-note')} /></Field>
         <div className="grid grid-cols-2 gap-2"><Field label="Difficulty"><Select value={level.difficulty} options={[['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']]} onChange={(d) => edit((l) => { l.difficulty = d; })} /></Field><Num label="Minutes" min={1} max={240} value={level.estimatedMinutes} onChange={(n) => edit((l) => { l.estimatedMinutes = Math.round(n); }, 'mins')} /></div>
         {level.cover ? <ImageField label="Cover" src={level.cover} onChange={(p) => edit((l) => { l.cover = p; })} /> : <UploadButton kind="image" label="Add a cover" onUploaded={(p) => edit((l) => { l.cover = p; })} />}
       </div></Section>

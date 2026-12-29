@@ -35,6 +35,7 @@ export function JournalInspector() {
         <Section title="Clue"><div className="space-y-3">
           <Field label="Title"><Text value={clue.title} maxLength={80} onChange={(v) => set((c) => { c.title = v; }, 'title')} /></Field>
           <Field label="Kind"><Select value={clue.said ? 'said' : 'fact'} options={[['fact', 'Something learned'], ['said', 'Something said']]} onChange={(v) => set((c) => { c.said = v === 'said'; })} /></Field>
+          <Field label="Handwriting"><Select value={clue.hand ?? 'own'} options={[['own', 'The player\'s'], ['child', 'Somebody else\'s, like a child\'s']]} onChange={(v) => set((c) => { if (v === 'child') c.hand = v; else delete c.hand; })} /></Field>
           <Field label="Person"><Select value={clue.personId ?? ''} options={[['', 'Nobody'], ...people.map((p) => [p.id, p.name] as const)]} onChange={(v) => set((c) => { if (v) c.personId = v; else delete c.personId; })} /></Field>
           <Field label="Text"><Text area rows={5} value={clue.text} maxLength={600} onChange={(v) => set((c) => { c.text = v; }, 'text')} /></Field>
           {clue.image ? <ImageField label="Picture" src={clue.image} onChange={(p) => set((c) => { c.image = p; })} /> : <UploadButton kind="image" label="Add a picture" onUploaded={(p) => set((c) => { c.image = p; })} />}

@@ -28,6 +28,7 @@ export function pruneReferences(level: LevelDefinition): LevelDefinition {
     if (v.parentId && !views.has(v.parentId)) delete v.parentId;
     for (const d of ['left', 'right', 'back'] as const) { const t = v.nav[d]; if (t && !views.has(t)) delete v.nav[d]; }
     v.layers.forEach((l) => (l.states = l.states.filter((s) => s.when.every(alive))));
+    v.onEnter = rules(v.onEnter);
     v.hotspots.forEach((h) => {
       if (h.layerId && !v.layers.some((l) => l.id === h.layerId)) delete h.layerId;
       h.visibleWhen = h.visibleWhen.filter(alive);
@@ -45,6 +46,6 @@ export function allFlags(level: LevelDefinition): string[] {
   level.puzzles.forEach((p) => a(p.onSolve));
   level.combinations.forEach((x) => a(x.actions));
   level.hints.forEach((h) => { out.add(h.requiredFlagNotSet); c(h.when); });
-  level.views.forEach((v) => { v.layers.forEach((l) => l.states.forEach((s) => c(s.when))); v.hotspots.forEach((h) => { c(h.visibleWhen); h.rules.forEach((r) => { c(r.when); a(r.then); }); }); });
+  level.views.forEach((v) => { v.onEnter.forEach((r) => { c(r.when); a(r.then); }); v.layers.forEach((l) => l.states.forEach((s) => c(s.when))); v.hotspots.forEach((h) => { c(h.visibleWhen); h.rules.forEach((r) => { c(r.when); a(r.then); }); }); });
   return [...out].filter(Boolean).sort();
 }

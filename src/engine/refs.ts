@@ -7,7 +7,10 @@ type Visit = (src: string, kind: AssetKind) => string;
 export function mapAssets(level: LevelDefinition, visit: Visit): LevelDefinition {
   const l = structuredClone(level);
   const img = (s: string) => visit(s, 'image'), snd = (s: string) => visit(s, 'audio');
-  const acts = (list: LevelDefinition['puzzles'][number]['onSolve']) => list.forEach((a) => { if (a.type === 'playSound') a.src = snd(a.src); });
+  const acts = (list: LevelDefinition['puzzles'][number]['onSolve']) => list.forEach((a) => {
+    if (a.type === 'playSound') a.src = snd(a.src);
+    if (a.type === 'scare') { if (a.image) a.image = img(a.image); if (a.sound) a.sound = snd(a.sound); }
+  });
   if (l.cover) l.cover = img(l.cover);
   if (l.audio.music) l.audio.music.src = snd(l.audio.music.src);
   l.audio.ambience.forEach((a) => (a.src = snd(a.src)));
@@ -25,6 +28,7 @@ export function mapAssets(level: LevelDefinition, visit: Visit): LevelDefinition
   });
   l.views.forEach((v) => {
     v.layers.forEach((y) => { y.src = img(y.src); y.states.forEach((s) => { if (s.src) s.src = img(s.src); }); });
+    v.onEnter.forEach((r) => acts(r.then));
     v.hotspots.forEach((h) => h.rules.forEach((r) => acts(r.then)));
   });
   return l;
