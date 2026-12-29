@@ -1,6 +1,10 @@
 {
   "name": "quoppa-escape-studio",
   "private": true,
+  "description": "Play, build and share atmospheric 2.5D escape rooms in your browser. No code needed.",
+  "homepage": "https://escape.quoppa.xyz",
+  "license": "MIT",
+  "repository": "github:quoppagames/escape.quoppa.xyz",
   "version": "1.0.0",
   "type": "module",
   "scripts": {

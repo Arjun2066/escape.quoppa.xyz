@@ -1,5 +1,9 @@
 # Quoppa Escape Studio
 
+[![A clockmaker's workshop seen through a brass keyhole](public/link-preview.jpg)](https://escape.quoppa.xyz)
+
+**[Play it at escape.quoppa.xyz](https://escape.quoppa.xyz)**
+
 Play, build and share atmospheric 2.5D escape rooms in the browser. It ships with **The Clockmaker's Study**, a complete room with path-traced art, and the editor that can take it apart.
 
 ```sh
@@ -36,6 +40,7 @@ Shortcuts while playing: arrow keys turn, `Esc` steps back, `1`–`9` hold an it
 | `public/levels/clockmakers-study/` | The flagship room. No component knows anything about it |
 | `public/levels/pannimoonj-office/` | *The Headmaster's Office at Pannimoonj*, a Tamil parody, with a ready-made `.zip` beside it |
 | `tools/pack-room.mjs` | Packs a room folder into a `.zip`: `node tools/pack-room.mjs pannimoonj-office` |
+| `tools/link-preview.mjs` | Draws the picture shown when someone shares the site |
 | `tools/room-renderer/` | Offline path tracer that made the rooms' art |
 
 All coordinates are percentages of a 16:9 stage, so rooms look the same at any size.
@@ -64,7 +69,7 @@ The browser suite plays the whole room at 1920×1080 and 1280×720, does an edit
 
 ## Licence and credits
 
-The code is under the [MIT licence](LICENSE). Art and sound contributed with rooms is CC0. All third-party art and audio is CC0. See [public/credits.txt](public/credits.txt).
+The code is under the [MIT licence](LICENSE). Art and sound contributed with rooms is CC0. All third-party art and audio is CC0. The handwriting font, Domestic Manners by Dustin Norlander, keeps its own licence, [GPL v2 or later](public/fonts/domestic-manners/license.txt). See [public/credits.txt](public/credits.txt).
 
 ### The Pannimoonj room is an exception
 
