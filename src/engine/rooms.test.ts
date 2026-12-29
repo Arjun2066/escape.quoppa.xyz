@@ -30,7 +30,13 @@ describe.each(slugs)('%s', (slug) => {
   const reads = (type: string, field: string) => new Set([...rules.matchAll(new RegExp(`"type":"${type}","${field}":"([^"]+)"`, 'g'))].map((m) => m[1]));
   const clues = reads('clueFound', 'clueId'), doors = reads('doorFound', 'doorId'), flags = reads('flagEquals', 'flag'), counted = rules.includes('"doorsFound"'), held = reads('itemEquipped', 'itemId');
   /** How far a player has got, wherever they are standing. */
-  const measure = (s: PlayState) => JSON.stringify([counted ? s.doors.length : 0, s.doors.filter((d) => doors.has(d)).sort(), s.journal.filter((c) => clues.has(c)).sort(), [...s.inventory].sort(), Object.entries(s.flags).filter(([f]) => flags.has(f)).sort(), [...s.solved].sort()]);
+  const readFlags = [...flags], readDoors = [...doors], readClues = [...clues], items = level.items.map((i) => i.id), puzzles = level.puzzles.map((p) => p.id);
+  const measure = (s: PlayState) => {
+    let now = counted ? `${s.doors.length} ` : '';
+    for (const f of readFlags) now += `${s.flags[f] ?? false},`;
+    for (const [all, has] of [[readDoors, s.doors], [readClues, s.journal], [items, s.inventory], [puzzles, s.solved]]) { now += ' '; for (const x of all) now += has.includes(x) ? 1 : 0; }
+    return now;
+  };
   // Turning around keeps the same flags and things, so what was measured for them still holds.
   const known = new WeakMap<object, [PlayState, string]>();
   const progress = (s: PlayState) => {

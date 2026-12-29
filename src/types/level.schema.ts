@@ -247,7 +247,8 @@ export const mapSchema = z.object({
   image: asset.optional(),
   /** How many doors people say there are, which need not be true. */
   doorTotal: z.number().int().min(1).max(200).optional(),
-  rooms: z.array(z.object({ id, name: z.string().min(1).max(40), polygon: z.array(pointSchema).min(3, 'A room outline needs at least 3 points').max(64), viewIds: z.array(id).default([]) })).max(40).default([]),
+  /** A secret room shows a question mark until the player has been in it. */
+  rooms: z.array(z.object({ id, name: z.string().min(1).max(40), polygon: z.array(pointSchema).min(3, 'A room outline needs at least 3 points').max(64), viewIds: z.array(id).default([]), secret: z.boolean().default(false) })).max(40).default([]),
   /** Lets the player click a room they have been to and go straight there. */
   travel: z.boolean().default(false),
   /** Numbered in this order. Each stays hidden until a rule marks it. */

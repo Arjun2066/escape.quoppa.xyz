@@ -399,6 +399,38 @@ export async function toBeContinued({ page, shot, expect }) {
     await page.reload(); await page.getByRole('button', { name: title, exact: true }).click(); await page.getByRole('button', { name: more ? 'Continue' : 'Play', exact: true }).waitFor();
   }
 }
+/** Wheels that move water, mirrors that turn light, a map that keeps a secret, and an ending that depends on a choice. */
+export async function waterAndLight({ page, shot, expect }) {
+  const box = (x) => [{ x, y: 40 }, { x: x + 14, y: 40 }, { x: x + 14, y: 64 }, { x, y: 64 }], rule = (when, ...then) => ({ id: `r${when.length}`, when, then });
+  const set = (flag) => ({ type: 'setFlag', flag, value: true }), is = (flag) => ({ type: 'flagEquals', flag, value: true });
+  const view = (id, name, hotspots) => ({ id, name, layers: [{ id: 'bg', name: 'bg', depth: 'background', src: `assets/images/${id}.svg` }], hotspots });
+  const room = {
+    schemaVersion: 1, id: 'water', title: 'Water and light', startView: 'hall',
+    victory: { title: 'Out', endings: [{ id: 'kept', when: [is('kept')], title: 'You kept the lamp' }] },
+    map: { title: 'The plan', rooms: [{ id: 'a', name: 'Hall', polygon: box(20), viewIds: ['hall'] }, { id: 'b', name: 'Cellar', polygon: box(60), viewIds: ['cellar'], secret: true }] },
+    puzzles: [
+      { id: 'water', type: 'sluice', title: 'The wheels', start: 5, max: 5, goal: 4, gates: [{ id: 'out', label: 'Out', change: -3 }, { id: 'in', label: 'In', change: 2 }], onSolve: [set('dry')] },
+      { id: 'light', type: 'mirrors', title: 'The mirrors', cols: 4, rows: 3, source: { col: 0, row: 0, dir: 'right' }, target: { col: 3, row: 2 }, mirrors: [{ id: 'one', col: 2, row: 0 }, { id: 'two', col: 2, row: 2 }], onSolve: [set('lit')] },
+    ],
+    views: [view('hall', 'Hall', [{ id: 'wheel', label: 'Wheel', polygon: box(43), rules: [rule([is('dry')], { type: 'navigateToView', viewId: 'cellar' }), rule([], { type: 'openPuzzle', puzzleId: 'water' })] }]),
+      view('cellar', 'Cellar', [{ id: 'mirror', label: 'Mirror', polygon: box(43), rules: [rule([is('lit')], set('kept'), { type: 'winGame' }), rule([], { type: 'openPuzzle', puzzleId: 'light' })] }])],
+  };
+  const name = async (id) => { await page.getByRole('button', { name: /^Map/ }).click(); const t = await page.locator(`[data-room="${id}"] text`).textContent(); await shot(`map-${t === '?' ? 'secret' : 'known'}`, 500); await page.keyboard.press('Escape'); await page.getByTestId('house-map').waitFor({ state: 'detached' }); return t; };
+  await home(page); await page.getByText('AI Level Architect').click();
+  await page.getByLabel('Level JSON').fill(JSON.stringify(room)); await page.getByText('Build this room').click();
+  await page.getByRole('heading', { name: 'Water and light', exact: true }).waitFor(); await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await page.waitForTimeout(1000); expect((await name('b')) === '?', 'a secret room has no name yet');
+  await hot(page, 'wheel');
+  const water = page.getByTestId('sluice-puzzle'), level = async (n) => { await page.waitForFunction((want) => document.querySelector('[data-testid="sluice-puzzle"]')?.dataset.level === want, String(n)); };
+  await water.waitFor(); await page.locator('[data-gate="in"]').click(); await water.getByText('would overflow').waitFor(); await level(5);
+  await page.locator('[data-gate="out"]').click(); await level(2); await shot('water', 700);
+  await page.getByText('Put the water back').click(); await level(5);
+  await page.locator('[data-gate="out"]').click(); await level(2); await page.locator('[data-gate="in"]').click(); await water.waitFor({ state: 'detached' });
+  await hot(page, 'wheel'); await page.waitForTimeout(900); await hot(page, 'mirror');
+  const light = page.getByTestId('mirrors-puzzle'); await light.waitFor(); await page.locator('[data-mirror="one"]').click(); await shot('light', 500); await page.locator('[data-mirror="two"]').click();
+  await light.waitFor({ state: 'detached' }); expect((await name('b')) === 'Cellar', 'a secret room has its name once you have been in it');
+  await hot(page, 'mirror'); await page.getByText('You kept the lamp').first().waitFor(); await shot('ending', 900);
+}
 export { clickShape };
 
 /** A link can point at one room. Anything it does not know shows the usual shelf. */

@@ -18,14 +18,14 @@ function middle(poly: Point[]): Point {
 }
 
 /** The plan drawn in ink. Shared by the player and the editor, which shows every door. */
-export function Plan({ map, doors, viewId, assets, selected, children }: { map: HousePlan; doors: string[]; viewId?: string; assets: AssetStore; selected?: string; children?: ReactNode }) {
+export function Plan({ map, doors, viewId, visited, assets, selected, children }: { map: HousePlan; doors: string[]; viewId?: string; visited?: string[]; assets: AssetStore; selected?: string; children?: ReactNode }) {
   return (
     <div style={stains('map')} className="paper relative aspect-video w-full overflow-hidden rounded-md" data-testid="plan">
       {map.image && <img src={assets.resolve(map.image)} alt="" className="absolute inset-0 size-full object-cover" draggable={false} />}
       <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 size-full font-hand" aria-hidden>
         {map.rooms.map((r) => {
-          const here = !!viewId && r.viewIds.includes(viewId), c = px(middle(r.polygon)), words = r.name.split(' '), half = Math.ceil(words.length / 2);
-          const lines = r.name.length > 12 && words.length > 1 ? [words.slice(0, half).join(' '), words.slice(half).join(' ')] : [r.name];
+          const here = !!viewId && r.viewIds.includes(viewId), c = px(middle(r.polygon)), name = r.secret && visited && !r.viewIds.some((v) => visited.includes(v)) ? '?' : r.name, words = name.split(' '), half = Math.ceil(words.length / 2);
+          const lines = name.length > 12 && words.length > 1 ? [words.slice(0, half).join(' '), words.slice(half).join(' ')] : [name];
           return (
             <g key={r.id} data-room={r.id} data-here={here}>
               <polygon points={r.polygon.map(px).map((p) => `${p.x},${p.y}`).join(' ')} fill={here ? '#c98a2b55' : map.image ? 'none' : '#fff3d322'} stroke={map.image ? 'none' : '#4a2a14'} strokeWidth={5} strokeLinejoin="miter" />
@@ -66,7 +66,7 @@ export function HouseMap() {
               {map.doors.length > 0 && <p className="text-right text-[13px] text-mist" data-testid="door-count"><b className="font-mono text-xl font-semibold text-brass-lit">{found.length} of {doorTotal(map)}</b> doors found</p>}
             </header>
             <div ref={frame} className="tall:overflow-x-auto"><div className="tall:w-[760px]">
-            <Plan map={map} doors={play.doors} viewId={play.viewId} assets={assets}>
+            <Plan map={map} doors={play.doors} viewId={play.viewId} visited={play.visited} assets={assets}>
               {map.rooms.map((r) => {
                 const to = travelTo(level, play, r.viewIds), xs = r.polygon.map((p) => p.x), ys = r.polygon.map((p) => p.y), x = Math.min(...xs), y = Math.min(...ys);
                 return to && <button key={r.id} data-travel={r.id} aria-label={`Go to ${r.name}`} title={`Go to ${r.name}`} onClick={() => navigate(to, 'turn')} className="absolute rounded-sm hover:bg-[#c98a2b33] focus-visible:bg-[#c98a2b33]" style={{ left: `${x}%`, top: `${y}%`, width: `${Math.max(...xs) - x}%`, height: `${Math.max(...ys) - y}%` }} />;

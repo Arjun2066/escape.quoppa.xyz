@@ -38,7 +38,7 @@ export function Sluice({ puzzle, onSolve }: { puzzle: SluicePuzzle; onSolve: () 
             {puzzle.gates.map((g) => (
               <button key={g.id} data-gate={g.id} disabled={done} onClick={() => turn(g.id, g.label, g.change)} aria-label={`${g.label}: ${steps(Math.abs(g.change))} ${g.change > 0 ? 'in' : 'out'}`} className="group flex min-w-0 flex-1 flex-col items-center gap-1.5 rounded-lg p-1 text-center !opacity-100">
                 <motion.span animate={{ rotate: (turns[g.id] ?? 0) * 90 }} transition={{ type: 'spring', stiffness: 90, damping: 13 }} className="relative grid aspect-square w-full max-w-24 place-items-center rounded-full border-[7px] border-[#a8792f] bg-[#3a2c18] shadow-[0_8px_18px_-8px_#000,inset_0_2px_8px_#000a] transition-[filter] group-hover:brightness-125 phone:max-w-18 wide:max-w-16">
-                  {[0, 90, 180, 270].map((a) => <i key={a} className="absolute top-1/2 left-1/2 size-3 rounded-full bg-[#d8a654]" style={{ transform: `translate(-50%,-50%) rotate(${a}deg) translateX(calc(min(48px, 5.5vw)))` }} />)}
+                  {[0, 90, 180, 270].map((a) => <i key={a} className="absolute size-3 -translate-1/2 rounded-full bg-[#d8a654]" style={{ left: `${50 + 58 * Math.cos((a * Math.PI) / 180)}%`, top: `${50 + 58 * Math.sin((a * Math.PI) / 180)}%` }} />)}
                   <motion.span animate={{ rotate: (turns[g.id] ?? 0) * -90 }} transition={{ type: 'spring', stiffness: 90, damping: 13 }} className="text-[#f0cf8c]">{g.glyph && isGlyph(g.glyph) ? <Glyph name={g.glyph} size={40} /> : <b className="text-lg">{g.label[0]}</b>}</motion.span>
                 </motion.span>
                 <span className="mt-1 text-[14px] leading-tight font-medium text-ivory">{g.label}</span>

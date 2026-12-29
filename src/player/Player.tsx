@@ -93,7 +93,7 @@ export function Player() {
       <AnimatePresence>
         {back && (
           <motion.button key={back} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} onClick={() => g.navigate(back, 'out')} data-testid="step-back"
-            className="glass btn absolute bottom-4 left-4 z-30 h-11 px-4 hover:text-brass-lit wide:bottom-2 wide:left-[7px] wide:w-11 wide:px-0 tall:top-[66px] tall:bottom-auto tall:left-2"><Undo2 size={16} /><span className="wide:sr-only">Step back</span><span className="text-mist wide:sr-only">to {nameOf(back)}</span></motion.button>
+            className="glass btn absolute bottom-4 left-4 z-30 h-11 px-4 hover:text-brass-lit wide:bottom-2 wide:left-[7px] wide:w-11 wide:px-0 tall:top-[66px] tall:bottom-auto tall:left-2"><Undo2 size={16} /><span className="wide:sr-only">Step back</span><span className={`text-mist wide:sr-only ${g.play.equipped ? 'tall:sr-only' : 'tall:max-w-[52vw] tall:truncate'}`}>to {nameOf(back)}</span></motion.button>
         )}
       </AnimatePresence>
       {/* On a phone news arrives at the top, clear of the floor and of what people say. */}

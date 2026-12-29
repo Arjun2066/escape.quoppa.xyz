@@ -42,7 +42,7 @@ export function MapCanvas() {
     const r = e.currentTarget.getBoundingClientRect(), at = (v: number, from: number, size: number) => Math.round(Math.min(100, Math.max(0, ((v - from) / size) * 100)) * 10) / 10;
     editMap((m) => { const d = m.doors.find((x) => x.id === door); if (d) { d.x = at(e.clientX, r.left, r.width); d.y = at(e.clientY, r.top, r.height); } });
   };
-  const drawn = (polygon: Point[]) => { const id = uniqueId('room', map!.rooms.map((r) => r.id)); editMap((m) => { m.rooms.push({ id, name: 'New room', polygon, viewIds: [] }); }); select({ kind: 'map-room', id }); };
+  const drawn = (polygon: Point[]) => { const id = uniqueId('room', map!.rooms.map((r) => r.id)); editMap((m) => { m.rooms.push({ id, name: 'New room', polygon, viewIds: [], secret: false }); }); select({ kind: 'map-room', id }); };
   return (
     <div ref={ref} className="absolute inset-0 grid place-items-center">
       {map ? (
@@ -82,6 +82,7 @@ export function MapInspector() {
       <>
         <Section title="Room on the plan"><div className="space-y-3">
           <Field label="Name"><Text value={room.name} maxLength={40} onChange={(v) => set((r) => { r.name = v; }, 'name')} /></Field>
+          <label className="flex items-center gap-2 text-[13px]"><input type="checkbox" className="size-4 accent-brass" checked={room.secret} onChange={(e) => set((r) => { r.secret = e.target.checked; })} />Show a question mark until the player has been here</label>
           <fieldset><legend className="mb-1.5 text-xs font-medium text-mist">The player is here in</legend>
             {level.views.map((v) => <label key={v.id} className="flex items-center gap-2 py-0.5 text-[13px]"><input type="checkbox" className="size-4 accent-brass" checked={room.viewIds.includes(v.id)} onChange={(e) => set((r) => { r.viewIds = e.target.checked ? [...r.viewIds, v.id] : r.viewIds.filter((x) => x !== v.id); })} />{v.name}</label>)}
           </fieldset>
