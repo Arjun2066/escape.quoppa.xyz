@@ -19,6 +19,7 @@ HOW THE ENGINE WORKS
 - A hotspot runs its first rule whose "when" conditions all pass. Put the most specific rule first and end with one that has an empty "when", so every click gets a response.
 - To use an item on something, test {"type":"itemEquipped","itemId":"..."}. Add a second rule with hasItem that tells the player to take it in hand.
 - When an item is picked up, give the item, set a flag, and hide the hotspot with visibleWhen: [{"type":"flagEquals","flag":"...","value":false}].
+- "journal" is optional. For a mystery with suspects, list the people and clues there and write each clue down with {"type":"addClue","clueId":"..."}. Set said to true when the text is a person's own words.
 - Declare every flag in "flags" with its starting value.
 
 PUZZLES

@@ -84,7 +84,7 @@ export async function loadCartridge(key: string): Promise<Loaded> {
   (await readFiles(key)).forEach((blob, path) => assets.add(path, blob));
   // A room saved halfway through an edit may not validate yet. The editor can still open it.
   const parsed = parseLevel(room.level);
-  return { key, level: parsed.ok ? parsed.level : room.level, assets };
+  return { key, level: parsed.ok ? parsed.level : { ...room.level, journal: room.level.journal ?? { people: [], clues: [] } }, assets };
 }
 
 /* Autosave: any change to the open room is written shortly after the last edit. */

@@ -6,6 +6,8 @@ export interface Progress {
   play: PlayState;
   elapsed: number;
   hintsUsed: Record<string, 1 | 2>;
+  /** Clues written down but not read yet. */
+  unread: string[];
 }
 
 const VERSION = 1, name = (key: string) => `quoppa-progress:${key}`;
@@ -23,22 +25,25 @@ export function restore(raw: unknown, level: LevelDefinition): Progress | null {
     const z = puzzles.get(id);
     return z?.type === 'clutter' ? [[id, list(ids).filter((t) => z.targets.some((x) => x.id === t))] as const] : [];
   });
+  const journal = list(p.journal).filter((id) => level.journal.clues.some((c) => c.id === id));
   return {
     play: {
       viewId: level.views.some((v) => v.id === p.viewId) ? p.viewId : level.startView,
       inventory, flags: { ...level.flags, ...flags },
       equipped: typeof p.equipped === 'string' && inventory.includes(p.equipped) ? p.equipped : null,
       solved: list(p.solved).filter((id) => puzzles.has(id)), found: Object.fromEntries(found),
+      journal,
     },
     elapsed: typeof saved.elapsed === 'number' && saved.elapsed >= 0 ? saved.elapsed : 0,
     hintsUsed: Object.fromEntries(Object.entries(obj(saved.hintsUsed)).filter(([, v]) => v === 1 || v === 2)) as Progress['hintsUsed'],
+    unread: list(saved.unread).filter((id) => journal.includes(id)),
   };
 }
 
 /** Turning around or picking something up to hold it is not progress worth keeping. */
 export function hasStarted(play: PlayState, level: LevelDefinition): boolean {
   const from = initialPlay(level);
-  return play.inventory.length > 0 || play.solved.length > 0 || Object.values(play.found).some((f) => f.length > 0)
+  return play.inventory.length > 0 || play.solved.length > 0 || play.journal.length > 0 || Object.values(play.found).some((f) => f.length > 0)
     || Object.entries(play.flags).some(([k, v]) => v !== (from.flags[k] ?? false));
 }
 

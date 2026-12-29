@@ -13,13 +13,14 @@ import { parseLevel, type Point } from '../types/level.schema';
 import { Diagnostics, type Problem } from '../ui/Diagnostics';
 import { Modal } from '../ui/Modal';
 import { TopBar } from '../ui/TopBar';
+import { JournalInspector, JournalList } from './JournalTab';
 import { ItemsInspector, ItemsList, PuzzlesInspector, PuzzlesList, RoomInspector, RoomList } from './OtherTabs';
 import { PolygonCanvas } from './PolygonCanvas';
 import { SceneInspector, SceneList } from './SceneTab';
 
-const TABS: [Tab, string][] = [['scene', 'Scene'], ['items', 'Items'], ['puzzles', 'Puzzles'], ['room', 'Room']];
-const LISTS = { scene: SceneList, items: ItemsList, puzzles: PuzzlesList, room: RoomList };
-const INSPECTORS = { scene: SceneInspector, items: ItemsInspector, puzzles: PuzzlesInspector, room: RoomInspector };
+const TABS: [Tab, string][] = [['scene', 'Scene'], ['items', 'Items'], ['puzzles', 'Puzzles'], ['journal', 'Journal'], ['room', 'Room']];
+const LISTS = { scene: SceneList, items: ItemsList, puzzles: PuzzlesList, journal: JournalList, room: RoomList };
+const INSPECTORS = { scene: SceneInspector, items: ItemsInspector, puzzles: PuzzlesInspector, journal: JournalInspector, room: RoomInspector };
 
 export function Editor() {
   const { level, assets, play, loadLevel } = useGameStore();
@@ -81,7 +82,7 @@ export function Editor() {
       </TopBar>
       <div className="grid min-h-0 flex-1 grid-cols-[264px_1fr_316px]">
         <aside className="flex min-h-0 flex-col border-r border-line bg-panel">
-          <div className="grid grid-cols-4 gap-1 border-b border-line p-2" role="tablist" aria-label="Editor sections">{TABS.map(([t, l]) => <button key={t} role="tab" aria-selected={e.tab === t} className={`btn h-8 px-0 text-xs ${e.tab === t ? 'bg-raised text-brass-lit' : 'text-mist hover:text-ivory'}`} onClick={() => e.setTab(t)}>{l}</button>)}</div>
+          <div className="flex justify-between border-b border-line p-2" role="tablist" aria-label="Editor sections">{TABS.map(([t, l]) => <button key={t} role="tab" aria-selected={e.tab === t} className={`btn h-8 px-2 text-xs ${e.tab === t ? 'bg-raised text-brass-lit' : 'text-mist hover:text-ivory'}`} onClick={() => e.setTab(t)}>{l}</button>)}</div>
           <div className="min-h-0 flex-1 overflow-y-auto"><List /></div>
         </aside>
         <section className="relative min-w-0 bg-[#07080b]">

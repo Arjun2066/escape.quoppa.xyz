@@ -1,13 +1,15 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Undo2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, NotebookPen, Undo2 } from 'lucide-react';
 import { forwardRef, useEffect, useRef } from 'react';
 import { audio } from '../audio/AudioManager';
+import { hasJournal } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import { Modal } from '../ui/Modal';
 import { TopBar } from '../ui/TopBar';
 import { HintPanel } from './HintPanel';
 import { InspectModal } from './InspectModal';
 import { InventoryDock } from './InventoryDock';
+import { Journal } from './Journal';
 import { PuzzleHost } from './puzzles/PuzzleHost';
 import { Scorecard } from './Scorecard';
 import { Stage } from './Stage';
@@ -24,6 +26,7 @@ export function Player() {
     const srcs = new Set(level.views.flatMap((v) => v.layers.flatMap((l) => [l.src, ...l.states.map((s) => s.src ?? '')])));
     level.puzzles.forEach((p) => p.type === 'clutter' && srcs.add(p.image));
     level.items.forEach((i) => { srcs.add(i.icon); if (i.spin) srcs.add(i.spin.src); });
+    level.journal.people.forEach((p) => srcs.add(p.portrait ?? ''));
     srcs.delete('');
     kept.current = [...srcs].map((s) => { const i = new Image(); i.src = assets.resolve(s); return i; });
   }, [level, assets]);
@@ -47,11 +50,12 @@ export function Player() {
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       const s = useGameStore.getState();
-      if (s.activePuzzle || s.inspecting || s.won || s.introOpen || (e.target as HTMLElement).closest?.('input,textarea,select')) return;
+      if (s.activePuzzle || s.inspecting || s.journalOpen || s.won || s.introOpen || (e.target as HTMLElement).closest?.('input,textarea,select')) return;
       if (e.key === 'ArrowLeft' && view?.nav.left) s.navigate(view.nav.left, 'pan-left');
       if (e.key === 'ArrowRight' && view?.nav.right) s.navigate(view.nav.right, 'pan-right');
       if (e.key === 'Escape') { if (s.dialogue.length) s.dismissDialogue(); else if (back) s.navigate(back, 'out'); }
       if (e.key.toLowerCase() === 'h') s.toggleHint();
+      if (e.key.toLowerCase() === 'j' && s.level && hasJournal(s.level)) s.openJournal();
       const n = Number(e.key);
       if (n >= 1 && s.play.inventory[n - 1]) s.equip(s.play.inventory[n - 1]);
     };
@@ -76,7 +80,7 @@ export function Player() {
       </AnimatePresence>
       <div className="pointer-events-none absolute inset-x-0 bottom-[100px] z-30 flex flex-col items-center gap-3 px-6" aria-live="polite">
         <AnimatePresence mode="popLayout">
-          {g.toasts.map((t) => <ItemToast key={t.id} id={t.id} itemId={t.itemId} />)}
+          {g.toasts.map((t) => (t.clueId !== undefined ? <ClueToast key={t.id} id={t.id} clueId={t.clueId} /> : <ItemToast key={t.id} id={t.id} itemId={t.itemId} />))}
           {line && (
             <motion.button key={line.text} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} onClick={g.dismissDialogue} data-testid="dialogue"
               className="glass pointer-events-auto max-w-2xl rounded-lg px-6 py-3.5 text-center font-note text-[19px] leading-snug text-ivory">
@@ -89,6 +93,7 @@ export function Player() {
       <HintPanel />
       <PuzzleHost />
       <InspectModal />
+      <Journal />
       <Scorecard />
       <AnimatePresence>
         {g.introOpen && (
@@ -126,6 +131,19 @@ const ItemToast = forwardRef<HTMLButtonElement, { id: number; itemId: string }>(
       onClick={() => { dismissToast(id); inspect(itemId); }} className="glass pointer-events-auto flex items-center gap-3 rounded-xl py-2 pr-5 pl-2 text-left">
       <img src={assets.resolve(item.icon)} alt="" className="size-12" />
       <span><b className="block font-display text-[15px] text-brass-lit">{item.name}</b><span className="text-[13px] text-mist">Added to your things. Click to inspect.</span></span>
+    </motion.button>
+  );
+});
+const ClueToast = forwardRef<HTMLButtonElement, { id: number; clueId: string }>(function ClueToast({ id, clueId }, ref) {
+  const { level, dismissToast, openJournal } = useGameStore();
+  const clue = level?.journal.clues.find((c) => c.id === clueId);
+  useEffect(() => { const t = window.setTimeout(() => dismissToast(id), 3200); return () => clearTimeout(t); }, [id, dismissToast]);
+  if (!clue) return null;
+  return (
+    <motion.button ref={ref} layout initial={{ opacity: 0, scale: 0.7, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.5, y: -80 }} transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+      onClick={openJournal} className="glass pointer-events-auto flex items-center gap-3 rounded-xl py-2.5 pr-5 pl-4 text-left">
+      <NotebookPen size={22} className="text-brass" />
+      <span><b className="block font-display text-[15px] text-brass-lit">{clue.title}</b><span className="text-[13px] text-mist">Written in your journal. Click to read.</span></span>
     </motion.button>
   );
 });

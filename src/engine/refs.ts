@@ -12,6 +12,8 @@ export function mapAssets(level: LevelDefinition, visit: Visit): LevelDefinition
   if (l.audio.music) l.audio.music.src = snd(l.audio.music.src);
   l.audio.ambience.forEach((a) => (a.src = snd(a.src)));
   l.items.forEach((i) => { i.icon = img(i.icon); if (i.spin) i.spin.src = img(i.spin.src); });
+  l.journal.people.forEach((p) => { if (p.portrait) p.portrait = img(p.portrait); });
+  l.journal.clues.forEach((c) => { if (c.image) c.image = img(c.image); });
   l.combinations.forEach((c) => acts(c.actions));
   l.puzzles.forEach((p) => {
     acts(p.onSolve);

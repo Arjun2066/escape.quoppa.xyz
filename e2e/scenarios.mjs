@@ -229,4 +229,65 @@ export async function importers({ page, shot, expect }) {
   await page.getByTestId('zip-input').setInputFiles({ name: 'broken.zip', mimeType: 'application/zip', buffer: Buffer.from('nope') });
   await page.getByText('not a readable .zip').waitFor();
 }
+
+/** Find clues, read them, leave and come back, then wire a clue up in the editor. */
+export async function journal({ page, shot, expect }) {
+  const poly = (x, y) => [{ x, y }, { x: x + 12, y }, { x: x + 12, y: y + 20 }, { x, y: y + 20 }];
+  const spot = (id, label, x, then) => ({ id, label, polygon: poly(x, 40), rules: [{ id: 'r', then }] });
+  const long = 'I was in the kitchen from the moment the lamps went out until somebody lit them again. '.repeat(6).trim();
+  const room = {
+    schemaVersion: 1, id: 'boat-house', title: 'The Boat House', startView: 'dock',
+    views: [{ id: 'dock', name: 'Dock', layers: [{ id: 'bg', name: 'bg', depth: 'background', src: 'assets/images/dock.svg' }], hotspots: [
+      spot('rope', 'Cut rope', 12, [{ type: 'addClue', clueId: 'rope' }]),
+      spot('ferryman', 'Ferryman', 32, [{ type: 'showDialogue', text: 'Nobody crossed tonight.' }, { type: 'addClue', clueId: 'crossed', quiet: true }]),
+      spot('cook', 'Kitchen hatch', 52, [{ type: 'addClue', clueId: 'kitchen' }]),
+      { ...spot('boat', 'Rowing boat', 74, []), rules: [{ id: 'a', when: [{ type: 'clueFound', clueId: 'crossed' }], then: [{ type: 'winGame' }] }, { id: 'b', then: [{ type: 'showDialogue', text: 'Not yet.' }] }] }] }],
+    journal: {
+      people: [{ id: 'ferryman', name: 'Tobias Wren', role: 'The ferryman', about: 'Has run the crossing for thirty years.' }, { id: 'cook', name: 'Mrs Alder', role: 'The cook', known: false }],
+      clues: [{ id: 'rope', title: 'The rope was cut', text: 'A clean cut, not a fray.', personId: 'ferryman' }, { id: 'crossed', title: 'Nobody crossed', text: 'Nobody crossed tonight.', personId: 'ferryman', said: true }, { id: 'kitchen', title: 'Where the cook was', text: long, personId: 'cook', said: true }],
+    },
+  };
+  await home(page);
+  expect(!(await page.getByRole('button', { name: /^Journal/ }).count()), 'no journal on the home screen');
+  await page.getByText('AI Level Architect').click();
+  await page.getByLabel('Level JSON').fill(JSON.stringify(room)); await page.getByText('Build this room').click();
+  await page.getByRole('heading', { name: 'The Boat House' }).waitFor();
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  const open = page.getByRole('button', { name: /^Journal/ }), book = page.getByTestId('journal'), right = page.getByTestId('journal-page');
+  const close = async () => { await page.keyboard.press('Escape'); await book.waitFor({ state: 'detached' }); };
+  await open.click(); await right.getByText('The ferryman').waitFor(); await book.getByRole('tab', { name: 'Clues' }).click(); await page.getByText('Nothing yet.').waitFor(); await shot('empty', 500); await close();
+  await hot(page, 'boat'); expect((await page.getByTestId('dialogue').textContent()).includes('Not yet'), 'the clue is needed first');
+  await page.getByTestId('dialogue').click(); await page.getByTestId('dialogue').waitFor({ state: 'detached' });
+  await hot(page, 'rope'); await page.getByText('Written in your journal').waitFor(); await shot('toast', 500);
+  await page.getByText('Written in your journal').click(); await right.getByText('A clean cut').waitFor(); await shot('clue', 500); await close();
+  expect(!(await page.getByTestId('journal-new').count()), 'a clue that has been read is not new');
+  await hot(page, 'ferryman'); await page.getByTestId('dialogue').waitFor(); await page.waitForTimeout(400);
+  expect(!(await page.getByText('Written in your journal').count()), 'a quiet clue is not announced');
+  await page.getByTestId('journal-new').waitFor();
+  await page.reload(); await page.getByRole('button', { name: 'The Boat House', exact: true }).click(); await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByTestId('journal-new').waitFor();
+  await page.keyboard.press('j'); await book.waitFor();
+  await book.getByRole('tab', { name: 'People' }).click();
+  expect((await book.locator('[data-person]').count()) === 1, 'the cook is not known yet');
+  await right.getByText('What they said').waitFor(); await right.getByText('What you know').waitFor(); await shot('person', 500);
+  await right.getByText('“Nobody crossed tonight.”').click(); await right.getByText('Tobias Wren said this').waitFor(); await close();
+  await hot(page, 'cook'); await page.keyboard.press('j'); await book.waitFor();
+  await right.getByText('Mrs Alder said this').waitFor(); await shot('long', 500);
+  await book.getByRole('tab', { name: 'People' }).click(); expect((await book.locator('[data-person]').count()) === 2, 'now the cook is known');
+  const size = page.viewportSize(), b = await book.boundingBox();
+  expect(b.x >= 0 && b.y >= 0 && b.x + b.width <= size.width && b.y + b.height <= size.height, 'the journal fits the screen'); await close();
+
+  await page.getByRole('tab', { name: 'Edit' }).click();
+  await page.getByRole('tab', { name: 'Journal' }).click(); await shot('edit-list', 300);
+  await page.getByRole('button', { name: 'Clue', exact: true }).click(); await page.getByLabel('Title').fill('Wet boots');
+  await page.getByLabel('Kind').selectOption('said');
+  expect((await page.getByTestId('issues').textContent()).includes('1 problem'), 'a quote needs a speaker');
+  await page.getByLabel('Person').selectOption('cook'); expect((await page.getByTestId('issues').textContent()).includes('No problems'), 'the clue is valid'); await shot('edit-clue', 300);
+  await page.getByRole('tab', { name: 'Scene' }).click(); await page.getByRole('button', { name: 'Cut rope' }).first().click();
+  await page.getByLabel('Clue', { exact: true }).selectOption({ label: 'Wet boots' }); await shot('edit-rule', 300);
+  await page.getByRole('tab', { name: 'Play' }).click();
+  await hot(page, 'rope'); await page.getByText('Wet boots').waitFor();
+  await page.waitForTimeout(600); await hot(page, 'boat'); await page.keyboard.press('j'); await book.waitFor();
+  await page.getByTestId('victory').waitFor(); await book.waitFor({ state: 'detached', timeout: 2000 }); await shot('won', 900);
+}
 export { clickShape };

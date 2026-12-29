@@ -14,6 +14,7 @@ export const conditionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('itemEquipped'), itemId: id }),
   z.object({ type: z.literal('flagEquals'), flag: id, value: flagValueSchema }),
   z.object({ type: z.literal('puzzleSolved'), puzzleId: id }),
+  z.object({ type: z.literal('clueFound'), clueId: id }),
 ]);
 
 export const actionSchema = z.discriminatedUnion('type', [
@@ -24,6 +25,8 @@ export const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('openPuzzle'), puzzleId: id }),
   z.object({ type: z.literal('showDialogue'), text: z.string().max(1200), speaker: z.string().max(80).optional() }),
   z.object({ type: z.literal('playSound'), src: asset, volume: z.number().min(0).max(1).optional() }),
+  /** Writes a clue in the journal. A quiet one is not announced, only marked as new. */
+  z.object({ type: z.literal('addClue'), clueId: id, quiet: z.boolean().optional() }),
   z.object({ type: z.literal('winGame') }),
 ]);
 
@@ -149,6 +152,26 @@ export const hintSchema = z.object({
   explicitSolutionText: z.string().min(1).max(600),
 });
 
+export const personSchema = z.object({
+  id,
+  name: z.string().min(1).max(60),
+  role: z.string().max(80).default(''),
+  about: z.string().max(600).default(''),
+  portrait: asset.optional(),
+  /** Listed from the start. Otherwise they appear with the first clue about them. */
+  known: z.boolean().default(true),
+});
+export const clueSchema = z.object({
+  id,
+  title: z.string().min(1).max(80),
+  text: z.string().min(1).max(600),
+  /** Who said it, or who it is about. */
+  personId: id.optional(),
+  /** The text is that person's own words. */
+  said: z.boolean().default(false),
+  image: asset.optional(),
+});
+
 const loopSchema = z.object({ src: asset, volume: z.number().min(0).max(1).default(0.4) });
 
 const levelShape = z.object({
@@ -170,6 +193,8 @@ const levelShape = z.object({
   puzzles: z.array(puzzleSchema).default([]),
   views: z.array(viewSchema).min(1, 'A room needs at least one view').max(40),
   hints: z.array(hintSchema).default([]),
+  /** The player's notebook. It is only shown in rooms that use it. */
+  journal: z.object({ people: z.array(personSchema).max(30).default([]), clues: z.array(clueSchema).max(200).default([]) }).default({ people: [], clues: [] }),
   victory: z.object({ title: z.string().max(100).default('You escaped'), text: z.string().max(800).default('') }).default({ title: 'You escaped', text: '' }),
 });
 
@@ -178,6 +203,7 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
   const views = new Set(level.views.map((v) => v.id));
   const items = new Set(level.items.map((i) => i.id));
   const puzzles = new Set(level.puzzles.map((p) => p.id));
+  const clues = new Set(level.journal.clues.map((c) => c.id)), people = new Set(level.journal.people.map((p) => p.id));
   const bad = (path: (string | number)[], message: string) => ctx.addIssue({ code: 'custom', path, message });
   const unique = (list: { id: string }[], path: (string | number)[], what: string) => {
     const seen = new Set<string>();
@@ -187,14 +213,22 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
     list.forEach((c, i) => {
       if ('itemId' in c && !items.has(c.itemId)) bad([...path, i, 'itemId'], `No item called "${c.itemId}"`);
       if ('puzzleId' in c && !puzzles.has(c.puzzleId)) bad([...path, i, 'puzzleId'], `No puzzle called "${c.puzzleId}"`);
+      if ('clueId' in c && !clues.has(c.clueId)) bad([...path, i, 'clueId'], `No clue called "${c.clueId}"`);
     });
   const acts = (list: Action[], path: (string | number)[]) =>
     list.forEach((a, i) => {
       if ('itemId' in a && !items.has(a.itemId)) bad([...path, i, 'itemId'], `No item called "${a.itemId}"`);
       if ('puzzleId' in a && !puzzles.has(a.puzzleId)) bad([...path, i, 'puzzleId'], `No puzzle called "${a.puzzleId}"`);
+      if ('clueId' in a && !clues.has(a.clueId)) bad([...path, i, 'clueId'], `No clue called "${a.clueId}"`);
       if ('viewId' in a && !views.has(a.viewId)) bad([...path, i, 'viewId'], `No view called "${a.viewId}"`);
     });
 
+  unique(level.journal.clues, ['journal', 'clues'], 'clue');
+  unique(level.journal.people, ['journal', 'people'], 'person');
+  level.journal.clues.forEach((c, i) => {
+    if (c.personId && !people.has(c.personId)) bad(['journal', 'clues', i, 'personId'], `No person called "${c.personId}"`);
+    if (c.said && !c.personId) bad(['journal', 'clues', i, 'personId'], 'Choose who said this');
+  });
   unique(level.views, ['views'], 'view');
   unique(level.items, ['items'], 'item');
   unique(level.puzzles, ['puzzles'], 'puzzle');
@@ -249,6 +283,8 @@ export type NotePuzzle = z.infer<typeof noteSchema>;
 export type ClutterPuzzle = z.infer<typeof clutterSchema>;
 export type Item = z.infer<typeof itemSchema>;
 export type Combination = z.infer<typeof combinationSchema>;
+export type Person = z.infer<typeof personSchema>;
+export type Clue = z.infer<typeof clueSchema>;
 export type Hint = z.infer<typeof hintSchema>;
 export type LevelDefinition = z.infer<typeof levelSchema>;
 
