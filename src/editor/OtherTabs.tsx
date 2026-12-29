@@ -1,5 +1,7 @@
-import { AudioLines, Combine, Crosshair, KeyRound, LayoutGrid, LockKeyhole, ScanSearch, ScrollText, X } from 'lucide-react';
-import type { Chapter, Hint, Item, LevelDefinition, PlacePuzzle, Puzzle, TonesPuzzle } from '../types/level.schema';
+import { useState } from 'react';
+import { AudioLines, Combine, Crosshair, KeyRound, LayoutGrid, LockKeyhole, ScanSearch, ScrollText, X, FlipHorizontal2, Waves } from 'lucide-react';
+import { mirrorAnswer, sluiceMoves, traceLight } from '../engine/solve';
+import type { Chapter, Hint, Item, LevelDefinition, MirrorsPuzzle, PlacePuzzle, Puzzle, SluicePuzzle, TonesPuzzle } from '../types/level.schema';
 import { allFlags, uniqueId } from '../engine/edit';
 import { itemIconSvg } from '../engine/placeholders';
 import { Board } from '../player/puzzles/Place';
@@ -78,7 +80,7 @@ export function ItemsInspector() {
 }
 
 /* Puzzles */
-const KINDS = { keypad: ['Keypad', KeyRound], dial: ['Dial', LockKeyhole], note: ['Note', ScrollText], clutter: ['Hidden objects', ScanSearch], place: ['Placing', LayoutGrid], tones: ['Musical stones', AudioLines] } as const;
+const KINDS = { keypad: ['Keypad', KeyRound], dial: ['Dial', LockKeyhole], note: ['Note', ScrollText], clutter: ['Hidden objects', ScanSearch], place: ['Placing', LayoutGrid], tones: ['Musical stones', AudioLines], sluice: ['Water gates', Waves], mirrors: ['Mirrors', FlipHorizontal2] } as const;
 export function PuzzlesList() {
   const level = useLevel(), { puzzleId, setPuzzle, edit } = useEditorStore();
   const add = (type: Puzzle['type']) => {
@@ -88,6 +90,8 @@ export function PuzzlesList() {
       : type === 'dial' ? { ...base, type, title: 'New dial', rings: [0, 1, 2].map(() => ['sun', 'moon', 'star', 'key', 'eye', 'gear']), solution: ['sun', 'moon', 'star'], prompt: '' }
       : type === 'note' ? { ...base, type, title: 'New note', style: 'parchment', pages: [{ heading: 'A note', body: 'Write something worth finding.' }] }
       : type === 'place' ? { ...base, type, title: 'New placing puzzle', prompt: '', notes: ['The first one goes on the left.'], showScore: true, bigPictures: false, wrongText: '', pieces: [1, 2, 3].map((n) => ({ id: `piece-${n}`, label: `Piece ${n}` })), places: [1, 2, 3].map((n) => ({ id: `place-${n}`, label: '', x: n * 25, y: 50, answer: `piece-${n}`, accepts: [] })) }
+      : type === 'sluice' ? { ...base, type, title: 'New water gates', prompt: 'Bring the water to the door.', start: 10, max: 10, goal: 4, gates: [{ id: 'gate-1', label: 'Fish', glyph: 'fish', change: -3 }, { id: 'gate-2', label: 'Turtle', glyph: 'turtle', change: -2 }, { id: 'gate-3', label: 'Crocodile', glyph: 'crocodile', change: 2 }] }
+      : type === 'mirrors' ? { ...base, type, title: 'New mirrors', prompt: 'Bring the light to the lamp.', cols: 6, rows: 4, source: { col: 0, row: 3, dir: 'right' }, target: { col: 5, row: 0, label: '' }, mirrors: [{ id: 'mirror-1', col: 3, row: 3, turned: true }, { id: 'mirror-2', col: 3, row: 0, turned: true }], walls: [] }
       : type === 'tones' ? { ...base, type, title: 'New musical stones', prompt: 'Strike them from the lowest to the highest.', pillars: [[1, 392], [2, 196], [3, 294]].map(([n, hz]) => ({ id: `stone-${n}`, label: `Stone ${n}`, hz, size: 1 - (hz - 196) / 220 })), solution: ['stone-2', 'stone-3', 'stone-1'] }
       : { ...base, type, title: 'New search', image: view.layers[0].src, prompt: '', targets: [{ id: 'target-1', label: 'First object', polygon: [{ x: 44, y: 42 }, { x: 56, y: 42 }, { x: 56, y: 60 }, { x: 44, y: 60 }] }] };
     edit((l) => { l.puzzles.push(p); });
@@ -137,6 +141,8 @@ export function PuzzlesInspector() {
             <button className="btn-line w-full" disabled={p.pages.length >= 20} onClick={() => set((d) => { if (d.type === 'note') d.pages.push({ heading: '', body: '' }); })}>Add page</button>
           </>}
           {p.type === 'place' && <PlaceFields p={p} set={(fn, k) => set((d) => { if (d.type === 'place') fn(d); }, k)} />}
+          {p.type === 'sluice' && <SluiceFields p={p} set={(fn, k) => set((d) => { if (d.type === 'sluice') fn(d); }, k)} />}
+          {p.type === 'mirrors' && <MirrorsFields p={p} set={(fn, k) => set((d) => { if (d.type === 'mirrors') fn(d); }, k)} />}
           {p.type === 'tones' && <TonesFields p={p} set={(fn, k) => set((d) => { if (d.type === 'tones') fn(d); }, k)} />}
           {p.type === 'clutter' && <>
             <ImageField label="Scene" src={p.image} onChange={(s) => set((d) => { if (d.type === 'clutter') d.image = s; })} />
@@ -148,6 +154,53 @@ export function PuzzlesInspector() {
       </Section>
       <Section title={p.type === 'note' ? 'After reading it' : 'When it is solved'}><ActionList value={p.onSolve} onChange={(a) => set((d) => { d.onSolve = a; }, 'solve')} /></Section>
       <div className="p-4"><DeleteButton label="Delete puzzle" onClick={async () => { if (!(await ask({ title: `Delete "${p.title}"?`, body: 'Actions that open it are removed too. You can undo this.', confirm: 'Delete puzzle', danger: true }))) return; edit((l) => { l.puzzles = l.puzzles.filter((x) => x.id !== p.id); }); setPuzzle(null); }} /></div>
+    </>
+  );
+}
+function SluiceFields({ p, set }: { p: SluicePuzzle; set: (fn: (d: SluicePuzzle) => void, k?: string) => void }) {
+  const way = sluiceMoves(p);
+  return (
+    <>
+      <Num label="Water at the start" min={0} max={p.max} value={p.start} onChange={(n) => set((d) => { d.start = n; }, 'start')} />
+      <Num label="Water it must come to" min={0} max={p.max} value={p.goal} onChange={(n) => set((d) => { d.goal = n; }, 'goal')} />
+      <Num label="Steps in the tank" min={2} max={30} value={p.max} onChange={(n) => set((d) => { d.max = n; }, 'max')} />
+      <div><span className="mb-1.5 block text-xs font-medium text-mist">Gates</span>
+        <ul className="space-y-2">{p.gates.map((g, i) => <li key={g.id} className="space-y-1.5 rounded-lg border border-line bg-raised/60 p-2.5">
+          <div className="flex items-center gap-1"><Text aria-label="Gate name" value={g.label} maxLength={40} onChange={(v) => set((d) => { d.gates[i].label = v; }, `gate-${g.id}`)} /><button className="icon-btn !size-8" aria-label={`Remove ${g.label}`} disabled={p.gates.length <= 2} onClick={() => set((d) => { d.gates.splice(i, 1); })}><X size={15} /></button></div>
+          <Select aria-label="Engraving" value={g.glyph ?? ''} options={[['', 'First letter'], ...GLYPH_NAMES.map((n) => [n, n[0].toUpperCase() + n.slice(1)] as const)]} onChange={(v) => set((d) => { d.gates[i].glyph = v || undefined; })} />
+          <Num label="Steps in, or out if below 0" min={-30} max={30} value={g.change} onChange={(n) => set((d) => { d.gates[i].change = n || 1; }, `change-${g.id}`)} /></li>)}</ul>
+        <button className="btn-line mt-2 w-full" disabled={p.gates.length >= 5} onClick={() => set((d) => { d.gates.push({ id: uniqueId('gate', d.gates.map((x) => x.id)), label: `Gate ${d.gates.length + 1}`, change: 1 }); })}>Add gate</button></div>
+      <p className="text-[13px] text-mist">{way?.length ? `Shortest way: ${way.map((id) => p.gates.find((g) => g.id === id)!.label).join(', ')}.` : way ? 'The water is already there.' : 'These gates can never bring the water to that step.'}</p>
+    </>
+  );
+}
+type Tool = 'mirror' | 'wall' | 'source' | 'target';
+function MirrorsFields({ p, set }: { p: MirrorsPuzzle; set: (fn: (d: MirrorsPuzzle) => void, k?: string) => void }) {
+  const [tool, setTool] = useState<Tool>('mirror');
+  const start = p.mirrors.filter((m) => m.turned).map((m) => m.id), answer = mirrorAnswer(p);
+  const at = (c: { col: number; row: number }, col: number, row: number) => c.col === col && c.row === row;
+  const click = (col: number, row: number) => set((d) => {
+    const mirror = d.mirrors.findIndex((m) => at(m, col, row)), wall = d.walls.findIndex((w) => at(w, col, row)), busy = at(d.source, col, row) || at(d.target, col, row);
+    if (tool === 'mirror' && mirror >= 0) { if (!d.mirrors[mirror].turned) d.mirrors[mirror].turned = true; else if (d.mirrors.length > 2) d.mirrors.splice(mirror, 1); else d.mirrors[mirror].turned = false; return; }
+    if (tool === 'wall' && wall >= 0) { d.walls.splice(wall, 1); return; }
+    if (busy || mirror >= 0 || wall >= 0) return;
+    if (tool === 'mirror' && d.mirrors.length < 10) d.mirrors.push({ id: uniqueId('mirror', d.mirrors.map((m) => m.id)), col, row, turned: false });
+    if (tool === 'wall') d.walls.push({ col, row });
+    if (tool === 'source') Object.assign(d.source, { col, row });
+    if (tool === 'target') Object.assign(d.target, { col, row });
+  });
+  const used = [p.source, p.target, ...p.mirrors, ...p.walls], minCols = Math.max(3, ...used.map((c) => c.col + 1)), minRows = Math.max(3, ...used.map((c) => c.row + 1));
+  return (
+    <>
+      <Num label="Squares across" min={minCols} max={12} value={p.cols} onChange={(n) => set((d) => { d.cols = Math.max(minCols, n); }, 'cols')} />
+      <Num label="Squares down" min={minRows} max={8} value={p.rows} onChange={(n) => set((d) => { d.rows = Math.max(minRows, n); }, 'rows')} />
+      <Field label="Clicking a square puts down"><Select value={tool} options={[['mirror', 'A mirror. Click again to turn it, then to remove it'], ['wall', 'A wall'], ['source', 'The light'], ['target', 'Where the light should go']]} onChange={(v) => setTool(v as Tool)} /></Field>
+      <div className="grid gap-0.5 rounded-lg border border-line bg-obsidian p-1" style={{ gridTemplateColumns: `repeat(${p.cols}, 1fr)` }}>
+        {Array.from({ length: p.cols * p.rows }, (_, i) => { const col = i % p.cols, row = Math.floor(i / p.cols), m = p.mirrors.find((x) => at(x, col, row)), what = at(p.source, col, row) ? 'light' : at(p.target, col, row) ? 'goal' : m ? 'mirror' : p.walls.some((w) => at(w, col, row)) ? 'wall' : 'empty'; return (
+          <button key={i} aria-label={`Square ${col + 1}, ${row + 1}: ${what}`} onClick={() => click(col, row)} className={`grid aspect-square place-items-center rounded-sm text-sm font-bold ${what === 'light' ? 'bg-[#dfe8f8] text-black' : what === 'goal' ? 'bg-brass text-black' : what === 'wall' ? 'bg-[#756a56]' : 'bg-raised text-brass-lit hover:bg-line'}`}>{what === 'light' ? { up: '↑', right: '→', down: '↓', left: '←' }[p.source.dir] : what === 'goal' ? '★' : m ? (m.turned ? '\\' : '/') : ''}</button>); })}
+      </div>
+      <Field label="The light is going"><Select value={p.source.dir} options={[['up', 'Up'], ['right', 'Right'], ['down', 'Down'], ['left', 'Left']]} onChange={(v) => set((d) => { d.source.dir = v as MirrorsPuzzle['source']['dir']; })} /></Field>
+      <p className="text-[13px] text-mist">{traceLight(p, start).lit ? 'The light already gets there. Turn a mirror so the player has something to do.' : answer ? `It can be solved. ${p.mirrors.filter((m) => m.turned !== answer.includes(m.id)).length} to turn.` : 'The light can never get there.'}</p>
     </>
   );
 }

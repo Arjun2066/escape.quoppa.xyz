@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { mirrorAnswer, sluiceMoves, traceLight } from '../engine/solve';
 
 /** Percentages of the stage. The stage is always 16:9, so rooms scale identically on every display. */
 const pct = z.number().min(-20).max(120);
@@ -161,7 +162,32 @@ export const tonesSchema = z.object({
   /** Which to strike, in order. */
   solution: z.array(id).min(3).max(12),
 });
-export const puzzleSchema = z.discriminatedUnion('type', [keypadSchema, dialSchema, noteSchema, clutterSchema, placeSchema, tonesSchema]);
+export const sluiceSchema = z.object({
+  ...puzzleBase,
+  type: z.literal('sluice'),
+  prompt: z.string().max(200).default(''),
+  /** How many steps of water there are now, how many the tank holds, and how many it must come to. */
+  start: z.number().int().min(0).max(30),
+  max: z.number().int().min(2).max(30),
+  goal: z.number().int().min(0).max(30),
+  /** Each gate adds water, or takes it away when change is below zero. It will not turn if the tank would overflow or run dry. */
+  gates: z.array(z.object({ id, label: z.string().min(1).max(40), glyph: z.string().max(24).optional(), change: z.number().int().min(-30).max(30).refine((n) => n !== 0, 'A gate has to change something') })).min(2).max(5),
+});
+const cell = { col: z.number().int().min(0).max(11), row: z.number().int().min(0).max(7) };
+export const mirrorsSchema = z.object({
+  ...puzzleBase,
+  type: z.literal('mirrors'),
+  prompt: z.string().max(200).default(''),
+  cols: z.number().int().min(3).max(12),
+  rows: z.number().int().min(3).max(8),
+  /** Where the light comes in, and which way it is going. */
+  source: z.object({ ...cell, dir: z.enum(['up', 'right', 'down', 'left']) }),
+  target: z.object({ ...cell, label: z.string().max(40).default('') }),
+  /** Each one leans like a slash, or like a backslash once it is turned. */
+  mirrors: z.array(z.object({ id, ...cell, turned: z.boolean().default(false) })).min(2).max(10),
+  walls: z.array(z.object(cell)).max(60).default([]),
+});
+export const puzzleSchema = z.discriminatedUnion('type', [keypadSchema, dialSchema, noteSchema, clutterSchema, placeSchema, tonesSchema, sluiceSchema, mirrorsSchema]);
 
 export const itemSchema = z.object({
   id,
@@ -199,6 +225,8 @@ export const personSchema = z.object({
   portrait: asset.optional(),
   /** Listed from the start. Otherwise they appear with the first clue about them. */
   known: z.boolean().default(true),
+  /** What the page says once the player knows better. The first one whose conditions all pass is used. */
+  later: z.array(z.object({ when: z.array(conditionSchema).min(1), name: z.string().min(1).max(60).optional(), role: z.string().max(80).optional(), about: z.string().max(600).optional(), portrait: asset.optional() })).max(6).default([]),
 });
 export const clueSchema = z.object({
   id,
@@ -257,7 +285,9 @@ const levelShape = z.object({
   map: mapSchema.optional(),
   victory: z.object({ title: z.string().max(100).default('You escaped'), text: z.string().max(800).default(''),
     /** More chapters are coming, so the player's place is kept for them. */
-    toBeContinued: z.boolean().default(false) }).default({ title: 'You escaped', text: '', toBeContinued: false }),
+    toBeContinued: z.boolean().default(false),
+    /** Other ways it can end. The first one whose conditions all pass is shown in place of the words above. */
+    endings: z.array(z.object({ id, when: z.array(conditionSchema).min(1), title: z.string().min(1).max(100), text: z.string().max(1500).default(''), image: asset.optional() })).max(8).default([]) }).default({ title: 'You escaped', text: '', toBeContinued: false, endings: [] }),
 });
 
 /** Structure plus cross-references: every id a rule mentions has to exist. */
@@ -342,6 +372,19 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
       unique(p.pillars, ['puzzles', pi, 'pillars'], 'pillar');
       p.solution.forEach((s, i) => !p.pillars.some((x) => x.id === s) && bad(['puzzles', pi, 'solution', i], `No pillar called "${s}"`));
     }
+    if (p.type === 'sluice') {
+      unique(p.gates, ['puzzles', pi, 'gates'], 'gate');
+      if (p.start > p.max || p.goal > p.max) bad(['puzzles', pi, 'max'], 'The tank is too small for that much water');
+      else if (p.start === p.goal) bad(['puzzles', pi, 'goal'], 'The water is already there');
+      else if (!sluiceMoves(p)) bad(['puzzles', pi, 'goal'], 'These gates can never bring the water to that step');
+    }
+    if (p.type === 'mirrors') {
+      unique(p.mirrors, ['puzzles', pi, 'mirrors'], 'mirror');
+      const used = new Set<string>();
+      [p.source, p.target, ...p.mirrors, ...p.walls].forEach((c) => { const k = `${c.col},${c.row}`; if (c.col >= p.cols || c.row >= p.rows) bad(['puzzles', pi, 'cols'], `Square ${k} is off the board`); if (used.has(k)) bad(['puzzles', pi, 'mirrors'], `Two things are on square ${k}`); used.add(k); });
+      if (traceLight(p, p.mirrors.filter((m) => m.turned).map((m) => m.id)).lit) bad(['puzzles', pi, 'mirrors'], 'The light already gets there');
+      else if (!mirrorAnswer(p)) bad(['puzzles', pi, 'mirrors'], 'The light can never get there');
+    }
     if (p.type === 'keypad' && p.mode === 'numeric' && !/^\d+$/.test(p.solution)) bad(['puzzles', pi, 'solution'], 'A numeric keypad needs a numeric code');
   });
   level.combinations.forEach((c, ci) => {
@@ -349,6 +392,9 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
     acts(c.actions, ['combinations', ci, 'actions']);
   });
   level.hints.forEach((h, hi) => conds(h.when, ['hints', hi, 'when']));
+  level.journal.people.forEach((p, i) => p.later.forEach((x, k) => conds(x.when, ['journal', 'people', i, 'later', k, 'when'])));
+  unique(level.victory.endings, ['victory', 'endings'], 'ending');
+  level.victory.endings.forEach((e, i) => conds(e.when, ['victory', 'endings', i, 'when']));
 });
 
 export type Point = z.infer<typeof pointSchema>;
@@ -373,6 +419,8 @@ export type MapRoom = HousePlan['rooms'][number];
 export type Door = HousePlan['doors'][number];
 export type PlacePuzzle = z.infer<typeof placeSchema>;
 export type TonesPuzzle = z.infer<typeof tonesSchema>;
+export type SluicePuzzle = z.infer<typeof sluiceSchema>;
+export type MirrorsPuzzle = z.infer<typeof mirrorsSchema>;
 export type Chapter = LevelDefinition['chapters'][number];
 export type Hint = z.infer<typeof hintSchema>;
 export type LevelDefinition = z.infer<typeof levelSchema>;

@@ -23,6 +23,7 @@ HOW THE ENGINE WORKS
 - "map" is optional and suits buildings with several rooms. Draw each room as a polygon, link it to its views, and mark doors with {"type":"markDoor","doorId":"..."}.
 - "onEnter" on a view runs each time the player walks in. Use it with flags and layer states for things that change while they were away.
 - {"type":"scare"} turns the screen black for a moment. Use it once or twice at most, and say what the room is about in "contentNote".
+- A person in the journal can have "later": pages that replace theirs once some conditions pass. "victory" can have "endings" in the same way.
 - Declare every flag in "flags" with its starting value.
 
 PUZZLES
@@ -31,11 +32,13 @@ PUZZLES
 - note: 1 to 5 pages of in-world writing. Its onSolve runs when the player puts it down.
 - place: pieces go into places, such as guests into seats or letters into order. Each place names its answer. Put what the player needs to work it out in notes.
 - tones: 3 to 8 stones to strike in order. Say the order in words or a carving, and set size so thicker ones have a lower hz.
+- sluice: 2 to 5 gates that add or take away steps of water. start, goal and max are whole numbers, and some order of gates must reach goal without passing 0 or max.
+- mirrors: a board of squares where the player turns mirrors to carry light from source to target. A mirror leans like / and like \\\\ once turned. Leave it unlit at the start.
 - clutter: 5 to 8 targets, each a polygon inside the puzzle image.
 
 DESIGN RULES
 - Build one chain of 6 to 10 steps that can always be finished. Every code or symbol order must be discoverable inside the room.
-- Include at least one combination of two items and at least three of the six puzzle types.
+- Include at least one combination of two items and at least three of the eight puzzle types.
 - One hotspot must end the game with {"type":"winGame"}.
 - Write one hint per step, in order. requiredFlagNotSet names the flag that step sets. The nudge points at an idea. The explicit text gives the exact action.
 - Leave out audio unless you were given files.

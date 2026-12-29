@@ -4,8 +4,10 @@ import { Modal } from '../../ui/Modal';
 import { Clutter } from './Clutter';
 import { Dial } from './Dial';
 import { Keypad } from './Keypad';
+import { Mirrors } from './Mirrors';
 import { Note } from './Note';
 import { Place } from './Place';
+import { Sluice } from './Sluice';
 import { Tones } from './Tones';
 
 export function PuzzleHost() {
@@ -18,6 +20,8 @@ export function PuzzleHost() {
         // Reading a note to the end is what "solves" it, so closing one counts.
         <Modal key={p.id} label={p.title} bare={p.type !== 'dial'} fit={p.type === 'dial' || p.type === 'keypad'} className={p.type === 'dial' ? 'px-8 py-7 phone:p-0' : ''} onClose={p.type === 'note' ? solve : closePuzzle}>
           {p.type === 'keypad' && <Keypad puzzle={p} onSolve={solve} />}
+          {p.type === 'sluice' && <Sluice puzzle={p} onSolve={solve} />}
+          {p.type === 'mirrors' && <Mirrors puzzle={p} onSolve={solve} />}
           {p.type === 'tones' && <Tones puzzle={p} onSolve={solve} />}
           {p.type === 'dial' && <Dial puzzle={p} onSolve={solve} />}
           {p.type === 'note' && <Note puzzle={p} assets={assets} onDone={solve} />}

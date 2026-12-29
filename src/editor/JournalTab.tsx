@@ -11,7 +11,7 @@ const useJournal = () => useGameStore((s) => s.level!).journal;
 
 export function JournalList() {
   const { people, clues } = useJournal(), { selection, select, edit } = useEditorStore();
-  const addPerson = () => { const id = uniqueId('person', people.map((p) => p.id)); edit((l) => { l.journal.people.push({ id, name: 'New person', role: '', about: '', known: true }); }); select({ kind: 'person', id }); };
+  const addPerson = () => { const id = uniqueId('person', people.map((p) => p.id)); edit((l) => { l.journal.people.push({ id, name: 'New person', role: '', about: '', known: true, later: [] }); }); select({ kind: 'person', id }); };
   const addClue = () => { const id = uniqueId('clue', clues.map((c) => c.id)); edit((l) => { l.journal.clues.push({ id, title: 'New clue', text: 'What the player learns.', said: false }); }); select({ kind: 'clue', id }); };
   return (
     <>

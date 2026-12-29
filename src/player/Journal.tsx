@@ -20,7 +20,7 @@ function Notebook() {
   const [tab, setTab] = useState<Tab>(clues.length || !people.length ? 'clues' : 'people');
   const [clueId, setClue] = useState(clues.at(-1)?.id), [personId, setPerson] = useState(people[0]?.id);
   const clue = clues.find((c) => c.id === clueId), person = people.find((p) => p.id === personId);
-  const who = (id?: string) => level!.journal.people.find((p) => p.id === id);
+  const who = (id?: string) => people.find((p) => p.id === id);
   const list = useRef<HTMLUListElement>(null);
   useEffect(() => { if (tab === 'clues' && clueId) readClue(clueId); }, [tab, clueId, readClue]);
   useEffect(() => { list.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' }); }, [tab]);

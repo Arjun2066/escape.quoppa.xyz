@@ -116,7 +116,12 @@ export const currentHint = (level: LevelDefinition, s: PlayState): Hint | undefi
 
 /** Everyone the journal should list by now. */
 export const knownPeople = (level: LevelDefinition, s: PlayState): Person[] =>
-  level.journal.people.filter((p) => p.known || level.journal.clues.some((c) => c.personId === p.id && s.journal.includes(c.id)));
+  level.journal.people.filter((p) => p.known || level.journal.clues.some((c) => c.personId === p.id && s.journal.includes(c.id))).map((p) => {
+    const now = p.later.find((x) => checkAll(x.when, s));
+    return now ? { ...p, name: now.name ?? p.name, role: now.role ?? p.role, about: now.about ?? p.about, portrait: now.portrait ?? p.portrait } : p;
+  });
+/** How the story ends for this player. */
+export const endingFor = (level: LevelDefinition, s: PlayState): { title: string; text: string; image?: string } => level.victory.endings.find((e) => checkAll(e.when, s)) ?? level.victory;
 export const hasJournal = (level: LevelDefinition) => level.journal.people.length + level.journal.clues.length > 0;
 
 /** The last few strikes, up to where they still fit the start of the tune. */

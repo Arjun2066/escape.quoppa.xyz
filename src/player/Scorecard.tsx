@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Copy, Download, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
-import { doorTotal, formatTime } from '../engine/logic';
+import { doorTotal, endingFor, formatTime } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import { readyToLeave } from '../store/useLibrary';
 import { Modal } from '../ui/Modal';
@@ -14,7 +14,8 @@ export function Scorecard() {
   const { won, level, elapsed, hintsUsed, play, reset, exitToHub, assets } = useGameStore();
   const [copied, setCopied] = useState(false);
   if (!level) return null;
-  const cover = level.cover ?? level.views.find((v) => v.id === level.startView)?.layers[0].src;
+  const ending = endingFor(level, play);
+  const cover = ending.image ?? level.cover ?? level.views.find((v) => v.id === level.startView)?.layers[0].src;
   const puzzles = level.puzzles.filter((p) => p.type !== 'note');
   const solved = puzzles.filter((p) => play.solved.includes(p.id)).length;
   const hints = Object.keys(hintsUsed).length, answers = Object.values(hintsUsed).filter((v) => v === 2).length;
@@ -54,12 +55,12 @@ export function Scorecard() {
             {cover && <motion.img src={assets.resolve(cover)} alt="" initial={{ scale: 1.25 }} animate={{ scale: 1.02 }} transition={{ duration: 5, ease: 'easeOut' }} className="size-full object-cover" />}
             <div className="absolute inset-0 bg-linear-to-t from-[#0f1117] to-transparent" />
             <div className="absolute inset-x-8 bottom-4">
-              <h2 className="font-display text-4xl font-bold text-ivory phone:text-2xl">{level.victory.title}</h2>
+              <h2 className="font-display text-4xl font-bold text-ivory phone:text-2xl">{ending.title}</h2>
               <p className="mt-1 font-display text-lg text-brass-lit">{rank}</p>
             </div>
           </div>
           <div className="px-8 pt-4 pb-8 phone:px-4 phone:pb-4">
-            {level.victory.text && <p className="text-[15px] whitespace-pre-line text-ivory/85">{level.victory.text}</p>}
+            {ending.text && <p className="text-[15px] whitespace-pre-line text-ivory/85">{ending.text}</p>}
             {more && <p className="mt-3 text-[13px] text-mist">Your place is saved, so you can go on from here when the next chapter arrives.</p>}
             <dl className="mt-6 grid auto-cols-fr grid-flow-col divide-x divide-line rounded-lg border border-line bg-obsidian/60">
               {stats.map(([k, v], i) => (

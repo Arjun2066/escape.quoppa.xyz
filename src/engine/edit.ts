@@ -24,6 +24,8 @@ export function pruneReferences(level: LevelDefinition): LevelDefinition {
   level.combinations.forEach((c) => (c.actions = c.actions.filter(alive)));
   level.puzzles.forEach((p) => (p.onSolve = p.onSolve.filter(alive)));
   level.hints.forEach((h) => (h.when = h.when.filter(alive)));
+  level.journal.people.forEach((p) => (p.later = p.later.filter((x) => x.when.every(alive))));
+  level.victory.endings = level.victory.endings.filter((e) => e.when.every(alive));
   level.views.forEach((v) => {
     if (v.parentId && !views.has(v.parentId)) delete v.parentId;
     for (const d of ['left', 'right', 'back'] as const) { const t = v.nav[d]; if (t && !views.has(t)) delete v.nav[d]; }
