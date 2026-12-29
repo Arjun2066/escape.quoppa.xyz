@@ -1,8 +1,10 @@
 import { ArrowLeft, Flashlight, Lightbulb, Maximize, Pencil, Play, RotateCcw, Timer, Volume2, VolumeX } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { formatTime } from '../engine/logic';
+import { hasStarted } from '../engine/progress';
 import { audio } from '../audio/AudioManager';
 import { useGameStore } from '../store/useGameStore';
+import { ask } from './Ask';
 import { readyToLeave, useLibrary } from '../store/useLibrary';
 
 const SAVE_TEXT = { idle: 'Your changes will be saved as a new room', saving: 'Saving…', saved: 'Saved in this browser', error: 'Could not save. Export a .zip' };
@@ -13,6 +15,10 @@ export function TopBar({ children }: { children?: ReactNode }) {
   const editing = g.mode === 'edit';
   const view = g.level?.views.find((v) => v.id === g.play.viewId);
   const leave = async () => { if (await readyToLeave()) g.exitToHub(); };
+  const restart = async () => {
+    const losing = !editing && !g.won && g.level && hasStarted(g.play, g.level);
+    if (!losing || await ask({ title: 'Start this room again?', body: 'You will lose your place, your things and your time.', confirm: 'Start again', danger: true })) g.reset();
+  };
   const mute = () => { audio.unlock(); audio.setMuted(!muted); setMuted(!muted); };
   return (
     <header className={`z-40 grid grid-cols-[1fr_auto_1fr] items-center gap-4 ${editing ? 'h-14 border-b border-line bg-panel px-3' : 'pointer-events-none absolute inset-x-0 top-0 p-3 [&>*]:pointer-events-auto'}`}>
@@ -40,7 +46,7 @@ export function TopBar({ children }: { children?: ReactNode }) {
           </>
         )}
         <button className="icon-btn" onClick={mute} aria-label={muted ? 'Turn sound on' : 'Turn sound off'} title={muted ? 'Turn sound on' : 'Turn sound off'}>{muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
-        <button className="icon-btn" onClick={g.reset} aria-label="Reset playtest state" title="Reset playtest state"><RotateCcw size={17} /></button>
+        <button className="icon-btn" onClick={restart} aria-label={editing ? 'Reset playtest state' : 'Start again'} title={editing ? 'Reset playtest state' : 'Start again'}><RotateCcw size={17} /></button>
         {!editing && (
           <>
             <button className="icon-btn" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())} aria-label="Full screen" title="Full screen"><Maximize size={17} /></button>

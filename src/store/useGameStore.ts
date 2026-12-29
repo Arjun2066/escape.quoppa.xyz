@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import type { Action, LevelDefinition } from '../types/level.schema';
 import { applyActions, currentHint, findCombination, initialPlay, matchRule, type PlayState } from '../engine/logic';
 import { AssetStore } from '../engine/assets';
+import { clearProgress, hasStarted, writeProgress, type Progress } from '../engine/progress';
 import { audio } from '../audio/AudioManager';
 
 interface Toast { id: number; itemId: string }
@@ -13,6 +14,8 @@ interface GameStore {
   assets: AssetStore;
   /** Where this room is saved in the browser. Null until a built-in or blank room is first edited. */
   roomId: string | null;
+  /** Where the player's place in this room is remembered. Null while trying out a room in the editor. */
+  progressKey: string | null;
   // Active session
   play: PlayState;
   mode: 'hub' | 'play' | 'edit';
@@ -30,10 +33,11 @@ interface GameStore {
   lantern: boolean;
   zoom: { x: number; y: number; dir: 'in' | 'out' | 'pan-left' | 'pan-right' | 'turn' };
 
-  loadLevel: (level: LevelDefinition, assets: AssetStore, mode?: 'play' | 'edit', roomId?: string | null) => void;
+  loadLevel: (level: LevelDefinition, assets: AssetStore, mode?: 'play' | 'edit', roomId?: string | null, resume?: { key: string; from: Progress | null }) => void;
   replaceLevel: (level: LevelDefinition) => void;
   setMode: (m: 'play' | 'edit') => void;
   exitToHub: () => void;
+  saveProgress: () => void;
   reset: () => void;
   beginPlay: () => void;
   run: (actions: Action[], origin?: { x: number; y: number }) => void;
@@ -63,12 +67,13 @@ let toastId = 0;
 let winTimer = 0;
 
 export const useGameStore = create<GameStore>((set, get) => ({
-  level: null, assets: new AssetStore(), roomId: null, play: emptyPlay, mode: 'hub', showTimer: true, lantern: false, introOpen: false, ...session,
+  level: null, assets: new AssetStore(), roomId: null, progressKey: null, play: emptyPlay, mode: 'hub', showTimer: true, lantern: false, introOpen: false, ...session,
 
-  loadLevel: (level, assets, mode = 'play', roomId = null) => {
+  loadLevel: (level, assets, mode = 'play', roomId = null, resume) => {
     clearTimeout(winTimer);
     if (get().assets !== assets) get().assets.dispose();
-    set({ level, assets, roomId, play: initialPlay(level), mode, ...session, introOpen: mode === 'play' && !!level.intro });
+    const from = resume?.from;
+    set({ level, assets, roomId, progressKey: resume?.key ?? null, play: initialPlay(level), mode, ...session, ...from, introOpen: mode === 'play' && !from && !!level.intro });
   },
   replaceLevel: (level) => {
     const { play } = get();
@@ -77,8 +82,20 @@ export const useGameStore = create<GameStore>((set, get) => ({
     set({ level, play: { ...play, viewId, flags: { ...level.flags, ...play.flags }, inventory: play.inventory.filter((i) => known.has(i)) } });
   },
   setMode: (mode) => set({ mode, activePuzzle: null, inspecting: null, hintOpen: false, dialogue: [], introOpen: false }),
-  exitToHub: () => { clearTimeout(winTimer); audio.stopLoops(); set({ mode: 'hub', ...session }); },
-  reset: () => { const { level } = get(); clearTimeout(winTimer); if (level) set({ play: initialPlay(level), ...session }); },
+  exitToHub: () => {
+    get().saveProgress();
+    clearTimeout(winTimer); audio.stopLoops(); set({ mode: 'hub', ...session });
+  },
+  saveProgress: () => {
+    const { mode, level, progressKey, play, elapsed, hintsUsed, won } = get();
+    if (mode === 'play' && level && progressKey && !won && hasStarted(play, level)) writeProgress(progressKey, { play, elapsed, hintsUsed });
+  },
+  reset: () => {
+    const { level, progressKey } = get();
+    clearTimeout(winTimer);
+    if (progressKey) clearProgress(progressKey);
+    if (level) set({ play: initialPlay(level), ...session });
+  },
   beginPlay: () => set({ introOpen: false }),
 
   run: (actions, origin) => {

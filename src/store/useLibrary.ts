@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import builtIn from 'virtual:rooms';
 import { AssetStore } from '../engine/assets';
 import { listRooms, readFiles, removeRoom, writeRoom, type SavedRoom } from '../engine/db';
+import { clearProgress } from '../engine/progress';
 import { loadBundledLevel } from '../engine/library';
 import { mapAssets } from '../engine/refs';
 import { parseLevel, type LevelDefinition } from '../types/level.schema';
@@ -72,7 +73,7 @@ export const useLibrary = create<Library>((set, get) => ({
     void navigator.storage?.persist?.();
     return id;
   },
-  remove: async (key) => { await removeRoom(key); await get().refresh(); },
+  remove: async (key) => { await removeRoom(key); clearProgress(key); await get().refresh(); },
 }));
 
 export async function loadCartridge(key: string): Promise<Loaded> {
@@ -106,7 +107,8 @@ useGameStore.subscribe((s, p) => {
   if (!s.roomId) {
     // First edit of a built-in or blank room: from here on it is the player's own.
     const roomId = newId();
-    useGameStore.setState({ roomId });
+    // Their place in the original stays with the original.
+    useGameStore.setState({ roomId, progressKey: s.progressKey && roomId });
     useLibrary.setState({ selected: roomId });
     void navigator.storage?.persist?.();
   }

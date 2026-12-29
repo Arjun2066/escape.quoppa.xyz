@@ -1,10 +1,11 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { FolderOpen, Pencil, Play, Trash2, WandSparkles } from 'lucide-react';
+import { FolderOpen, Pencil, Play, RotateCcw, Trash2, WandSparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { audio } from '../audio/AudioManager';
 import { createBlankRoom } from '../engine/blank';
 import { ImportError, importJson, importZip, type Imported } from '../engine/bundle';
-import { initialPlay } from '../engine/logic';
+import { formatTime, initialPlay } from '../engine/logic';
+import { clearProgress, hasStarted, readProgress } from '../engine/progress';
 import { Stage } from '../player/Stage';
 import { useGameStore } from '../store/useGameStore';
 import { BUILT_IN, loadCartridge, useLibrary, type Loaded } from '../store/useLibrary';
@@ -32,6 +33,7 @@ export function Hub() {
   const rooms = useMemo(() => [...BUILT_IN, ...mine], [mine]);
   const room = rooms.find((r) => r.key === selected);
   const ready = loaded?.key === selected ? loaded : null;
+  const place = useMemo(() => { const p = ready && readProgress(ready.key, ready.level); return p && hasStarted(p.play, ready.level) ? p : null; }, [ready]);
   useEffect(() => {
     if (!listed) return;
     let gone = false, mineNow: Loaded | null = null;
@@ -40,13 +42,18 @@ export function Hub() {
     return () => { gone = true; if (mineNow && !taken.current) mineNow.assets.dispose(); };
   }, [selected, listed]);
 
-  const enter = (mode: 'play' | 'edit') => {
+  const enter = (mode: 'play' | 'edit', from = place) => {
     if (!ready || inserting) return;
     audio.unlock(); audio.ui('drawer');
-    const go = () => { taken.current = true; loadLevel(ready.level, ready.assets, mode, ready.key.startsWith('/') ? null : ready.key); };
+    const go = () => { taken.current = true; loadLevel(ready.level, ready.assets, mode, ready.key.startsWith('/') ? null : ready.key, mode === 'play' ? { key: ready.key, from } : undefined); };
     if (still) return go();
     setInserting(true);
     window.setTimeout(go, 480);
+  };
+  const startAgain = async () => {
+    if (!ready || !await ask({ title: 'Start this room again?', body: 'You will lose your place, your things and your time.', confirm: 'Start again', danger: true })) return;
+    clearProgress(ready.key);
+    enter('play', null);
   };
   const choose = (key: string) => { if (inserting || key === selected) return; audio.unlock(); audio.ui('click'); select(key); };
   const create = () => { const r = createBlankRoom(); audio.unlock(); audio.ui('drawer'); loadLevel(r.level, r.assets, 'edit'); };
@@ -107,10 +114,11 @@ export function Hub() {
             <h1 className="line-clamp-2 font-display text-[clamp(34px,min(5vw,9.4vh),80px)] leading-[1.06] font-bold [overflow-wrap:anywhere] text-ivory [text-shadow:0_4px_40px_#000]">{room.title}</h1>
             {room.description && <p className="mt-4 line-clamp-4 max-w-[500px] font-note text-[clamp(17px,1.3vw,22px)] leading-[1.45] text-ivory/85">{room.description}</p>}
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <button className="btn-brass h-12 px-7 text-[15px]" disabled={!ready || inserting} onClick={() => enter('play')}><Play size={17} fill="currentColor" />Play</button>
+              <button className="btn-brass h-12 px-7 text-[15px]" disabled={!ready || inserting} onClick={() => enter('play')}><Play size={17} fill="currentColor" />{place ? 'Continue' : 'Play'}</button>
+              {place && <button className="btn h-12 border border-ivory/20 bg-black/35 px-5 text-[15px] backdrop-blur hover:border-brass hover:text-brass-lit" disabled={inserting} onClick={startAgain}><RotateCcw size={16} />Start again</button>}
               <button className="btn h-12 border border-ivory/20 bg-black/35 px-5 text-[15px] backdrop-blur hover:border-brass hover:text-brass-lit" disabled={!ready || inserting} onClick={() => enter('edit')}>{room.kind === 'built-in' ? "See how it's built" : <><Pencil size={16} />Edit</>}</button>
               {room.kind !== 'built-in' && <button className="icon-btn !size-12 border border-ivory/20 bg-black/35 hover:!text-[#e58b84]" aria-label="Delete room" title="Delete room" disabled={inserting} onClick={discard}><Trash2 size={17} /></button>}
-              <span className="ml-2 text-ivory/70">About {room.minutes} minutes, {room.difficulty}</span>
+              <span className="ml-2 text-ivory/70">{place ? `${formatTime(place.elapsed)} played so far` : `About ${room.minutes} minutes, ${room.difficulty}`}</span>
             </div>
             {notes?.key === room.key && <p className="mt-3 text-[13px] text-brass-lit" role="status">{notes.text}</p>}
           </motion.section>

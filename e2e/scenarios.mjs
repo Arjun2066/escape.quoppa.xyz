@@ -131,6 +131,43 @@ export async function autosave({ page, shot, expect }) {
   expect((await page.locator('[data-cart]').count()) === rooms, 'the deleted room stays deleted');
 }
 
+/** A half-played room can be left, closed and picked up again, and is only thrown away on purpose. */
+export async function progress({ page, shot, expect }) {
+  await home(page);
+  const play = page.getByRole('button', { name: 'Play', exact: true }), resume = page.getByRole('button', { name: 'Continue', exact: true });
+  const back = () => page.getByLabel('Back to all rooms').click(), yes = () => page.getByRole('dialog').getByText('Start again', { exact: true }).click();
+  await play.click(); await page.getByText('Look around').click();
+  await page.getByTestId('nav-right').click(); await back(); await play.waitFor();
+  expect(!(await resume.count()), 'only looking around is not worth saving');
+  await play.click(); await page.getByText('Look around').click();
+  let first;
+  const findOne = async () => {
+    await hot(page, 'bookshelf'); await page.waitForTimeout(500);
+    first = await page.locator('[data-target]').first().getAttribute('data-target');
+    await clickShape(page, `[data-target="${first}"]`); await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+  };
+  await findOne();
+  await page.getByTestId('nav-right').click(); await page.waitForTimeout(2600);
+  const place = await page.locator('header p').nth(1).textContent(), time = await page.getByTestId('timer').textContent();
+  // Closing the tab without leaving the room first must not lose anything.
+  await page.reload(); await resume.waitFor(); await shot('hub', 1500);
+  await page.getByRole('button', { name: 'The 11:52 to Evermere', exact: true }).click(); await play.waitFor();
+  await page.getByRole('button', { name: "The Clockmaker's Study", exact: true }).click(); await resume.click();
+  await page.getByTestId('timer').waitFor(); await shot('resumed', 900);
+  expect(!(await page.getByText('Look around').count()), 'the story is not told twice');
+  expect((await page.locator('header p').nth(1).textContent()) === place, `back where we were, in ${place}`);
+  expect((await page.getByTestId('timer').textContent()) >= time, `the clock carries on from ${time}`);
+  await page.getByTestId('nav-left').click(); await page.waitForTimeout(900); await hot(page, 'bookshelf'); await page.waitForTimeout(500);
+  expect(!(await page.locator(`[data-target="${first}"]`).count()) && (await page.locator('li.line-through').count()) === 1, 'what was found stays found');
+  await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+  await page.getByLabel('Start again').click(); await shot('ask', 400); await page.getByRole('dialog').getByText('Cancel').click(); await page.waitForTimeout(400);
+  await back(); await resume.click();
+  await page.getByLabel('Start again').click(); await yes(); await page.waitForTimeout(400); await back(); await play.click();
+  await page.getByText('Look around').click(); await findOne(); await back(); await resume.waitFor();
+  await page.getByRole('button', { name: 'Start again', exact: true }).click(); await yes();
+  await page.getByText('Look around').click(); await back(); await play.waitFor();
+}
+
 /** The Headmaster's Office: from its cartridge to the scorecard, reading all four hints on the way. */
 export async function pannimoonj({ page, shot, expect }) {
   await home(page);
