@@ -29,10 +29,11 @@ export function restore(raw: unknown, level: LevelDefinition): Progress | null {
     const z = puzzles.get(id);
     return z?.type === 'place' ? [[id, Object.fromEntries(Object.entries(obj(board)).filter(([s, x]) => z.places.some((y) => y.id === s) && z.pieces.some((y) => y.id === x)))] as const] : [];
   });
+  const viewId = level.views.some((v) => v.id === p.viewId) ? p.viewId : level.startView;
   const journal = list(p.journal).filter((id) => level.journal.clues.some((c) => c.id === id));
   return {
     play: {
-      viewId: level.views.some((v) => v.id === p.viewId) ? p.viewId : level.startView,
+      viewId, visited: [...new Set([level.startView, ...list(p.visited).filter((id) => level.views.some((v) => v.id === id)), viewId])],
       inventory, flags: { ...level.flags, ...flags },
       equipped: typeof p.equipped === 'string' && inventory.includes(p.equipped) ? p.equipped : null,
       solved: list(p.solved).filter((id) => puzzles.has(id)), found: Object.fromEntries(found),

@@ -13,7 +13,7 @@ const level = (parsed as { level: LevelDefinition }).level;
 const saved = { v: 1, elapsed: 61_000, hintsUsed: { h: 2 }, unread: ['ink'], play: { viewId: 'b', inventory: ['key'], equipped: 'key', flags: { open: true }, solved: ['desk'], found: { desk: ['pen'] }, journal: ['ink'], doors: [], placed: {}, chapter: null } };
 
 describe('saved progress', () => {
-  it('comes back as it was', () => expect(restore(JSON.parse(JSON.stringify(saved)), level)).toEqual({ elapsed: 61_000, hintsUsed: { h: 2 }, unread: ['ink'], play: { ...saved.play, flags: { open: true, added_later: 'new' } } }));
+  it('comes back as it was', () => expect(restore(JSON.parse(JSON.stringify(saved)), level)).toEqual({ elapsed: 61_000, hintsUsed: { h: 2 }, unread: ['ink'], play: { ...saved.play, visited: ['a', 'b'], flags: { open: true, added_later: 'new' } } }));
   it('drops what the room no longer has and keeps the rest', () => {
     const old = { ...saved, play: { ...saved.play, viewId: 'cellar', inventory: ['key', 'lamp'], equipped: 'lamp', solved: ['desk', 'safe'], found: { desk: ['pen', 'cup'], safe: ['x'] } } };
     expect(restore(old, level)?.play).toMatchObject({ viewId: 'a', inventory: ['key'], equipped: null, solved: ['desk'], found: { desk: ['pen'] } });

@@ -200,6 +200,8 @@ export const mapSchema = z.object({
   /** How many doors people say there are, which need not be true. */
   doorTotal: z.number().int().min(1).max(200).optional(),
   rooms: z.array(z.object({ id, name: z.string().min(1).max(40), polygon: z.array(pointSchema).min(3, 'A room outline needs at least 3 points').max(64), viewIds: z.array(id).default([]) })).max(40).default([]),
+  /** Lets the player click a room they have been to and go straight there. */
+  travel: z.boolean().default(false),
   /** Numbered in this order. Each stays hidden until a rule marks it. */
   doors: z.array(z.object({ id, name: z.string().min(1).max(60), x: z.number().min(0).max(100), y: z.number().min(0).max(100) })).max(200).default([]),
 });

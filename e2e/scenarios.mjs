@@ -300,7 +300,7 @@ export async function houseMap({ page, shot, expect }) {
   const room = {
     schemaVersion: 1, id: 'lodge', title: 'The Lodge', startView: 'hall',
     views: [view('hall', 'Hall', { right: 'tower' }, [door('front', 15), door('cellar', 35), { id: 'chest', label: 'Chest', polygon: box(60, 40, 12, 22), rules: [{ id: 'a', when: [{ type: 'doorsFound', count: 3 }], then: [{ type: 'winGame' }] }, { id: 'b', then: [{ type: 'showDialogue', text: 'Three doors first.' }] }] }]), view('tower', 'Tower room', { left: 'hall' }, [door('attic', 40)])],
-    map: { title: 'Plan of the lodge', doorTotal: 4, rooms: [{ id: 'hall', name: 'Hall', polygon: box(8, 12, 50, 76), viewIds: ['hall'] }, { id: 'tower', name: 'The old tower room', polygon: box(58, 12, 32, 40), viewIds: ['tower'] }], doors: [{ id: 'front', name: 'Front door', x: 33, y: 88 }, { id: 'cellar', name: 'Cellar door', x: 8, y: 40 }, { id: 'attic', name: 'Attic hatch', x: 74, y: 12 }] },
+    map: { title: 'Plan of the lodge', doorTotal: 4, travel: true, rooms: [{ id: 'hall', name: 'Hall', polygon: box(8, 12, 50, 76), viewIds: ['hall'] }, { id: 'tower', name: 'The old tower room', polygon: box(58, 12, 32, 40), viewIds: ['tower'] }], doors: [{ id: 'front', name: 'Front door', x: 33, y: 88 }, { id: 'cellar', name: 'Cellar door', x: 8, y: 40 }, { id: 'attic', name: 'Attic hatch', x: 74, y: 12 }] },
   };
   await home(page); await page.getByText('AI Level Architect').click();
   await page.getByLabel('Level JSON').fill(JSON.stringify(room)); await page.getByText('Build this room').click();
@@ -317,6 +317,7 @@ export async function houseMap({ page, shot, expect }) {
   await page.getByTestId('timer').waitFor(); await page.keyboard.press('m'); await map.waitFor();
   expect((await count.textContent()).startsWith('2 of 4') && (await map.locator('[data-door]').count()) === 2, 'both doors are still marked');
   expect((await map.locator('[data-here="true"]').getAttribute('data-room')) === 'tower', 'the plan knows where we are'); await shot('plan', 500);
+  await map.getByLabel('Go to Hall').click(); await map.waitFor({ state: 'detached' }); await page.getByTestId('nav-right').waitFor(); await page.waitForTimeout(700); await page.keyboard.press('m'); await map.waitFor(); await map.getByLabel('Go to The old tower room').click(); await map.waitFor({ state: 'detached' }); await page.keyboard.press('m'); await map.waitFor(); await page.waitForTimeout(400);
   const size = page.viewportSize(), b = await map.boundingBox(); expect(b.x >= 0 && b.y >= 0 && b.x + b.width <= size.width && b.y + b.height <= size.height, 'the plan fits the screen'); await close();
   const [tabs, tools] = [await page.getByRole('tablist', { name: 'Mode' }).boundingBox(), await page.getByTestId('timer').boundingBox()];
   expect(tabs.x + tabs.width < tools.x, 'the top bar does not overlap');

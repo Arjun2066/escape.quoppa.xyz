@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { Action, LevelDefinition } from '../types/level.schema';
-import { applyActions, currentHint, findCombination, placePiece, initialPlay, matchRule, type PlayState } from '../engine/logic';
+import { applyActions, currentHint, findCombination, goTo, placePiece, initialPlay, matchRule, type PlayState } from '../engine/logic';
 import { AssetStore } from '../engine/assets';
 import { clearProgress, hasStarted, writeProgress, type Progress } from '../engine/progress';
 import { audio } from '../audio/AudioManager';
@@ -75,7 +75,7 @@ const session = {
   elapsed: 0, hintsUsed: {}, hintOpen: false, won: false, activePuzzle: null, inspecting: null,
   dialogue: [], toasts: [], journalOpen: false, mapOpen: false, chapterOpen: null, unread: [], zoom: { x: 50, y: 50, dir: 'turn' as const },
 };
-const emptyPlay: PlayState = { viewId: '', inventory: [], equipped: null, flags: {}, solved: [], found: {}, journal: [], doors: [], placed: {}, chapter: null };
+const emptyPlay: PlayState = { viewId: '', inventory: [], equipped: null, flags: {}, solved: [], found: {}, journal: [], doors: [], placed: {}, chapter: null, visited: [] };
 let toastId = 0;
 let winTimer = 0;
 
@@ -146,7 +146,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   },
   navigate: (viewId, dir) => {
     audio.ui('drawer');
-    set((g) => ({ play: { ...g.play, viewId }, dialogue: [], zoom: { x: 50, y: 50, dir } }));
+    set((g) => ({ play: goTo(g.play, viewId), dialogue: [], mapOpen: false, zoom: { x: 50, y: 50, dir } }));
   },
   equip: (itemId) => { audio.ui('click'); set((g) => ({ play: { ...g.play, equipped: g.play.equipped === itemId ? null : itemId } })); },
   combine: (a, b) => {

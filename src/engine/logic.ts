@@ -15,6 +15,8 @@ export interface PlayState {
   /** Which piece sits in which place, for each placing puzzle. */
   placed: Record<string, Record<string, string>>;
   chapter: string | null;
+  /** Views the player has been in, for travelling by map. */
+  visited: string[];
 }
 
 export interface Effects {
@@ -29,7 +31,7 @@ export interface Effects {
 }
 
 export const initialPlay = (level: LevelDefinition): PlayState => ({
-  viewId: level.startView, inventory: [], equipped: null, flags: { ...level.flags }, solved: [], found: {}, journal: [], doors: [], placed: {}, chapter: null,
+  viewId: level.startView, inventory: [], equipped: null, flags: { ...level.flags }, solved: [], found: {}, journal: [], doors: [], placed: {}, chapter: null, visited: [level.startView],
 });
 
 export function check(c: Condition, s: PlayState): boolean {
@@ -54,6 +56,10 @@ export function resolveLayer(layer: Layer, s: PlayState) {
   return { src: st?.src ?? layer.src, opacity: st?.opacity ?? layer.opacity, visible: st?.visible ?? layer.visible };
 }
 
+export const goTo = (s: PlayState, viewId: string): PlayState => ({ ...s, viewId, visited: s.visited.includes(viewId) ? s.visited : [...s.visited, viewId] });
+/** Where clicking this room on the map leads, if anywhere. */
+export const travelTo = (level: LevelDefinition, s: PlayState, viewIds: string[]) => (level.map?.travel && !viewIds.includes(s.viewId) ? viewIds.find((v) => s.visited.includes(v)) : undefined);
+
 export function applyActions(actions: Action[], state: PlayState): { state: PlayState; effects: Effects } {
   const s: PlayState = { ...state, inventory: [...state.inventory], flags: { ...state.flags }, journal: [...state.journal], doors: [...state.doors] };
   const effects: Effects = { dialogue: [], sounds: [], gained: [], clues: [], doors: [], chapter: null, openPuzzle: null, won: false };
@@ -67,7 +73,7 @@ export function applyActions(actions: Action[], state: PlayState): { state: Play
         if (s.equipped === a.itemId) s.equipped = null;
         break;
       case 'setFlag': s.flags[a.flag] = a.value; break;
-      case 'navigateToView': s.viewId = a.viewId; break;
+      case 'navigateToView': Object.assign(s, goTo(s, a.viewId)); break;
       case 'openPuzzle': effects.openPuzzle = a.puzzleId; break;
       case 'showDialogue': effects.dialogue.push({ text: a.text, speaker: a.speaker }); break;
       case 'playSound': effects.sounds.push({ src: a.src, volume: a.volume }); break;

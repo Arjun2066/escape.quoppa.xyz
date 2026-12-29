@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { MapPin } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { AssetStore } from '../engine/assets';
-import { doorTotal } from '../engine/logic';
+import { doorTotal, travelTo } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import type { HousePlan, Point } from '../types/level.schema';
 import { Modal } from '../ui/Modal';
@@ -49,7 +49,7 @@ export function Plan({ map, doors, viewId, assets, selected, children }: { map: 
 }
 
 export function HouseMap() {
-  const { level, play, assets, mapOpen, closeMap } = useGameStore();
+  const { level, play, assets, mapOpen, closeMap, navigate } = useGameStore();
   const map = level?.map, here = map?.rooms.find((r) => r.viewIds.includes(play.viewId));
   const found = map?.doors.filter((d) => play.doors.includes(d.id)) ?? [];
   return (
@@ -61,7 +61,13 @@ export function HouseMap() {
               <div><h2 className="font-display text-2xl font-bold text-ivory">{map.title}</h2>{here && <p className="mt-0.5 flex items-center gap-1.5 text-[13px] text-mist"><MapPin size={14} className="text-brass" />You are in: {here.name}</p>}</div>
               {map.doors.length > 0 && <p className="text-right text-[13px] text-mist" data-testid="door-count"><b className="font-mono text-xl font-semibold text-brass-lit">{found.length} of {doorTotal(map)}</b> doors found</p>}
             </header>
-            <Plan map={map} doors={play.doors} viewId={play.viewId} assets={assets} />
+            <Plan map={map} doors={play.doors} viewId={play.viewId} assets={assets}>
+              {map.rooms.map((r) => {
+                const to = travelTo(level, play, r.viewIds), xs = r.polygon.map((p) => p.x), ys = r.polygon.map((p) => p.y), x = Math.min(...xs), y = Math.min(...ys);
+                return to && <button key={r.id} data-travel={r.id} aria-label={`Go to ${r.name}`} title={`Go to ${r.name}`} onClick={() => navigate(to, 'turn')} className="absolute rounded-sm hover:bg-[#c98a2b33] focus-visible:bg-[#c98a2b33]" style={{ left: `${x}%`, top: `${y}%`, width: `${Math.max(...xs) - x}%`, height: `${Math.max(...ys) - y}%` }} />;
+              })}
+            </Plan>
+            {map.travel && <p className="mt-3 text-center text-[13px] text-mist">Click a room you have been in to go there.</p>}
             <ul className="sr-only">{found.map((d) => <li key={d.id}>Door {map.doors.indexOf(d) + 1}: {d.name}</li>)}</ul>
           </motion.div>
         </Modal>

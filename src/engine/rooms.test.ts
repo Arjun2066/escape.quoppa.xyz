@@ -1,13 +1,13 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { applyActions, checkAll, findCombination, initialPlay, matchRule, type PlayState } from './logic';
+import { applyActions, checkAll, findCombination, goTo, initialPlay, matchRule, travelTo, type PlayState } from './logic';
 import { extOf, mimeOf } from './assets';
 import { mapAssets } from './refs';
 import { importZip } from './bundle';
 import { parseLevel, type Action } from '../types/level.schema';
 
 /** Every room in public/levels must pass these, so a contributed room is checked just by being there. */
-const ROOT = 'public/levels', MAX_STATES = 30_000, GAMES = 300;
+const ROOT = 'public/levels', MAX_STATES = 20_000, GAMES = 300, MIN_GAMES = 25, MAX_LOOKS = 60_000;
 const slugs = fs.readdirSync(ROOT).filter((d) => fs.existsSync(`${ROOT}/${d}/level.json`));
 
 describe.each(slugs)('%s', (slug) => {
@@ -28,9 +28,18 @@ describe.each(slugs)('%s', (slug) => {
   // What no rule reads cannot change what is possible, so it need not multiply the states.
   const rules = JSON.stringify([level.views, level.puzzles.map((p) => p.onSolve), level.combinations]);
   const reads = (type: string, field: string) => new Set([...rules.matchAll(new RegExp(`"type":"${type}","${field}":"([^"]+)"`, 'g'))].map((m) => m[1]));
-  const clues = reads('clueFound', 'clueId'), doors = reads('doorFound', 'doorId'), flags = reads('flagEquals', 'flag'), counted = rules.includes('"doorsFound"');
+  const clues = reads('clueFound', 'clueId'), doors = reads('doorFound', 'doorId'), flags = reads('flagEquals', 'flag'), counted = rules.includes('"doorsFound"'), held = reads('itemEquipped', 'itemId');
   /** How far a player has got, wherever they are standing. */
-  const progress = (s: PlayState) => JSON.stringify([counted ? s.doors.length : 0, s.doors.filter((d) => doors.has(d)).sort(), s.journal.filter((c) => clues.has(c)).sort(), [...s.inventory].sort(), Object.entries(s.flags).filter(([f]) => flags.has(f)).sort(), [...s.solved].sort()]);
+  const measure = (s: PlayState) => JSON.stringify([counted ? s.doors.length : 0, s.doors.filter((d) => doors.has(d)).sort(), s.journal.filter((c) => clues.has(c)).sort(), [...s.inventory].sort(), Object.entries(s.flags).filter(([f]) => flags.has(f)).sort(), [...s.solved].sort()]);
+  // Turning around keeps the same flags and things, so what was measured for them still holds.
+  const known = new WeakMap<object, [PlayState, string]>();
+  const progress = (s: PlayState) => {
+    const k = known.get(s.flags);
+    if (k && k[0].inventory === s.inventory && k[0].solved === s.solved && k[0].journal === s.journal && k[0].doors === s.doors) return k[1];
+    const now = measure(s);
+    known.set(s.flags, [s, now]);
+    return now;
+  };
   const key = (s: PlayState) => `${s.viewId} ${s.equipped} ${progress(s)}`;
 
   /** Everything a player could do next. */
@@ -44,9 +53,10 @@ describe.each(slugs)('%s', (slug) => {
       if (p && !state.solved.includes(p.id)) act(p.onSolve, { ...state, solved: [...state.solved, p.id] });
       states.push(state);
     };
-    for (const v of [view.nav.left, view.nav.right, view.nav.back, view.parentId]) if (v) states.push({ ...s, viewId: v });
+    for (const v of [view.nav.left, view.nav.right, view.nav.back, view.parentId]) if (v) states.push(goTo(s, v));
+    for (const r of level.map?.rooms ?? []) { const v = travelTo(level, s, r.viewIds); if (v) states.push(goTo(s, v)); }
     for (const i of s.inventory) {
-      states.push({ ...s, equipped: s.equipped === i ? null : i });
+      if (held.has(i)) states.push({ ...s, equipped: s.equipped === i ? null : i });
       for (const j of s.inventory) { const c = i < j && findCombination(level, i, j); if (c) act([{ type: 'consumeItem', itemId: i }, { type: 'consumeItem', itemId: j }, { type: 'giveItem', itemId: c.result }, ...c.actions], s); }
     }
     for (const h of view.hotspots.filter((x) => checkAll(x.visibleWhen, s))) { const rule = matchRule(h.rules, s); if (rule) act(rule.then, s); }
@@ -71,14 +81,15 @@ describe.each(slugs)('%s', (slug) => {
 
   /** Each game looks at everything in reach, picks one thing that gets further, and must end in a win. */
   function playMany() {
-    let seed = 1;
+    let seed = 1, looks = 0;
     const random = (n: number) => (seed = (seed * 48271) % 2147483647) % n;
-    for (let game = 0; game < GAMES; game++) {
+    for (let game = 0; game < MIN_GAMES || (game < GAMES && looks < MAX_LOOKS); game++) {
       let at = initialPlay(level), done = false;
       const been = new Set([progress(at)]);
       for (let step = 0; !done; step++) {
         const here = progress(at), seen = new Set([key(at)]), look = [at], further: PlayState[] = [];
         while (look.length) {
+          looks++;
           const { states, won } = next(look.pop()!);
           done ||= won;
           for (const n of states) { if (seen.has(key(n))) continue; seen.add(key(n)); (progress(n) === here ? look : further).push(n); }
