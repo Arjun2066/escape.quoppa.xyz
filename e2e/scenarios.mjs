@@ -344,7 +344,7 @@ export async function placing({ page, shot, expect }) {
   const room = {
     schemaVersion: 1, id: 'supper', title: 'The Supper', startView: 'hall', chapters: [{ id: 'c1', title: 'Supper' }, { id: 'c2', title: 'After supper', text: 'The candles are out.' }],
     puzzles: [
-      { id: 'seats', type: 'place', title: 'Who sat where', prompt: 'Put everyone in their seat at nine.', notes: guests.map((g, i) => `${g} sat in seat ${i + 1}, or so they all say.`), pieces: guests.map((label, i) => ({ id: `g${i}`, label })), places: guests.map((_, i) => ({ id: `s${i}`, label: `Seat ${i + 1}`, x: 14 + (i % 4) * 24, y: i < 4 ? 28 : 72, answer: `g${i}` })), onSolve: [{ type: 'startChapter', chapterId: 'c2' }] },
+      { id: 'seats', type: 'place', title: 'Who sat where', prompt: 'Put everyone in their seat at nine.', notes: guests.map((g, i) => `${g} sat in seat ${i + 1}, or so they all say.`), wrongText: 'From behind the wall comes a sharp knock, and somebody very patient says, "Look again."', pieces: [...guests.map((label, i) => ({ id: `g${i}`, label })), ...guests.map((label, i) => ({ id: `x${i}`, label: `${label}, who stayed at home` }))], places: guests.map((_, i) => ({ id: `s${i}`, label: `Seat ${i + 1}`, x: 14 + (i % 4) * 24, y: i < 4 ? 28 : 72, answer: `g${i}` })), onSolve: [{ type: 'startChapter', chapterId: 'c2' }] },
       { id: 'find', type: 'clutter', title: 'The table', image: 'assets/images/table.svg', targets: things.map((label, i) => ({ id: `t${i}`, label, polygon: box(4 + (i % 6) * 16, i < 6 ? 15 : 55, 10, 20) })), onSolve: [{ type: 'winGame' }] }],
     views: [{ id: 'hall', name: 'Hall', layers: [{ id: 'bg', name: 'bg', depth: 'background', src: 'assets/images/hall.svg' }], hotspots: [
       { id: 'table', label: 'Table', polygon: box(20, 40, 14, 22), rules: [{ id: 'r', then: [{ type: 'openPuzzle', puzzleId: 'seats' }] }] }, { id: 'chest', label: 'Chest', polygon: box(60, 40, 14, 22), rules: [{ id: 'r', then: [{ type: 'openPuzzle', puzzleId: 'find' }] }] }] }],
@@ -364,7 +364,7 @@ export async function placing({ page, shot, expect }) {
   await page.reload(); await page.getByRole('button', { name: 'The Supper', exact: true }).click(); await page.getByText(/Chapter 1, .* played so far/).waitFor(); await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await hot(page, 'table'); await puzzle.waitFor(); await page.waitForTimeout(500); expect((await holds(1)) === 'g2', 'the board is as we left it');
   for (let i = 3; i < 8; i++) { await piece(i).click(); await seat(i).click(); }
-  await check.click(); await page.getByText('6 of 8 are right.').waitFor(); await page.waitForTimeout(500); await shot('wrong');
+  await check.click(); await page.getByText('6 of 8 are right.').waitFor(); await page.waitForTimeout(500); await fits(puzzle, 'the board after a wrong check'); await shot('wrong');
   await drag(2, 2); expect((await holds(1)) === 'g1' && (await holds(2)) === 'g2', 'dropping on a taken seat swaps the two');
   await check.click(); await page.getByText('Everything fits.').waitFor();
   const card = page.getByTestId('chapter'); await card.getByText('After supper').waitFor(); await shot('chapter', 1700); await card.getByText('Go on').click(); await card.waitFor({ state: 'detached' });
@@ -400,3 +400,17 @@ export async function toBeContinued({ page, shot, expect }) {
   }
 }
 export { clickShape };
+
+/** A link can point at one room. Anything it does not know shows the usual shelf. */
+export async function roomLink({ page, expect }) {
+  const heading = async (q) => { await page.goto(new URL(q, URL_).href); await page.locator('[aria-pressed="true"]').waitFor(); await page.waitForTimeout(700); return (await page.locator('h1').first().innerText()).toLowerCase(); };
+  const plain = await heading('/');
+  expect(plain.includes('clockmaker'), 'the shelf starts with the first room');
+  expect((await heading('/?room=house-of-forty-doors')).includes('forty doors'), 'a link picks its room');
+  expect((await heading('/?room=last-voice-of-hollin-point&x=1')).length > 0, 'extra parts of a link do no harm');
+  for (const q of ['/?room=nowhere', '/?room=', '/?room=..%2F..%2Fx', '/?room=%3Cb%3E']) expect((await heading(q)) === plain, `${q} shows the usual shelf`);
+  await heading('/?room=house-of-forty-doors');
+  await page.getByRole('button', { name: "The Clockmaker's Study", exact: true }).click();
+  await page.waitForTimeout(700);
+  expect((await page.locator('h1').first().innerText()).toLowerCase() === plain, 'another room can still be picked');
+}

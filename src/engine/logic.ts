@@ -1,4 +1,4 @@
-import type { Action, Condition, FlagValue, Hint, Hotspot, HousePlan, Layer, LevelDefinition, Person, Rule } from '../types/level.schema';
+import type { Action, Condition, FlagValue, Hint, Hotspot, HousePlan, Layer, LevelDefinition, Person, PlacePuzzle, Rule } from '../types/level.schema';
 
 /** Everything a playthrough changes. The level definition itself is never mutated. */
 export interface PlayState {
@@ -97,6 +97,10 @@ export function placePiece(board: Record<string, string>, piece: string, place: 
   if (place) { const other = board[place]; if (from && from !== place && other) next[from] = other; next[place] = piece; }
   return next;
 }
+
+/** How many places hold a piece that is right for them. */
+export const rightlyPlaced = (puzzle: PlacePuzzle, board: Record<string, string>) =>
+  puzzle.places.filter((s) => board[s.id] === s.answer || s.accepts.includes(board[s.id])).length;
 
 export const findCombination = (level: LevelDefinition, a: string, b: string) =>
   level.combinations.find(({ ingredients: [x, y] }) => (x === a && y === b) || (x === b && y === a));
