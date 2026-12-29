@@ -12,7 +12,7 @@ Images made for this room: everything in assets/images
 
 Models and textures used in the renders, all CC0, from Poly Haven (https://polyhaven.com):
   small props such as brass vessels, the suitcase, the horse, the cat, the binoculars, the hammer,
-  the pliers, the oil can, the chess knight, and the wood and brick textures
+  the pliers, the oil can and lamps, the trunk, the armchair, the ship, the compass, the chess knight, and the wood and brick textures
 
 Sounds made for this room, computed from sine waves and noise:
   assets/audio/music.mp3, swing.mp3, brass.mp3, clunk.mp3, knock.mp3, paper.mp3
