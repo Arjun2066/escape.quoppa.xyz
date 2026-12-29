@@ -34,8 +34,8 @@ Shortcuts while playing: arrow keys turn, `Esc` steps back, `1`–`9` hold an it
 | `src/store/` | `useGameStore` holds the level and the playthrough, `useEditorStore` holds selection and undo history, `useLibrary` holds the shelf and autosave |
 | `src/player/`, `src/editor/`, `src/hub/` | The three screens |
 | `public/levels/clockmakers-study/` | The flagship room. No component knows anything about it |
-| `public/levels/hogwarts-office/` | *The Headmaster's Office at Hogwarts*, an unofficial fan room, with a ready-made `.zip` beside it |
-| `tools/pack-room.mjs` | Packs a room folder into a `.zip`: `node tools/pack-room.mjs hogwarts-office` |
+| `public/levels/pannimoonj-office/` | *The Headmaster's Office at Pannimoonj*, a Tamil parody, with a ready-made `.zip` beside it |
+| `tools/pack-room.mjs` | Packs a room folder into a `.zip`: `node tools/pack-room.mjs pannimoonj-office` |
 | `tools/room-renderer/` | Offline path tracer that made the rooms' art |
 
 All coordinates are percentages of a 16:9 stage, so rooms look the same at any size.
@@ -66,6 +66,6 @@ The browser suite plays the whole room at 1920×1080 and 1280×720, does an edit
 
 The code is under the [MIT licence](LICENSE). Art and sound contributed with rooms is CC0. All third-party art and audio is CC0. See [public/credits.txt](public/credits.txt).
 
-### The Hogwarts room is an exception
+### The Pannimoonj room is an exception
 
-*The Headmaster's Office at Hogwarts* is an unofficial, non-commercial fan room. It is not made, endorsed or approved by J.K. Rowling, Warner Bros. or anyone else who holds rights in Harry Potter. Harry Potter names, characters and related elements belong to their owners and are not covered by this repository's MIT or CC0 licences. If you are a rights holder with a concern, open an issue and we will deal with it promptly.
+*The Headmaster's Office at Pannimoonj* is an unofficial, non-commercial Tamil parody of a well-known wizard school. It is not made, endorsed or approved by anyone who holds rights in the original, and anything in it that belongs to them is not covered by this repository's MIT or CC0 licences. If you are a rights holder with a concern, open an issue and we will deal with it promptly.

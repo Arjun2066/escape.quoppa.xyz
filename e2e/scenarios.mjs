@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { URL_, clickShape, hot, solveHogwarts, solveStudy } from './lib.mjs';
+import { URL_, clickShape, hot, solvePannimoonj, solveStudy } from './lib.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'quoppa-'));
 const home = async (page) => { await page.goto(URL_); await page.locator('button:text-is("Play"):not(:disabled)').waitFor(); };
@@ -132,9 +132,9 @@ export async function autosave({ page, shot, expect }) {
 }
 
 /** The Headmaster's Office: from its cartridge to the scorecard, reading all four hints on the way. */
-export async function hogwarts({ page, shot, expect }) {
+export async function pannimoonj({ page, shot, expect }) {
   await home(page);
-  await page.getByRole('button', { name: "The Headmaster's Office at Hogwarts", exact: true }).click(); await shot('hub', 1600);
+  await page.getByRole('button', { name: "The Headmaster's Office at Pannimoonj", exact: true }).click(); await shot('hub', 1600);
   await page.getByRole('button', { name: 'Play', exact: true }).click(); await shot('intro', 900);
   await page.getByText('Look around').click(); await shot('office', 1400);
   // Each hint must be the one for this moment, a nudge first and the answer second.
@@ -152,14 +152,14 @@ export async function hogwarts({ page, shot, expect }) {
   await page.mouse.move(width * 0.9, height * 0.4); await page.waitForTimeout(900); const right = await xs();
   const travel = left.map((x, i) => Math.abs(x - right[i]));
   expect(travel[0] > 4 && travel.at(-1) > travel[0] * 2, `layers move by depth (${travel.map((t) => t.toFixed(0))})`);
-  await solveHogwarts(page, shot, hint);
+  await solvePannimoonj(page, shot, hint);
   expect((await page.getByTestId('victory').locator('xpath=..').textContent()).includes('4 of 4'), 'all four puzzles counted');
 }
 
 /** The packed room, dropped on the hub like any other download. */
-export async function hogwartsZip({ page, expect, shot }) {
+export async function pannimoonjZip({ page, expect, shot }) {
   await home(page);
-  await page.getByTestId('zip-input').setInputFiles('public/levels/hogwarts-office.zip');
+  await page.getByTestId('zip-input').setInputFiles('public/levels/pannimoonj-office.zip');
   await page.getByText('Look around').or(page.getByRole('button', { name: 'Play', exact: true })).first().waitFor(); await shot('opened', 1500);
   expect(!(await page.getByText('placeholder').count()), 'no placeholder art was needed');
 }

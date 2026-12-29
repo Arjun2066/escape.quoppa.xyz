@@ -1,4 +1,4 @@
-import {THREE} from './kit.js';import {scenes as study} from './scenes.js';import {scenes as hogwarts} from './hogwarts.js';const scenes={...study,...hogwarts};
+import {THREE} from './kit.js';import {scenes as study} from './scenes.js';import {scenes as pannimoonj} from './pannimoonj.js';const scenes={...study,...pannimoonj};
 import {WebGPUPathTracer,OIDNDenoiser} from 'three-gpu-pathtracer/webgpu';import {initUNetFromURL} from 'oidn-webgpu';
 let renderer;
 async function getR(w,h){if(!renderer){renderer=new THREE.WebGPURenderer({antialias:true,alpha:true,trackTimestamp:true});document.body.append(renderer.domElement);await renderer.init();globalThis.__renderer=renderer;if(!renderer.backend.isWebGPUBackend)throw Error('no webgpu');}renderer.setPixelRatio(1);renderer.setSize(w,h);return renderer;}

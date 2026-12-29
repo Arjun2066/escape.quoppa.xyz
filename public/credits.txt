@@ -42,7 +42,7 @@ SOUND
 
 OTHER ROOMS
   Each room lists its own sources:
-  /levels/hogwarts-office/CREDITS.txt
+  /levels/pannimoonj-office/CREDITS.txt
 
 FONTS (SIL Open Font License)
   Cinzel, Inter, EB Garamond, JetBrains Mono

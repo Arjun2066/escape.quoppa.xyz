@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "id": "hogwarts-office",
-  "title": "The Headmaster's Office at Hogwarts",
+  "id": "pannimoonj-office",
+  "title": "The Headmaster's Office at Pannimoonj",
   "subtitle": "The staircase has sealed. The castle gates will not hold.",
-  "description": "A dark enchantment has shut the gargoyle staircase behind you, and Death Eaters are at the gates. Dumbledore left a way out, hidden the way he hid everything: in plain sight, with a joke attached. An unofficial fan room, not affiliated with the makers of Harry Potter.",
+  "description": "A dark enchantment has shut the gargoyle staircase behind you, and the Pinan Thinnis are at the gates. Albert Doomangoli left a way out, hidden the way he hid everything: in plain sight, with a joke attached. An unofficial Tamil parody, not affiliated with any book or film.",
   "author": "Quoppa Escape Studio",
   "difficulty": "medium",
   "estimatedMinutes": 12,
   "cover": "assets/images/cover.jpg",
   "startView": "office",
-  "intro": "Stone grinds on stone. Behind you, the gargoyle staircase folds itself shut.\n\nFar below, lights are moving at the castle gates. They are not friendly ones.\n\nDumbledore is away, but his candles are lit and his notes are open on the desk. He knew somebody would be standing here tonight.",
+  "intro": "Stone grinds on stone. Behind you, the gargoyle staircase folds itself shut.\n\nFar below, lights are moving at the castle gates. The Pinan Thinnis are here, and they have not come for coffee.\n\nDoomangoli is away, but his candles are lit and his notes are open on the desk. He knew somebody would be standing here tonight.",
   "audio": {
     "music": {
       "src": "assets/audio/music-mystery.mp3",
@@ -34,12 +34,12 @@
     "notes_read": false,
     "shelves_searched": false,
     "orb_found": false,
-    "delum_fixed": false,
+    "thief_fixed": false,
     "lights_caught": false,
     "griffin_open": false,
     "wand_taken": false,
     "vial_in": false,
-    "felix_in": false,
+    "luck_in": false,
     "brewed": false,
     "cabinet_open": false,
     "vault_open": false,
@@ -59,25 +59,25 @@
       }
     },
     {
-      "id": "felix-dropper",
-      "name": "Felix Felicis Dropper",
-      "description": "Liquid luck. About nine drops left.",
-      "lore": "The gold inside jumps like a fish in a bowl. It is hard to hold this and not feel that things are about to go well.",
-      "icon": "assets/images/items/felix-dropper.webp",
+      "id": "luck-dropper",
+      "name": "Full Adhirshtam Dropper",
+      "description": "Liquid luck, full strength. About nine drops left.",
+      "lore": "The gold inside jumps like a fish in a bowl. The label only says F. It is hard to hold this and not feel that things are about to go well.",
+      "icon": "assets/images/items/luck-dropper.webp",
       "spin": {
-        "src": "assets/images/items/felix-dropper-spin.webp",
+        "src": "assets/images/items/luck-dropper-spin.webp",
         "frames": 24,
         "columns": 6
       }
     },
     {
-      "id": "broken-deluminator",
-      "name": "Broken Deluminator",
-      "description": "A silver lighter for putting lights out. Its orb is missing.",
+      "id": "broken-lamp-thief",
+      "name": "Broken Vilakku Thirudan",
+      "description": "A silver lighter that steals lamplight. Its orb is missing.",
       "lore": "Click it and nothing happens. Under the lid is an empty socket, the size and shape of a small round light.",
-      "icon": "assets/images/items/broken-deluminator.webp",
+      "icon": "assets/images/items/broken-lamp-thief.webp",
       "spin": {
-        "src": "assets/images/items/broken-deluminator-spin.webp",
+        "src": "assets/images/items/broken-lamp-thief-spin.webp",
         "frames": 24,
         "columns": 6
       }
@@ -85,7 +85,7 @@
     {
       "id": "orb-fragment",
       "name": "Glowing Orb Fragment",
-      "description": "A sliver of cold light that rolled under the Sorting Hat.",
+      "description": "A sliver of cold light that rolled under the Thoppi Thoppi.",
       "lore": "It hums faintly against your palm. One side is broken clean, as if it had been knocked from a setting.",
       "icon": "assets/images/items/orb-fragment.webp",
       "spin": {
@@ -95,37 +95,37 @@
       }
     },
     {
-      "id": "working-deluminator",
-      "name": "Working Deluminator",
+      "id": "working-lamp-thief",
+      "name": "Working Vilakku Thirudan",
       "description": "It draws in stray lights, and keeps them.",
       "lore": "The orb has settled in its socket. When you raise the lid, every candle in the room leans very slightly towards you.",
-      "icon": "assets/images/items/working-deluminator.webp",
+      "icon": "assets/images/items/working-lamp-thief.webp",
       "spin": {
-        "src": "assets/images/items/working-deluminator-spin.webp",
+        "src": "assets/images/items/working-lamp-thief-spin.webp",
         "frames": 24,
         "columns": 6
       }
     },
     {
-      "id": "elder-wand",
-      "name": "Elder Wand",
-      "description": "Old, knotted, and much too sure of itself.",
+      "id": "thatha-kuchi",
+      "name": "Thatha Kuchi",
+      "description": "Somebody's grandfather's stick. Old, knotted, and much too sure of itself.",
       "lore": "Carved in clusters, like berries on a branch. It is not yours, and it knows. But it seems willing to help for one evening.",
-      "icon": "assets/images/items/elder-wand.webp",
+      "icon": "assets/images/items/thatha-kuchi.webp",
       "spin": {
-        "src": "assets/images/items/elder-wand-spin.webp",
+        "src": "assets/images/items/thatha-kuchi-spin.webp",
         "frames": 24,
         "columns": 6
       }
     },
     {
-      "id": "triwizard-cup",
-      "name": "Triwizard Cup Portkey",
-      "description": "Blue crystal, held by three silver dragons. Touch it and go.",
+      "id": "wizard-cup",
+      "name": "Moonu Mandhiravaadhi Kinnam",
+      "description": "Blue crystal, held by three silver dragons. It is a Thookitu Po: touch it, and it picks you up and goes.",
       "lore": "It pulls at you, somewhere behind the ribs. Wherever it leads, it is not here.",
-      "icon": "assets/images/items/triwizard-cup.webp",
+      "icon": "assets/images/items/wizard-cup.webp",
       "spin": {
-        "src": "assets/images/items/triwizard-cup-spin.webp",
+        "src": "assets/images/items/wizard-cup-spin.webp",
         "frames": 24,
         "columns": 6
       }
@@ -133,17 +133,17 @@
   ],
   "combinations": [
     {
-      "id": "mend-deluminator",
+      "id": "mend-lamp-thief",
       "ingredients": [
-        "broken-deluminator",
+        "broken-lamp-thief",
         "orb-fragment"
       ],
-      "result": "working-deluminator",
+      "result": "working-lamp-thief",
       "text": "The fragment drops into the socket and clicks. The nearest candle bends towards your hand. It works.",
       "actions": [
         {
           "type": "setFlag",
-          "flag": "delum_fixed",
+          "flag": "thief_fixed",
           "value": true
         },
         {
@@ -158,7 +158,7 @@
     {
       "id": "notes",
       "type": "note",
-      "title": "Albus Dumbledore's Private Notes & Chocolate Frog Cards",
+      "title": "Albert Doomangoli's Private Notes & Thavala Mittai Cards",
       "style": "parchment",
       "onSolve": [
         {
@@ -171,17 +171,21 @@
         {
           "heading": "My four best cards",
           "image": "assets/images/notes-cards.webp",
-          "body": "I have never got tired of collecting them.\n\nThree of these four are hidden in the balcony window. The griffin wants them as the window has them, left to right.\n\nThey only show once the stray lights are gone."
+          "body": "I have never got tired of collecting them. Yes, the crow is an eagle. Nobody has ever been able to explain it.\n\nThree of these four are hidden in the balcony window. The griffin wants them as the window has them, left to right.\n\nThey only show once the stray lights are gone."
         },
         {
           "heading": "A Revealing Draught",
           "image": "assets/images/notes-recipe.webp",
-          "body": "One vial of boomslang skin. Nine drops of Felix Felicis. Then the oldest wand you can find.\n\nBoth bottles are on the alcove shelves, by the deluminator I broke. Its orb rolled under the Sorting Hat, who denies it."
+          "body": "One vial of boomslang skin. Nine drops of Full Adhirshtam. Then the Thatha Kuchi, the oldest wand you can find.\n\nBoth bottles are on the alcove shelves, by the Vilakku Thirudan I broke. Its orb rolled under the Thoppi Thoppi, who denies it."
         },
         {
           "heading": "If I am not here",
           "image": "assets/images/notes-sweets.webp",
           "body": "The black cabinet opens to a sweet word: seven letters, and the half of my favourite that fizzes. The bowl on this desk will remind you.\n\nThe chest inside wants a number. Ask the cauldron.\n\nA. D."
+        },
+        {
+          "heading": "If you don't speak Tamil",
+          "body": "Pannimoonj: pig face. The founders were asked for something dignified.\nPinan Thinnis: corpse eaters.\nSingakadhavu: lion door.\nKaakaanagam: crow's claw.\nNaagamani: the cobra's jewel.\nKaatupanni: wild boar.\nThoppi Thoppi: hat hat.\nNeruppu Kozhi: fire chicken. Also an ostrich. Do not tell him.\nThatha Kuchi: grandpa's stick.\nVilakku Thirudan: lamp thief.\nNyabaga Kundaan: memory pot.\nThe Karuppaaru: the black river. It is a lake."
         }
       ]
     },
@@ -239,8 +243,8 @@
           ]
         },
         {
-          "id": "felix",
-          "label": "Felix Felicis Dropper",
+          "id": "luck",
+          "label": "Full Adhirshtam Dropper",
           "polygon": [
             {
               "x": 53.52,
@@ -285,8 +289,8 @@
           ]
         },
         {
-          "id": "deluminator",
-          "label": "Broken Deluminator",
+          "id": "lamp-thief",
+          "label": "Broken Vilakku Thirudan",
           "polygon": [
             {
               "x": 55.81,
@@ -338,11 +342,11 @@
         },
         {
           "type": "giveItem",
-          "itemId": "felix-dropper"
+          "itemId": "luck-dropper"
         },
         {
           "type": "giveItem",
-          "itemId": "broken-deluminator"
+          "itemId": "broken-lamp-thief"
         },
         {
           "type": "setFlag",
@@ -362,7 +366,7 @@
       "prompt": "Three rings, four houses on each.",
       "rings": [
         [
-          "badger",
+          "boar",
           "serpent",
           "lion",
           "eagle"
@@ -370,11 +374,11 @@
         [
           "serpent",
           "lion",
-          "badger",
+          "boar",
           "eagle"
         ],
         [
-          "badger",
+          "boar",
           "eagle",
           "lion",
           "serpent"
@@ -435,7 +439,7 @@
     {
       "id": "vault-chest",
       "type": "keypad",
-      "title": "The Pensieve vault chest",
+      "title": "The vault chest",
       "mode": "numeric",
       "finish": "brass",
       "solution": "1881",
@@ -458,7 +462,7 @@
         },
         {
           "type": "showDialogue",
-          "text": "The lid lifts by itself. Inside, blue as deep ice: the Triwizard Cup."
+          "text": "The lid lifts by itself. Inside, blue as deep ice: the Moonu Mandhiravaadhi Kinnam."
         }
       ]
     }
@@ -522,7 +526,7 @@
         },
         {
           "id": "cabinet",
-          "name": "Pensieve cabinet",
+          "name": "Nyabaga Kundaan cabinet",
           "depth": "midground",
           "src": "assets/images/office-cabinet.webp",
           "parallax": 12,
@@ -543,7 +547,7 @@
         },
         {
           "id": "perch",
-          "name": "Fawkes' perch",
+          "name": "Neruppu Kozhi's perch",
           "depth": "midground",
           "src": "assets/images/office-perch.webp",
           "parallax": 13,
@@ -613,7 +617,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "Every former head of Hogwarts, fast asleep. One of them opens an eye, sees you looking, and snores harder."
+                  "text": "Every former head of Pannimoonj, fast asleep. One of them opens an eye, sees you looking, and snores harder."
                 }
               ]
             }
@@ -688,7 +692,7 @@
         },
         {
           "id": "hat",
-          "label": "Sorting Hat",
+          "label": "Thoppi Thoppi",
           "polygon": [
             {
               "x": 32.81,
@@ -846,7 +850,7 @@
         },
         {
           "id": "cabinet",
-          "label": "Pensieve cabinet",
+          "label": "Nyabaga Kundaan cabinet",
           "polygon": [
             {
               "x": 0,
@@ -922,8 +926,8 @@
           "layerId": "cabinet"
         },
         {
-          "id": "fawkes",
-          "label": "Fawkes",
+          "id": "phoenix",
+          "label": "Neruppu Kozhi",
           "polygon": [
             {
               "x": 64.91,
@@ -975,7 +979,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "The phoenix tilts his head, looks at you, then at the desk, then at you again. He has done this before."
+                  "text": "Officially a phoenix. He tilts his head, looks at you, then at the desk, then at you again. He has done this before."
                 }
               ]
             }
@@ -1178,7 +1182,7 @@
                 },
                 {
                   "type": "flagEquals",
-                  "flag": "felix_in",
+                  "flag": "luck_in",
                   "value": true
                 }
               ],
@@ -1224,7 +1228,7 @@
                 },
                 {
                   "type": "flagEquals",
-                  "flag": "felix_in",
+                  "flag": "luck_in",
                   "value": true
                 }
               ],
@@ -1322,7 +1326,7 @@
         },
         {
           "id": "sword",
-          "label": "Sword of Gryffindor",
+          "label": "Singakadhavu Kathi",
           "polygon": [
             {
               "x": 82.36,
@@ -1515,7 +1519,7 @@
                 },
                 {
                   "type": "flagEquals",
-                  "flag": "felix_in",
+                  "flag": "luck_in",
                   "value": true
                 }
               ],
@@ -1574,7 +1578,7 @@
               "when": [
                 {
                   "type": "itemEquipped",
-                  "itemId": "felix-dropper"
+                  "itemId": "luck-dropper"
                 },
                 {
                   "type": "flagEquals",
@@ -1585,11 +1589,11 @@
               "then": [
                 {
                   "type": "consumeItem",
-                  "itemId": "felix-dropper"
+                  "itemId": "luck-dropper"
                 },
                 {
                   "type": "setFlag",
-                  "flag": "felix_in",
+                  "flag": "luck_in",
                   "value": true
                 },
                 {
@@ -1608,17 +1612,17 @@
               "when": [
                 {
                   "type": "itemEquipped",
-                  "itemId": "felix-dropper"
+                  "itemId": "luck-dropper"
                 }
               ],
               "then": [
                 {
                   "type": "consumeItem",
-                  "itemId": "felix-dropper"
+                  "itemId": "luck-dropper"
                 },
                 {
                   "type": "setFlag",
-                  "flag": "felix_in",
+                  "flag": "luck_in",
                   "value": true
                 },
                 {
@@ -1637,7 +1641,7 @@
               "when": [
                 {
                   "type": "itemEquipped",
-                  "itemId": "elder-wand"
+                  "itemId": "thatha-kuchi"
                 },
                 {
                   "type": "flagEquals",
@@ -1646,7 +1650,7 @@
                 },
                 {
                   "type": "flagEquals",
-                  "flag": "felix_in",
+                  "flag": "luck_in",
                   "value": true
                 }
               ],
@@ -1668,7 +1672,7 @@
                 },
                 {
                   "type": "showDialogue",
-                  "text": "\"Lumos Maxima.\" The draught goes up in golden sparks, and on the stone above the mantel four figures burn through: 1 8 8 1."
+                  "text": "\"Light Maasaaga!\" The draught goes up in golden sparks, and on the stone above the mantel four figures burn through: 1 8 8 1."
                 }
               ]
             },
@@ -1677,13 +1681,13 @@
               "when": [
                 {
                   "type": "itemEquipped",
-                  "itemId": "elder-wand"
+                  "itemId": "thatha-kuchi"
                 }
               ],
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "The wand twitches, then thinks better of it. The draught is not finished: boomslang skin and Felix Felicis, says the recipe."
+                  "text": "The wand twitches, then thinks better of it. The draught is not finished: boomslang skin and Full Adhirshtam, says the recipe."
                 }
               ]
             },
@@ -1697,7 +1701,7 @@
                 },
                 {
                   "type": "flagEquals",
-                  "flag": "felix_in",
+                  "flag": "luck_in",
                   "value": true
                 }
               ],
@@ -1728,7 +1732,7 @@
               "when": [
                 {
                   "type": "hasItem",
-                  "itemId": "felix-dropper"
+                  "itemId": "luck-dropper"
                 }
               ],
               "then": [
@@ -1811,7 +1815,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "1 8 8 1. The year Dumbledore was born. He never could resist signing his work."
+                  "text": "1 8 8 1. The year Doomangoli was born. He never could resist signing his work."
                 }
               ]
             }
@@ -2049,13 +2053,13 @@
               "when": [
                 {
                   "type": "itemEquipped",
-                  "itemId": "working-deluminator"
+                  "itemId": "working-lamp-thief"
                 }
               ],
               "then": [
                 {
                   "type": "consumeItem",
-                  "itemId": "working-deluminator"
+                  "itemId": "working-lamp-thief"
                 },
                 {
                   "type": "setFlag",
@@ -2074,7 +2078,7 @@
                 },
                 {
                   "type": "showDialogue",
-                  "text": "Click. The stray lights stream into the deluminator, one after another, and it shuts itself for good. In the dark, the window begins to write."
+                  "text": "Click. The stray lights stream into the Vilakku Thirudan, one after another, and it shuts itself for good. In the dark, the window begins to write."
                 }
               ]
             },
@@ -2083,13 +2087,13 @@
               "when": [
                 {
                   "type": "hasItem",
-                  "itemId": "working-deluminator"
+                  "itemId": "working-lamp-thief"
                 }
               ],
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "The lights drift just out of reach. The deluminator could gather them, if you had it in hand."
+                  "text": "The lights drift just out of reach. The Vilakku Thirudan could gather them, if you had it in hand."
                 }
               ]
             },
@@ -2099,7 +2103,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "The Black Lake, and the moon on it. There is something in the three round panes, but these stray lights glare on the glass and drown it out."
+                  "text": "The Karuppaaru, and the moon on it. There is something in the three round panes, but these stray lights glare on the glass and drown it out."
                 }
               ]
             }
@@ -2160,7 +2164,7 @@
               "then": [
                 {
                   "type": "showDialogue",
-                  "text": "The castle gates, very close. Hooded figures, and a silver light holding them back. It is thinner than it was a minute ago."
+                  "text": "The castle gates, very close. Pinan Thinnis in hoods, and a silver light holding them back. It is thinner than it was a minute ago."
                 }
               ]
             }
@@ -2267,7 +2271,7 @@
         },
         {
           "id": "wand",
-          "label": "Elder Wand",
+          "label": "Thatha Kuchi",
           "polygon": [
             {
               "x": 77.09,
@@ -2306,7 +2310,7 @@
               "then": [
                 {
                   "type": "giveItem",
-                  "itemId": "elder-wand"
+                  "itemId": "thatha-kuchi"
                 },
                 {
                   "type": "setFlag",
@@ -2331,7 +2335,7 @@
     },
     {
       "id": "vault",
-      "name": "Inside the Pensieve cabinet",
+      "name": "Inside the Nyabaga Kundaan cabinet",
       "kind": "closeup",
       "parentId": "office",
       "nav": {},
@@ -2343,7 +2347,7 @@
       "layers": [
         {
           "id": "vault",
-          "name": "Pensieve and chest",
+          "name": "Nyabaga Kundaan and chest",
           "depth": "background",
           "src": "assets/images/vault.webp",
           "parallax": 10,
@@ -2365,8 +2369,8 @@
       ],
       "hotspots": [
         {
-          "id": "pensieve",
-          "label": "Pensieve",
+          "id": "basin",
+          "label": "Nyabaga Kundaan",
           "polygon": [
             {
               "x": 8.57,
@@ -2494,7 +2498,7 @@
         },
         {
           "id": "cup",
-          "label": "Triwizard Cup",
+          "label": "Moonu Mandhiravaadhi Kinnam",
           "polygon": [
             {
               "x": 61.28,
@@ -2552,7 +2556,7 @@
               "then": [
                 {
                   "type": "giveItem",
-                  "itemId": "triwizard-cup"
+                  "itemId": "wizard-cup"
                 },
                 {
                   "type": "setFlag",
@@ -2580,33 +2584,33 @@
       "id": "hint-search",
       "requiredFlagNotSet": "shelves_searched",
       "when": [],
-      "nudgeText": "Dumbledore wrote everything down, and he never tidied the potion shelves. Start with the desk, then look right.",
-      "explicitSolutionText": "Click the open notes on the desk and read all three pages. Then go right to the alcove, click the potion shelves, and find the Vial of Boomslang Skin, the Felix Felicis Dropper and the Broken Deluminator."
+      "nudgeText": "Doomangoli wrote everything down, and he never tidied the potion shelves. Start with the desk, then look right.",
+      "explicitSolutionText": "Click the open notes on the desk and read all four pages. Then go right to the alcove, click the potion shelves, and find the Vial of Boomslang Skin, the Full Adhirshtam Dropper and the Broken Vilakku Thirudan."
     },
     {
       "id": "hint-lights",
       "requiredFlagNotSet": "lights_caught",
       "when": [],
-      "nudgeText": "The deluminator is missing its light. The Sorting Hat is sitting on something that glows. Once mended, where are there too many lights?",
-      "explicitSolutionText": "In the office, click the glowing orb under the Sorting Hat's brim. In your things, drag the Broken Deluminator onto the Orb Fragment. Click the Working Deluminator to hold it, go left to the balcony, and click the stained glass window."
+      "nudgeText": "The Vilakku Thirudan is missing its light. The Thoppi Thoppi is sitting on something that glows. Once mended, where are there too many lights?",
+      "explicitSolutionText": "In the office, click the glowing orb under the Thoppi Thoppi's brim. In your things, drag the Broken Vilakku Thirudan onto the Orb Fragment. Click the Working Vilakku Thirudan to hold it, go left to the balcony, and click the stained glass window."
     },
     {
       "id": "hint-griffin",
       "requiredFlagNotSet": "wand_taken",
       "when": [],
       "nudgeText": "The window is writing now, and the griffin is watching it. Read the three round panes from left to right.",
-      "explicitSolutionText": "On the balcony, click the stone griffin. Set the rings to lion, eagle, serpent and pull. Then take the Elder Wand hovering over the open drawer."
+      "explicitSolutionText": "On the balcony, click the stone griffin. Set the rings to lion, eagle, serpent and pull. Then take the Thatha Kuchi hovering over the open drawer."
     },
     {
-      "id": "hint-portkey",
+      "id": "hint-way-out",
       "requiredFlagNotSet": "escaped",
       "when": [],
       "nudgeText": "Finish the draught on page two of the notes, then try the black cabinet. Its word is a sweet one, and the bowl on the desk knows it.",
-      "explicitSolutionText": "In the alcove, hold the boomslang vial and click the cauldron. Do the same with the Felix Felicis, then the Elder Wand. The number is 1881. In the office, click the black cabinet and enter SHERBET. Inside, enter 1881 on the chest, then touch the Triwizard Cup."
+      "explicitSolutionText": "In the alcove, hold the boomslang vial and click the cauldron. Do the same with the Full Adhirshtam, then the Thatha Kuchi. The number is 1881. In the office, click the black cabinet and enter SHERBET. Inside, enter 1881 on the chest, then touch the Moonu Mandhiravaadhi Kinnam."
     }
   ],
   "victory": {
-    "title": "The Portkey takes you",
+    "title": "The Thookitu Po takes you",
     "text": "A hook behind the ribs, a roar of wind and colour, and then wet grass and quiet. Far off, on its rock above the lake, the castle still has one window lit. Somebody has left you a sherbet lemon in your pocket."
   }
 }

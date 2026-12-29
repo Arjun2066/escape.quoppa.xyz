@@ -1,13 +1,13 @@
-The Headmaster's Office at Hogwarts, by Quoppa Escape Studio
+The Headmaster's Office at Pannimoonj, by Quoppa Escape Studio
 
-An unofficial fan-made room. Harry Potter, Hogwarts and all related names and characters
-belong to their owners. This room is not made, endorsed or approved by them. All writing
-and artwork here was made for this room; nothing is copied from the books or films.
+An unofficial Tamil parody of a well-known wizard school. It is not made, endorsed or approved
+by anyone who holds rights in the original. All writing and artwork here was made for this
+room; nothing is copied from any book or film.
 
 ART
 Every scene and item was composed and path traced for this room (source in
-tools/room-renderer). The phoenix, griffin, Sorting Hat, desk, throne, portraits, stained
-glass, cauldron, potions, silver instruments, sword, telescope, Pensieve, deluminator,
+tools/room-renderer). The phoenix, griffin, talking hat, desk, throne, portraits, stained
+glass, cauldron, potions, silver instruments, sword, telescope, memory basin, silver lighter,
 wand, cup and candles are original models. Supporting props and materials are CC0, from
 Poly Haven (https://polyhaven.com):
   Models: ArmChair_01, GothicCabinet_01, book_encyclopedia_set_01, brass_pan_01,
