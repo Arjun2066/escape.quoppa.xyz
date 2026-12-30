@@ -1,1 +1,11 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
+contact_links:
+  - name: Open room briefs for SWoC
+    url: https://github.com/quoppagames/escape.quoppa.xyz/issues?q=is%3Aissue%20is%3Aopen%20label%3ASWoC27%20label%3Aroom
+    about: Ten briefs, from Beginner to Advanced. Comment on one with your idea. There is no need to open a new issue.
+  - name: Contributing guide
+    url: https://github.com/quoppagames/escape.quoppa.xyz/blob/main/CONTRIBUTING.md
+    about: How to build a room without code, what every room needs, and the rules for art and sound.
+  - name: Play the rooms
+    url: https://escape.quoppa.xyz
+    about: Play at least two before you start. They are the standard to aim for.

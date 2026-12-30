@@ -1,0 +1,61 @@
+name: Room idea
+description: Propose an escape room that doesn't fit any of the open briefs
+title: "Room: "
+labels: [room, idea]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Does your idea fit one of the [open briefs](https://github.com/quoppagames/escape.quoppa.xyz/issues?q=is%3Aissue%20is%3Aopen%20label%3ASWoC27%20label%3Aroom)? Then comment there instead. It's quicker.
+
+        This page is public. Keep the full solution for your pull request.
+  - type: input
+    id: title
+    attributes: { label: Working title, placeholder: The Signal Box }
+    validations: { required: true }
+  - type: textarea
+    id: story
+    attributes:
+      label: Where are we, and why can't we leave?
+      description: A particular place, the person it belonged to, and what the player wants. Three or four sentences.
+      placeholder: "A railway signal box in the last hour of its last night. The signalman has gone, the levers are locked, and one train is still coming."
+    validations: { required: true }
+  - type: textarea
+    id: puzzle
+    attributes:
+      label: One puzzle you are excited about
+      description: What does the player see, what do they work out, and what changes in the room when they get it right?
+    validations: { required: true }
+  - type: dropdown
+    id: level
+    attributes:
+      label: Which level are you aiming for?
+      description: The maintainer sets the final level when the room is accepted.
+      options:
+        - "Beginner: about 10 minutes of play"
+        - "Intermediate: about 20 minutes, with 5 or more puzzles"
+        - "Advanced: 40 minutes or more, with chapters or a full mystery"
+        - "Not sure yet"
+    validations: { required: true }
+  - type: dropdown
+    id: maker
+    attributes:
+      label: Who will build it?
+      options:
+        - I will build it
+        - I would like to build it, but I need some help
+        - Anybody who likes the idea
+    validations: { required: true }
+  - type: textarea
+    id: art
+    attributes:
+      label: Where will the art and sound come from?
+      description: Your own work, CC0 files, or an AI tool. Name the tool if you know it.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you post
+      options:
+        - { label: "The idea is my own. It uses no characters, places or stories from films, books, games or TV.", required: true }
+        - { label: "I looked through the open issues and the rooms on the shelf, and this isn't a copy of one.", required: true }
+        - { label: "It is suitable for a general audience.", required: true }

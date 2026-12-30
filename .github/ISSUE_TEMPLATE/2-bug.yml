@@ -1,0 +1,42 @@
+name: Something is broken
+description: A problem in a room, the editor or the site
+title: "Bug: "
+labels: [bug]
+body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options: [Playing a room, The editor, The home screen or a shared link, Importing or exporting, The /create-room command or the tests, Somewhere else]
+    validations: { required: true }
+  - type: input
+    id: room
+    attributes: { label: Which room?, description: Leave this empty if it isn't about one room., placeholder: The Clockmaker's Study }
+  - type: textarea
+    id: what
+    attributes: { label: What happened?, description: Say what you expected as well. A screenshot or a short recording helps a lot. }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again?
+      placeholder: |
+        1. Open The Clockmaker's Study
+        2. Click the bookshelf
+        3. ...
+    validations: { required: true }
+  - type: input
+    id: device
+    attributes: { label: Browser and device, placeholder: Chrome on an Android phone }
+    validations: { required: true }
+  - type: textarea
+    id: errors
+    attributes: { label: Error messages, description: Anything shown on the screen or in the browser console., render: text }
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you post
+      options:
+        - { label: "It still happens after I reload the page.", required: true }
+        - { label: "I looked for an open issue about the same thing.", required: true }
+        - { label: "I would like to fix this myself." }

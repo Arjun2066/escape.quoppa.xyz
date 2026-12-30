@@ -1,9 +1,0 @@
-name: Idea
-description: A room you would like to see, or something the studio should do
-labels: [enhancement]
-body:
-  - type: textarea
-    attributes: { label: What is your idea?, description: "For a room, say where it is set and what makes it a mystery. Ideas must be original." }
-    validations: { required: true }
-  - type: checkboxes
-    attributes: { label: Would you like to make it?, options: [{ label: "Yes, I'd like to try. See CONTRIBUTING.md for three ways to do it." }] }

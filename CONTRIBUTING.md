@@ -2,9 +2,13 @@
 
 There are two ways to help: add a room, or improve the studio itself.
 
+Here for Social Winter of Code? Start with [Taking part in SWoC](#taking-part-in-swoc).
+
 ## Add a room
 
-You don't need to write any code. Pick whichever way suits you:
+You don't need to write any code. Look through the [open room briefs](https://github.com/quoppagames/escape.quoppa.xyz/issues?q=is%3Aissue%20is%3Aopen%20label%3Aroom) and comment on one with your idea, or propose something different with the **Room idea** form. You don't have to be assigned, and several people can build different rooms from one brief.
+
+Then pick whichever way of building suits you:
 
 | Way | You need | Good for |
 | --- | --- | --- |
@@ -56,6 +60,40 @@ This is the option without a command line. It works with any AI chat, and you do
 
 Unlike `/create-room`, it doesn't write the folder or run the checks for you, so remember `CREDITS.txt` and `npm test`.
 
+### What every room needs
+
+**The idea**
+- It is original. It uses no characters, places, names or stories from films, books, games or TV.
+- It is suitable for a general audience. Spooky is fine. Gore, hate and sexual content are not.
+- No character is based on a real person without their permission.
+
+**The room**
+- At least 3 places to look around, counting close-ups.
+- At least 3 puzzles, of at least 2 different kinds.
+- At least one object to pick up and use, or two to combine.
+- Something in the room visibly changes because of what the player did.
+- Every answer can be worked out from clues inside the room. Nobody has to guess, or know something from outside.
+- Every step has a hint: a gentle nudge first, then the exact answer.
+- It has a beginning, a reason to get out, and a proper ending.
+- Nothing depends on hearing alone or on telling colours apart.
+
+**How it looks**
+- The art is finished. No placeholder pictures are left.
+- Everything the player can click is easy to see and to click at 1920 x 1080, at 1280 x 720 and on a phone.
+- The story, the art and the puzzles belong together. A lock is there because somebody in the story had a reason to lock it.
+
+### Levels and points
+
+| Level | Time to play | On top of what every room needs | SWoC points |
+| --- | --- | --- | --- |
+| **Beginner** | about 10 minutes | Nothing more. One good idea, finished properly | 50 |
+| **Intermediate** | about 20 minutes | 5 or more puzzles that build on each other, of at least 3 kinds, in 4 or more places | 150 |
+| **Advanced** | 40 minutes or more | 10 or more puzzles of at least 4 kinds, in chapters or a full mystery with a journal | 200 |
+
+Time means a new player who hasn't seen the answers. The maintainer sets the level when the room is accepted. Length alone doesn't raise it: a long room has to stay good all the way through.
+
+The level is about how much there is to build. The easy, medium or hard on the cartridge is about how tricky the puzzles are, so a Beginner room can still be a hard one.
+
 ### Art and sound
 
 Only submit files that are one of these:
@@ -93,9 +131,38 @@ Third-party, CC0:
 - The folder is under 30 MB and holds only images, audio, `level.json` and `CREDITS.txt`.
 - SVG files contain no scripts.
 
-A maintainer then plays the room. Expect feedback on whether the clues are fair, the hints help and the hotspots are easy to find. Keep it suitable for a general audience.
+### How a room is reviewed
+
+A maintainer plays your room and looks at whether:
+
+- the clues are fair
+- the hints help
+- the things to click are easy to find
+- the story, the art and the puzzles belong together
+- it is fun
+
+Expect feedback. Most good rooms need a second try, and being asked for changes is not a rejection. When you update your room, say what you changed.
+
+These are closed: copies of an existing room with new names or pictures, rooms that nobody has played, several unfinished rooms at once, and anything you don't have the right to share.
 
 Once your room is published it has its own link, `https://escape.quoppa.xyz/room/your-room-name/`. Its title, description and cover image are what people see when somebody shares it.
+
+## Taking part in SWoC
+
+Welcome to Social Winter of Code, Season 7. It runs from 1 January to 30 March 2027. You are welcome to use your own AI, and you don't need to know how to code.
+
+**One room you are proud of is worth more than five quick ones.** There is no limit on the number of rooms, but finish one before you start the next.
+
+1. **Play two rooms** at [escape.quoppa.xyz](https://escape.quoppa.xyz). Yours should be able to sit beside them on the shelf.
+2. **Choose a brief** from the [issues labelled `SWoC27`](https://github.com/quoppagames/escape.quoppa.xyz/issues?q=is%3Aissue%20is%3Aopen%20label%3ASWoC27). Each one is labelled Beginner, Intermediate or Advanced.
+3. **Comment with your idea:** the setting, what the player has to do, and one puzzle you are excited about. If somebody already has the same idea, give yours a different twist. Then start. You don't need to wait for a reply.
+4. **Build it** in any of the [three ways](#add-a-room), and check it against [what every room needs](#what-every-room-needs).
+5. **Watch somebody play it** without helping them. You will learn more from that than from any check.
+6. **Open a pull request** with one new room in it, and fill in the form. Write "For #" and the number of the brief, not "Closes", so that the brief stays open for other people.
+
+The maintainer adds the `SWoC27` label and the level to your pull request. Rooms approved before the season starts are labelled `Merge-On-Jan1` and merged on or after 1 January 2027.
+
+Stuck, or not sure about an idea? Ask in a comment on the brief. We would rather help early than turn a room down later.
 
 ## Improve the studio
 

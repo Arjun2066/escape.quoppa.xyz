@@ -1,0 +1,32 @@
+name: Improve the studio
+description: A change to the player, the editor, the tests or the guides
+title: "Improve: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: For anything larger than a small fix, wait until we have agreed on the approach here before you write the code.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part?
+      options: [Playing rooms, The editor, Puzzle types, Accessibility, Phones and tablets, AI Level Architect or /create-room, Tests and build, Guides]
+    validations: { required: true }
+  - type: textarea
+    id: problem
+    attributes: { label: What is hard or missing today?, description: Describe the problem before the solution. Who runs into it, and when? }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: What would you change?, description: "Nothing in the code may know about one particular room. If a room needs something new, say how every room could use it." }
+    validations: { required: true }
+  - type: dropdown
+    id: maker
+    attributes: { label: Who will build it?, options: [I will build it, I would like to but I need some help, Anybody who likes the idea] }
+    validations: { required: true }
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you post
+      options:
+        - { label: "I looked for an open issue about the same thing.", required: true }

@@ -57,6 +57,8 @@ The quickest way is `/create-room <your idea>` in Claude Code, which does all of
 
 The shelf finds the folder by itself. No code changes are needed. To submit your room to this project, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Taking part in Social Winter of Code? Start with [Taking part in SWoC](CONTRIBUTING.md#taking-part-in-swoc).
+
 ## Checks
 
 ```sh

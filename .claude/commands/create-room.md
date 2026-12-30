@@ -13,7 +13,7 @@ Your job is to expand their rough idea into a clever, solvable, atmospheric esca
 Before designing or writing files, inspect:
 1. `src/types/level.schema.ts` — to get the exact, up-to-date Zod schema, valid action types, condition types, puzzle types (`keypad`, `dial`, `note`, `clutter`, `place`, `tones`, `sluice`, `mirrors`), and coordinate rules (`0–100%` normalized).
 2. `public/levels/clockmakers-study/level.json` — as a structural reference for pacing, layer ordering (`background`, `midground`, `foreground`), reactive state flags, item combinations, and progressive hints.
-3. `CONTRIBUTING.md` — to ensure strict compliance with folder naming, CC0 licensing, and PR rules.
+3. `CONTRIBUTING.md` — to ensure strict compliance with folder naming, CC0 licensing, and PR rules. Every room must meet its "What every room needs" list. If the idea names a level (Beginner, Intermediate or Advanced) or an issue brief, meet the "Levels and points" table and that brief too, even where they ask for more than the numbers in Step 2.
 
 ## Step 2: Design the Escape Room (Lazy-to-Spec Expansion)
 Flesh out the user's brief prompt into a complete, self-contained escape room design:
