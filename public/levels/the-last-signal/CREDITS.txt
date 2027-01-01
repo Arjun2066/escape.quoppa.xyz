@@ -18,6 +18,7 @@ Images:
   assets/images/railway-map.jpg
   assets/images/route-board.svg
   assets/images/relay-cabinet.jpg
+  assets/images/maintenance-slip.svg
   assets/images/cabinet-pin.svg
   assets/images/control-panel.jpg
   assets/images/control-panel-pulled.svg
