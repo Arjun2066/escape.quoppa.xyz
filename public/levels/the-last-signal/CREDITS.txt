@@ -1,4 +1,4 @@
-The Last Signal, by Quoppa Escape Studio
+The Last Signal, by Arjun Verma (GitHub: Arjun2066)
 
 All scenes, item icons, audio, and story assets in this folder are original works created for this project and released under CC0 1.0 Universal:
 https://creativecommons.org/publicdomain/zero/1.0/
